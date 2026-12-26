@@ -108,6 +108,8 @@ html:not(.js) #more { display: none; }
 .grid span { display: block; }
 .grid a > span { padding-top: .5rem; line-height: 1.45; }
 .grid a:hover > span { text-decoration: underline; }
+.grid .fill { display: inline-flex; margin-top: .6rem; }
+.grid .fill > span { padding: 0; }
 
 /* 연락 양식 */
 .contact { display: flex; flex-wrap: wrap; gap: 2rem 3rem; padding-bottom: 5rem; }
