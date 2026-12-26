@@ -1,424 +1,375 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<title>Joobo Kim — Résumé</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김주보 Joobo Kim</title>
+<meta name="description" content="그림, 영상, 간판, 건축, 게임을 만드는 프리랜서 아티스트 김주보의 홈페이지. 이력서와 포트폴리오, 작업 의뢰.">
+<link rel="canonical" href="https://kimjubo.github.io/jubo-tools/tools/resume/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="김주보 Joobo Kim">
+<meta property="og:description" content="그림, 영상, 간판, 건축, 게임을 만드는 프리랜서 아티스트 김주보의 홈페이지. 이력서와 포트폴리오, 작업 의뢰.">
+<meta property="og:url" content="https://kimjubo.github.io/jubo-tools/tools/resume/">
+<meta property="og:image" content="https://kimjubo.github.io/jubo-tools/tools/portfolio/assets/slide-01.webp">
+<meta name="theme-color" content="#f2f5f1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2307573a'/%3E%3Cpath d='M9 9h14M16 9v14' stroke='%23f2f5f1' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<style>
-:root{
-  --paper:#F1EEE7;--paper-2:#E7E2D8;--ink:#1C1B1A;--ink-soft:#57534C;
-  --line:rgba(28,27,26,0.14);--accent:#D6552A;--accent-2:#2E5D63;--sprocket:#C9C2B2;
-  --font-display:'Space Grotesk',sans-serif;--font-body:'Pretendard','Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
-}
-html.dark{
-  --paper:#17181A;--paper-2:#1F2123;--ink:#EDEBE4;--ink-soft:#9B9790;
-  --line:rgba(237,235,228,0.14);--accent:#E8794C;--accent-2:#6FB3B8;--sprocket:#2C2E30;
-}
-*{box-sizing:border-box;}
-html{height:auto;min-height:0;overscroll-behavior-y:none;}
-body{height:auto;min-height:0;overscroll-behavior-y:none;margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);transition:background .25s ease,color .25s ease;-webkit-font-smoothing:antialiased;}
-.lang{display:none;}
-body.lang-kr .lang-kr{display:inline;}
-body.lang-en .lang-en{display:inline;}
-.site-header{max-width:1440px;margin:0 auto;padding:25px 4%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);font-family:var(--font-display);}
-.site-header a{color:inherit;text-decoration:none;}
-.site-wordmark{font-weight:700;letter-spacing:-.05em;font-size:23px;white-space:nowrap;}
-.site-wordmark span{color:var(--accent);}
-.site-nav{display:flex;gap:25px;align-items:center;font-size:12px;}
-.site-nav .current{border-bottom:2px solid var(--accent);padding-bottom:5px;}
-.site-header a:focus-visible{outline:3px solid var(--accent);outline-offset:5px;}
-.controls{max-width:860px;margin:0 auto;padding:18px 48px 0;display:flex;justify-content:flex-end;align-items:center;gap:8px;}
-@media(max-width:720px){.site-header{padding:20px 5%;}.site-nav{gap:17px;font-size:11px;}}
-@media(max-width:640px){.site-header{padding:18px;flex-wrap:nowrap;gap:12px;}.site-wordmark{font-size:20px;flex:0 0 auto;}.site-nav{width:auto;flex:0 0 auto;gap:12px;font-size:11px;white-space:nowrap;}}
-@media(max-width:380px){.site-header{padding:16px 14px;gap:8px;}.site-wordmark{font-size:18px;}.site-nav{gap:10px;font-size:10px;}}
-@media(max-width:640px){.controls{padding:16px 22px 0;}}
-.pill-group{display:flex;background:var(--paper-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;}
-.pill-group button{border:none;background:transparent;color:var(--ink-soft);font-family:var(--font-mono);font-size:11px;letter-spacing:.04em;padding:6px 12px;border-radius:999px;cursor:pointer;transition:.15s;}
-.pill-group button.active{background:var(--accent);color:#fff;}
-.icon-btn{width:32px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
-.print-btn{display:inline-flex;align-items:center;justify-content:center;min-width:74px;height:32px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);color:var(--ink);cursor:pointer;padding:0 12px;font:12px var(--font-body);white-space:nowrap;}
-.sheet{max-width:860px;margin:0 auto;padding:32px 48px 0;}
-.hero{position:relative;padding-bottom:36px;margin-bottom:44px;border-bottom:2px solid var(--ink);}
-.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;color:var(--accent-2);text-transform:uppercase;margin-bottom:14px;}
-h1.name{font-family:var(--font-display);font-weight:700;font-size:clamp(40px,7vw,64px);line-height:1;margin:0 0 10px;letter-spacing:-0.02em;}
-.role-line{font-size:17px;color:var(--ink-soft);margin-bottom:22px;}
-.contact-row{display:flex;flex-wrap:wrap;gap:14px 22px;font-family:var(--font-mono);font-size:12.5px;color:var(--ink-soft);}
-.contact-row a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--ink-soft);}
-.badge-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
-.badge{font-family:var(--font-mono);font-size:10.5px;padding:4px 10px;border:1px solid var(--line);border-radius:4px;color:var(--ink-soft);}
-.section{margin-bottom:52px;}
-.section-head{display:flex;align-items:baseline;gap:12px;margin-bottom:24px;}
-.section-num{font-family:var(--font-mono);font-size:12px;color:var(--accent);}
-.section-title{font-family:var(--font-display);font-weight:600;font-size:22px;letter-spacing:-0.01em;}
-.filmstrip{border-top:1px solid var(--line);}
-.frame{position:relative;display:grid;grid-template-columns:96px 1fr;gap:20px;padding:20px 0 20px 26px;border-bottom:1px solid var(--line);}
-.frame::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background-image:repeating-linear-gradient(to bottom, var(--sprocket) 0 6px, transparent 6px 16px);}
-.frame::after{content:attr(data-frame);position:absolute;left:26px;top:20px;font-family:var(--font-mono);font-size:10px;color:var(--sprocket);}
-.frame-period{font-family:var(--font-mono);font-size:12px;color:var(--accent-2);padding-top:14px;white-space:pre-line;line-height:1.5;}
-.frame-body{padding-top:14px;}
-.frame-role{font-weight:600;font-size:15.5px;margin-bottom:4px;}
-.frame-org{color:var(--ink-soft);font-size:13px;margin-bottom:8px;}
-.frame-desc{font-size:13.5px;line-height:1.6;color:var(--ink);}
-.frame-loc{display:inline-block;margin-top:8px;font-family:var(--font-mono);font-size:10.5px;color:var(--ink-soft);border:1px solid var(--line);padding:2px 8px;border-radius:3px;}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
-.edu-item{margin-bottom:18px;}
-.edu-date{font-family:var(--font-mono);font-size:11px;color:var(--accent);}
-.edu-name{font-weight:600;font-size:14.5px;margin:3px 0 2px;}
-.edu-desc{font-size:13px;color:var(--ink-soft);line-height:1.5;}
-.skill-cat{margin-bottom:16px;}
-.skill-cat-name{font-family:var(--font-mono);font-size:11px;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;}
-.skill-tags{display:flex;flex-wrap:wrap;gap:6px;}
-.tag{font-size:12.5px;padding:4px 10px;background:var(--paper-2);border-radius:4px;border:1px solid var(--line);}
-.cert-item{margin-bottom:14px;padding:10px 0;border-bottom:1px solid var(--line);}
-.cert-item.hidden,.cert-group.hidden{display:none;}
-.cert-group{margin-bottom:26px;}
-.cert-group-title{font-family:var(--font-mono);font-size:11px;color:var(--accent-2);text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px;border-bottom:2px solid var(--accent-2);}
-.cert-count{color:var(--ink-soft);margin-left:6px;}
-.cert-name{font-weight:600;font-size:14.5px;}
-.cert-meta{font-size:12.5px;color:var(--ink-soft);margin-top:2px;font-family:var(--font-mono);}
-.accordion-btn{margin-top:12px;background:transparent;border:1px solid var(--line);color:var(--ink);padding:8px 16px;border-radius:4px;cursor:pointer;font-family:var(--font-mono);font-size:12px;}
-.accordion-btn:hover{background:var(--paper-2);}
-.about-item{margin-bottom:20px;padding-left:18px;border-left:2px solid var(--accent);}
-.about-num{font-family:var(--font-mono);font-size:11px;color:var(--accent);margin-bottom:4px;}
-.about-title{font-weight:600;font-size:14.5px;margin-bottom:5px;}
-.about-desc{font-size:13.5px;line-height:1.65;color:var(--ink-soft);}
-footer.sig{margin-top:8px;padding-top:10px;border-top:1px solid var(--line);font-family:var(--font-mono);font-size:11px;color:var(--ink-soft);display:flex;flex-direction:column;gap:10px;}
-.sig-meta{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;}
-.footer-contact{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-style:normal;line-height:1.6;}
-.footer-contact a{color:var(--ink-soft);text-decoration:none;border-bottom:1px dotted var(--ink-soft);}
-.footer-contact a:hover,.footer-contact a:focus-visible{text-decoration:underline;}
-@media(max-width:640px){.sheet{padding:26px 22px 0;}.grid-2{grid-template-columns:1fr;}.frame{grid-template-columns:1fr;}.frame-period{padding-top:0;}}
-@media print{.site-header,.controls{display:none;}body{background:#fff;color:#111;}.sheet{padding:24px;max-width:100%;}.cert-item.hidden,.cert-group.hidden{display:block !important;}.accordion-btn{display:none;}}
-@page{size:A4;margin:14mm 13mm;}@media print{html,body{background:#fff!important;color:#111!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;}html.dark{--paper:#fff;--paper-2:#f4f4f4;--ink:#111;--ink-soft:#444;--line:#ccc;--accent:#a43f20;--accent-2:#31565b;--sprocket:#ddd;} .sheet{max-width:none;padding:0;} .hero{margin-bottom:24px;padding-bottom:20px;} .section{margin-bottom:24px;} .section-head{margin-bottom:12px;} .frame{break-inside:avoid;page-break-inside:avoid;padding-top:12px;padding-bottom:12px;} .grid-2,.edu-item,.skill-cat,.cert-item,.about-item,footer.sig{break-inside:avoid;page-break-inside:avoid;} .frame-body{padding-top:8px;} .frame-period{padding-top:8px;} .cert-item.hidden,.cert-group.hidden{display:block!important;} .cert-group-title{break-after:avoid;} .lang{display:none!important;} body.lang-kr .lang-kr,body.lang-en .lang-en{display:inline!important;} a{color:inherit!important;text-decoration:none!important;} }
-html,body{overflow-anchor:none;}body{padding-bottom:0!important;} .sheet>.section:last-of-type{margin-bottom:0!important;} .sheet>.section:last-of-type .about-item:last-child{margin-bottom:0!important;} footer.sig{margin-top:0!important;padding-top:8px!important;gap:4px!important;} .sig-meta:empty{display:none!important;} .sheet{margin-bottom:0!important;} footer.sig{margin-bottom:0!important;padding-bottom:0!important;} @media(max-width:640px){.controls{gap:6px;padding-left:14px;padding-right:14px;}.pill-group button{padding-left:10px;padding-right:10px;}.print-btn{min-width:70px;padding:0 9px;}}
-</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;700&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
-<body class="lang-kr">
-<header class="site-header">
-  <a class="site-wordmark" href="./">Joobo Kim<span>.</span></a>
-  <nav class="site-nav" aria-label="페이지 메뉴">
-    <a class="current" aria-current="page" href="./"><span class="lang lang-kr">이력서</span><span class="lang lang-en">Résumé</span></a>
-    <a href="./standard.html"><span class="lang lang-kr">한국 표준 이력서 보기</span><span class="lang lang-en">Korean Resume</span></a>
-    <a href="../portfolio/"><span class="lang lang-kr">포트폴리오</span><span class="lang lang-en">Portfolio</span></a>
-    <a href="mailto:hi@jubo.kim"><span class="lang lang-kr">연락하기 ↗</span><span class="lang lang-en">Contact ↗</span></a>
-  </nav>
-</header>
-<div class="controls">
-  <div class="pill-group" id="langGroup">
-    <button data-lang="kr" class="active">KR</button>
-    <button data-lang="en">EN</button>
-  </div>
-  <button class="icon-btn" id="themeToggle" aria-label="테마 전환" title="테마 전환">◐</button>
-  <button class="print-btn" id="printBtn" aria-label="출력하기" title="출력하기"><span class="lang lang-kr">출력하기</span><span class="lang lang-en">Print</span></button>
-  <button class="icon-btn" id="pdfBtn" aria-label="PDF 다운로드" title="PDF 다운로드">⬇</button>
+<body>
+<a class="skip" href="#about"><span lang="ko">본문으로 건너뛰기</span><span lang="en">Skip to content</span></a>
+
+<div id="top" class="bed">
+  <header class="wrap bar">
+    <a class="logo" href="#top">Joobo Kim</a>
+    <nav aria-label="주 메뉴">
+      <a href="#about"><span lang="ko">소개</span><span lang="en">About</span></a>
+      <details class="menu">
+        <summary><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></summary>
+        <div>
+            <a href="#pictures"><span lang="ko">그림</span><span lang="en">Pictures</span></a>
+            <a href="#video"><span lang="ko">영상</span><span lang="en">Video</span></a>
+            <a href="#signs"><span lang="ko">간판제작</span><span lang="en">Signs</span></a>
+            <a href="#architecture"><span lang="ko">건축</span><span lang="en">Architecture</span></a>
+            <a href="#music"><span lang="ko">음악</span><span lang="en">Music</span></a>
+            <a href="#games"><span lang="ko">게임·웹</span><span lang="en">Games &amp; web</span></a>
+        </div>
+      </details>
+      <a href="#contact"><span lang="ko">연락하기</span><span lang="en">Contact</span></a>
+      <button type="button" id="theme" class="icon" aria-label="어두운 화면" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 1.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></button>
+      <button type="button" id="lang" class="line" aria-label="Switch to English">EN</button>
+    </nav>
+  </header>
+
+  <section class="wrap hero">
+    <h1 class="sr"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span></h1>
+    <svg id="cut" viewBox="17 0 955 350" aria-hidden="true">
+      <rect x="17" width="955" height="350" fill="transparent" stroke="none"/>
+      <g class="ghost"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
+      <g class="solid"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
+      <g class="center"><path d="M40 50H150Q150 130 50 172"/><path d="M235 35V165"/><path d="M70 222H235V312H70Z"/><path d="M375 50H585"/><path d="M480 50Q470 125 375 162"/><path d="M482 80Q500 130 585 162"/><path d="M350 218H610"/><path d="M480 218V318"/><path d="M730 40V172H900V40"/><path d="M730 106H900"/><path d="M815 172V262"/><path d="M685 290H945"/></g>
+      <path id="mine" d=""/>
+      <g id="tool" transform="translate(945 290)"><circle r="31"/><path d="M-42 0H42M0 -42V42"/></g>
+    </svg>
+    <div class="lead">
+      <div class="actions">
+        <a class="fill" href="#work"><span lang="ko">작업 보기</span><span lang="en">See the work</span></a>
+        <a class="line" href="#contact"><span lang="ko">의뢰하기</span><span lang="en">Start a project</span></a>
+        <button type="button" id="again" class="text"><span lang="ko">다시 깎기</span><span lang="en">Cut again</span></button>
+      </div>
+    </div>
+  </section>
 </div>
-<div class="sheet" id="sheet">
-  <div class="hero">
-    <div class="eyebrow">
-      <span class="lang lang-kr">프리랜서 아티스트 · 이력서</span>
-      <span class="lang lang-en">Freelance Artist · Résumé</span>
-      
-    </div>
-    <h1 class="name">Joobo Kim<br><span style="font-size:0.5em;color:var(--ink-soft);font-weight:500;">김주보</span></h1>
-    <div class="role-line">
-      <span class="lang lang-kr">모션 그래픽 · 애니메이션 · 일러스트레이션 · 웹/그래픽 디자인</span>
-      <span class="lang lang-en">Motion Graphics · Animation · Illustration · Web & Graphic Design</span>
-      
-    </div>
-    <div class="contact-row">
-      <a href="mailto:hi@jubo.kim">hi@jubo.kim</a>
-      <a href="https://jubo.kim" target="_blank">jubo.kim</a>
-      <a href="../portfolio/"><span class="lang lang-kr">포트폴리오 ↗</span><span class="lang lang-en">Portfolio ↗</span></a>
-      <a href="tel:+821021424936">+82 10 2142 4936</a>
-      <span class="lang lang-kr">군필</span>
-      <span class="lang lang-en">Military service complete</span>
-      
-    </div>
-    <div class="badge-row">
-      <span class="badge">IELTS 7.0</span>
-      <span class="badge">3D CG & VFX</span>
-      <span class="badge">CNC Fabrication</span>
-      <span class="badge">Since 2010</span>
-    </div>
-  </div>
 
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <span class="section-title"><span class="lang lang-kr">경력사항</span><span class="lang lang-en">Career History</span></span>
+<main>
+  <section id="about" class="wrap">
+    <div class="intro">
+      <h2><span lang="ko">소개</span><span lang="en">About</span></h2>
+      <p><span lang="ko">2010년부터 프리랜서로 모션그래픽, 애니메이션, 일러스트를 만들고 있습니다. 화면 속 그림부터 벽에 거는 간판까지 직접 만듭니다. 취미로 간단한 웹사이트나 게임을 만듭니다.</span><span lang="en">I have worked as a freelance artist since 2010, making motion graphics, animation and illustration. I make things for the screen and signs for the wall. As a hobby, I build simple websites and games.</span></p>
     </div>
-    <div class="filmstrip">
-      <div class="frame" data-frame="F-01">
-        <div class="frame-period">2010 —<br><span class="lang lang-kr">현재</span><span class="lang lang-en">Present</span></div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">프리랜서 아티스트</span><span class="lang lang-en">Freelance Artist</span></div>
-          <div class="frame-org">Independent</div>
-          <div class="frame-desc"><span class="lang lang-kr">모션 그래픽, 애니메이션, 일러스트레이션 등 (포트폴리오: jubo.kim)</span><span class="lang lang-en">Motion graphics, animation, illustration and related work (portfolio: jubo.kim)</span></div>
-          <span class="frame-loc"><span class="lang lang-kr">원격</span><span class="lang lang-en">Remote</span></span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-02">
-        <div class="frame-period">2021.09<br>–2021.12</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">애니메이터</span><span class="lang lang-en">Animator</span></div>
-          <div class="frame-org">(주) 아트플러스엠 / Art Plus M Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">배경 채색, 드로잉, 레이아웃 작업 등</span><span class="lang lang-en">Background coloring, drawing, and layout work</span></div>
-          <span class="frame-loc">경기 부천 · Bucheon, KR</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-03">
-        <div class="frame-period">2021.03<br>–2021.05</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">영상디자이너</span><span class="lang lang-en">Video Designer</span></div>
-          <div class="frame-org">(주) 경북디자인센터 / Gyeongbuk Design Center</div>
-          <div class="frame-desc"><span class="lang lang-kr">영상 디자인 및 편집 작업 수행</span><span class="lang lang-en">Video design and editing</span></div>
-          <span class="frame-loc">경북 영주 · Yeongju, KR</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-04">
-        <div class="frame-period">2018 —<br>2020</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">웹 디자이너</span><span class="lang lang-en">Web Designer</span></div>
-          <div class="frame-org">CNC Channelsign LTD.</div>
-          <div class="frame-desc"><span class="lang lang-kr">반응형 웹 제작, 소셜 미디어 마케팅 이미지 제작, LED 광고물 디자인 및 도면 설계, CNC 가공</span><span class="lang lang-en">Responsive web development, social media marketing visuals, LED signage design & drafting, CNC machining</span></div>
-          <span class="frame-loc">캐나다 BC주 버나비 · Burnaby, BC, Canada</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-05">
-        <div class="frame-period">2017.09<br>–2018.05</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">기술 상담 전문가</span><span class="lang lang-en">Technical Support Advisor</span></div>
-          <div class="frame-org">애플코리아 유한회사 / Apple Korea LLC</div>
-          <div class="frame-desc"><span class="lang lang-kr">iOS/iPad 하드웨어 및 소프트웨어 관련 고객 기술 상담</span><span class="lang lang-en">iOS/iPad hardware & software customer technical support</span></div>
-          <span class="frame-loc">인천(재택) · Incheon, Remote</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-06">
-        <div class="frame-period">2016.06<br>–2016.09</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">영상디자이너</span><span class="lang lang-en">Video Designer</span></div>
-          <div class="frame-org">(주) 쿵 게임즈 / Kung Games Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">게임 관련 영상 디자인 및 홍보 영상 제작</span><span class="lang lang-en">Game-related video design and promotional video production</span></div>
-          <span class="frame-loc">서울 강남 · Gangnam, Seoul</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-07">
-        <div class="frame-period">2015.02<br>–2015.05</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">웹디자인</span><span class="lang lang-en">Web Design</span></div>
-          <div class="frame-org">로얄금속공업(주) / Royal Metal Industrial Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">웹사이트 디자인 및 관련 그래픽 작업</span><span class="lang lang-en">Website design and related graphic work</span></div>
-          <span class="frame-loc">경기 부천 · Bucheon, KR</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-08">
-        <div class="frame-period">2013.11<br>–2014.05</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">전략기획</span><span class="lang lang-en">Strategic Planning</span></div>
-          <div class="frame-org">(주) 판다모코리아 / Pandamo Korea Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">기업 전략 기획 및 사업 계획 수립</span><span class="lang lang-en">Corporate strategic planning and business plan development</span></div>
-          <span class="frame-loc">경기 성남 · Seongnam, KR</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-09">
-        <div class="frame-period">2013.04<br>–2013.10</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">캐릭터디자인</span><span class="lang lang-en">Character Design</span></div>
-          <div class="frame-org">(주) 클래버가이즈 / Clevverguys Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">캐릭터 디자인 및 그래픽 콘셉트 개발</span><span class="lang lang-en">Character design and graphic concept development</span></div>
-          <span class="frame-loc">서울 동대문구 · Dongdaemun-gu, Seoul</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-10">
-        <div class="frame-period">2012.09<br>–2012.11</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">대선 홍보영상 및 유튜브 관리 담당</span><span class="lang lang-en">Presidential Campaign Video & YouTube Manager</span></div>
-          <div class="frame-org">안철수의 진심캠프 / Ahn Cheol-soo's Jinsim Campaign</div>
-          <div class="frame-desc"><span class="lang lang-kr">대통령 선거 홍보영상 제작 및 유튜브 채널 관리</span><span class="lang lang-en">Presidential campaign promotional video production and YouTube channel management</span></div>
-          <span class="frame-loc">서울 · Seoul, KR</span>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-11">
-        <div class="frame-period">2012.02<br>–2012.04</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">영상디자인</span><span class="lang lang-en">Video Design</span></div>
-          <div class="frame-org">(주) 에이오비즈 / AOBIZ Co., Ltd.</div>
-          <div class="frame-desc"><span class="lang lang-kr">영상 디자인 및 모션 그래픽 작업</span><span class="lang lang-en">Video design and motion graphics work</span></div>
-        </div>
-      </div>
-      <div class="frame" data-frame="F-12">
-        <div class="frame-period">2008 —<br>2010</div>
-        <div class="frame-body">
-          <div class="frame-role"><span class="lang lang-kr">사진병</span><span class="lang lang-en">Combat Photographer</span></div>
-          <div class="frame-org">제3야전군사령부 / 3rd Field Army Command, ROK Army</div>
-          <div class="frame-desc"><span class="lang lang-kr">야전군 행사 사진 촬영 및 기록, 앨범 및 그래픽 제작</span><span class="lang lang-en">Photographic documentation of field army events; album & graphic production</span></div>
-          <span class="frame-loc">대한민국 용인 · Yongin, KR</span>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <div class="grid-2">
-    <div class="section">
-      <div class="section-head">
-        <span class="section-num">02</span>
-        <span class="section-title"><span class="lang lang-kr">학력사항</span><span class="lang lang-en">Education</span></span>
+    <div id="resume">
+      <div class="print-only">
+        <p class="print-name"><span lang="ko">김주보</span><span lang="en">Joobo Kim</span></p>
+        <p>hi@jubo.kim · jubo.kim · +82 10 2142 4936 · <span lang="ko">군필</span><span lang="en">Military service complete</span></p>
       </div>
-      <div class="edu-item">
-        <div class="edu-date">2020.02</div>
-        <div class="edu-name">IELTS General 7.0</div>
-        <div class="edu-desc"><span class="lang lang-kr">주한영국문화원 발행 · 인증번호 19KR017404KIMJ001G</span><span class="lang lang-en">Issued by British Council Korea · Cert. no. 19KR017404KIMJ001G</span></div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-date">2012.02</div>
-        <div class="edu-name"><span class="lang lang-kr">3D CG & VFX · 계원예술대학교</span><span class="lang lang-en">3D CG & VFX · Kaywon University of Art & Design</span></div>
-        <div class="edu-desc"><span class="lang lang-kr">모션 그래픽 및 영상 제작 전반 프리/포스트 프로덕션 과정 이수</span><span class="lang lang-en">Completed pre/post-production coursework in motion graphics and video production</span></div>
-      </div>
-      <div class="edu-item">
-        <div class="edu-date">2005.02</div>
-        <div class="edu-name"><span class="lang lang-kr">디지털/전통 만화 예술 · (사)우리만화연대</span><span class="lang lang-en">Digital & Traditional Comic Art · Woori Manhwa Yeondae</span></div>
-        <div class="edu-desc"><span class="lang lang-kr">전문 만화 예술 과정 수료 (아날로그+디지털)</span><span class="lang lang-en">Completed professional comic art program (analog + digital)</span></div>
-      </div>
-    </div>
-    <div class="section">
-      <div class="section-head">
-        <span class="section-num">03</span>
-        <span class="section-title"><span class="lang lang-kr">보유 기술</span><span class="lang lang-en">Skills</span></span>
-      </div>
-      <div class="skill-cat">
-        <div class="skill-cat-name"><span class="lang lang-kr">이미지/영상 편집</span><span class="lang lang-en">Image / Video Editing</span></div>
-        <div class="skill-tags"><span class="tag">After Effects</span><span class="tag">Premiere Pro</span><span class="tag">Photoshop</span><span class="tag">Illustrator</span><span class="tag">Fresco</span><span class="tag">Animate</span></div>
-      </div>
-      <div class="skill-cat">
-        <div class="skill-cat-name"><span class="lang lang-kr">CNC 가공</span><span class="lang lang-en">CNC Machining</span></div>
-        <div class="skill-tags">
-          <span class="tag"><span class="lang lang-kr">목재</span><span class="lang lang-en">Wood</span></span>
-          <span class="tag"><span class="lang lang-kr">금속</span><span class="lang lang-en">Metal</span></span>
-          <span class="tag"><span class="lang lang-kr">알루미늄 복합 패널</span><span class="lang lang-en">Aluminum Composite Panel</span></span>
-          <span class="tag"><span class="lang lang-kr">폴리카보네이트 절단·조각</span><span class="lang lang-en">Polycarbonate Cutting & Engraving</span></span>
+      <div class="title">
+        <h3><span lang="ko">이력서</span><span lang="en">Résumé</span></h3>
+        <div class="actions no-print">
+          <button type="button" id="print" class="line"><span lang="ko">출력</span><span lang="en">Print</span></button>
+          <a class="fill" lang="ko" href="joobo-kim-resume-ko.pdf" download>PDF 다운로드</a>
+          <a class="fill" lang="en" href="joobo-kim-resume-en.pdf" download>Download PDF</a>
+          <a class="text" lang="ko" href="standard.html">한국 표준 이력서</a>
         </div>
       </div>
-      <div class="skill-cat">
-        <div class="skill-cat-name"><span class="lang lang-kr">기타</span><span class="lang lang-en">Other</span></div>
-        <div class="skill-tags">
-          <span class="tag"><span class="lang lang-kr">사진 촬영</span><span class="lang lang-en">Photography</span></span>
-          <span class="tag"><span class="lang lang-kr">드로잉</span><span class="lang lang-en">Drawing</span></span>
-          <span class="tag"><span class="lang lang-kr">아날로그/디지털 회화 및 만화</span><span class="lang lang-en">Analog/Digital Painting & Comics</span></span>
+
+      <ul id="career" class="career">
+        <li>
+          <span class="when"><span lang="ko">2010 – 현재</span><span lang="en">2010 – present</span></span>
+          <strong><span lang="ko">프리랜서 아티스트</span><span lang="en">Freelance Artist</span></strong>
+          <span><span lang="ko">개인 작업, 원격</span><span lang="en">Independent, Remote</span><small><span lang="ko">모션 그래픽, 애니메이션, 일러스트레이션 등 (포트폴리오: jubo.kim)</span><span lang="en">Motion graphics, animation, illustration and related work (portfolio: jubo.kim)</span></small></span>
+        </li>
+        <li>
+          <span class="when">2021.09 – 2021.12</span>
+          <strong><span lang="ko">애니메이터</span><span lang="en">Animator</span></strong>
+          <span><span lang="ko">(주) 아트플러스엠, 경기 부천</span><span lang="en">Art Plus M Co., Ltd., Bucheon, KR</span><small><span lang="ko">배경 채색, 드로잉, 레이아웃 작업 등</span><span lang="en">Background coloring, drawing, and layout work</span></small></span>
+        </li>
+        <li>
+          <span class="when">2021.03 – 2021.05</span>
+          <strong><span lang="ko">영상디자이너</span><span lang="en">Video Designer</span></strong>
+          <span><span lang="ko">(주) 경북디자인센터, 경북 영주</span><span lang="en">Gyeongbuk Design Center, Yeongju, KR</span><small><span lang="ko">영상 디자인 및 편집 작업 수행</span><span lang="en">Video design and editing</span></small></span>
+        </li>
+        <li>
+          <span class="when">2018 – 2020</span>
+          <strong><span lang="ko">웹 디자이너</span><span lang="en">Web Designer</span></strong>
+          <span><span lang="ko">CNC Channelsign LTD., 캐나다 BC주 버나비</span><span lang="en">CNC Channelsign LTD., Burnaby, BC, Canada</span><small><span lang="ko">반응형 웹 제작, 소셜 미디어 마케팅 이미지 제작, LED 광고물 디자인 및 도면 설계, CNC 가공</span><span lang="en">Responsive web development, social media marketing visuals, LED signage design &amp; drafting, CNC machining</span></small></span>
+        </li>
+        <li>
+          <span class="when">2017.09 – 2018.05</span>
+          <strong><span lang="ko">기술 상담 전문가</span><span lang="en">Technical Support Advisor</span></strong>
+          <span><span lang="ko">애플코리아 유한회사, 인천(재택)</span><span lang="en">Apple Korea LLC, Incheon, Remote</span><small><span lang="ko">iOS/iPad 하드웨어 및 소프트웨어 관련 고객 기술 상담</span><span lang="en">iOS/iPad hardware &amp; software customer technical support</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2016.06 – 2016.09</span>
+          <strong><span lang="ko">영상디자이너</span><span lang="en">Video Designer</span></strong>
+          <span><span lang="ko">(주) 쿵 게임즈, 서울 강남</span><span lang="en">Kung Games Co., Ltd., Gangnam, Seoul</span><small><span lang="ko">게임 관련 영상 디자인 및 홍보 영상 제작</span><span lang="en">Game-related video design and promotional video production</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2015.02 – 2015.05</span>
+          <strong><span lang="ko">웹디자인</span><span lang="en">Web Design</span></strong>
+          <span><span lang="ko">로얄금속공업(주), 경기 부천</span><span lang="en">Royal Metal Industrial Co., Ltd., Bucheon, KR</span><small><span lang="ko">웹사이트 디자인 및 관련 그래픽 작업</span><span lang="en">Website design and related graphic work</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2013.11 – 2014.05</span>
+          <strong><span lang="ko">전략기획</span><span lang="en">Strategic Planning</span></strong>
+          <span><span lang="ko">(주) 판다모코리아, 경기 성남</span><span lang="en">Pandamo Korea Co., Ltd., Seongnam, KR</span><small><span lang="ko">기업 전략 기획 및 사업 계획 수립</span><span lang="en">Corporate strategic planning and business plan development</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2013.04 – 2013.10</span>
+          <strong><span lang="ko">캐릭터디자인</span><span lang="en">Character Design</span></strong>
+          <span><span lang="ko">(주) 클래버가이즈, 서울 동대문구</span><span lang="en">Clevverguys Co., Ltd., Dongdaemun-gu, Seoul</span><small><span lang="ko">캐릭터 디자인 및 그래픽 콘셉트 개발</span><span lang="en">Character design and graphic concept development</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2012.09 – 2012.11</span>
+          <strong><span lang="ko">대선 홍보영상 및 유튜브 관리 담당</span><span lang="en">Presidential Campaign Video &amp; YouTube Manager</span></strong>
+          <span><span lang="ko">안철수의 진심캠프, 서울</span><span lang="en">Ahn Cheol-soo's Jinsim Campaign, Seoul, KR</span><small><span lang="ko">대통령 선거 홍보영상 제작 및 유튜브 채널 관리</span><span lang="en">Presidential campaign promotional video production and YouTube channel management</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2012.02 – 2012.04</span>
+          <strong><span lang="ko">영상디자인</span><span lang="en">Video Design</span></strong>
+          <span><span lang="ko">(주) 에이오비즈</span><span lang="en">AOBIZ Co., Ltd.</span><small><span lang="ko">영상 디자인 및 모션 그래픽 작업</span><span lang="en">Video design and motion graphics work</span></small></span>
+        </li>
+        <li class="more">
+          <span class="when">2008 – 2010</span>
+          <strong><span lang="ko">사진병</span><span lang="en">Combat Photographer</span></strong>
+          <span><span lang="ko">제3야전군사령부, 대한민국 용인</span><span lang="en">3rd Field Army Command, ROK Army, Yongin, KR</span><small><span lang="ko">야전군 행사 사진 촬영 및 기록, 앨범 및 그래픽 제작</span><span lang="en">Photographic documentation of field army events; album &amp; graphic production</span></small></span>
+        </li>
+      </ul>
+      <button type="button" id="more" class="text no-print" aria-expanded="false" aria-controls="career"><span lang="ko">전체 경력 12건 보기</span><span lang="en">Show all 12 jobs</span></button>
+
+      <div class="cols">
+        <div>
+          <h4><span lang="ko">학력·어학</span><span lang="en">Education</span></h4>
+          <ul class="plain">
+          <li><strong>IELTS General 7.0</strong><small>2020.02 · <span lang="ko">주한영국문화원 발행 · 인증번호 19KR017404KIMJ001G</span><span lang="en">Issued by British Council Korea · Cert. no. 19KR017404KIMJ001G</span></small></li>
+          <li><strong><span lang="ko">3D CG &amp; VFX · 계원예술대학교</span><span lang="en">3D CG &amp; VFX · Kaywon University of Art &amp; Design</span></strong><small>2012.02 · <span lang="ko">모션 그래픽 및 영상 제작 전반 프리/포스트 프로덕션 과정 이수</span><span lang="en">Completed pre/post-production coursework in motion graphics and video production</span></small></li>
+          <li><strong><span lang="ko">디지털/전통 만화 예술 · (사)우리만화연대</span><span lang="en">Digital &amp; Traditional Comic Art · Woori Manhwa Yeondae</span></strong><small>2005.02 · <span lang="ko">전문 만화 예술 과정 수료 (아날로그+디지털)</span><span lang="en">Completed professional comic art program (analog + digital)</span></small></li>
+          </ul>
+        </div>
+        <div>
+          <h4><span lang="ko">보유 기술</span><span lang="en">Skills</span></h4>
+          <ul class="plain">
+          <li><strong><span lang="ko">이미지/영상 편집</span><span lang="en">Image / Video Editing</span></strong><small>After Effects, Premiere Pro, Photoshop, Illustrator, Fresco, Animate</small></li>
+          <li><strong><span lang="ko">CNC 가공</span><span lang="en">CNC Machining</span></strong><small><span lang="ko">목재, 금속, 알루미늄 복합 패널, 폴리카보네이트 절단·조각</span><span lang="en">Wood, Metal, Aluminum Composite Panel, Polycarbonate Cutting &amp; Engraving</span></small></li>
+          <li><strong><span lang="ko">기타</span><span lang="en">Other</span></strong><small><span lang="ko">사진 촬영, 드로잉, 아날로그/디지털 회화 및 만화</span><span lang="en">Photography, Drawing, Analog/Digital Painting &amp; Comics</span></small></li>
+          </ul>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <span class="section-title"><span class="lang lang-kr">자격증 및 수료</span><span class="lang lang-en">Licenses & Certifications</span></span>
-    </div>
-    <div id="certList">
-      <div class="cert-group">
-        <div class="cert-group-title"><span class="lang lang-kr">디자인 · 영상 · 미술</span><span class="lang lang-en">Design, Video & Art</span> <span class="cert-count">7</span></div>
-        <div class="cert-item"><div class="cert-name">Fundamentals of Graphic Design <span class="lang lang-kr">(그래픽 디자인 기초)</span></div><div class="cert-meta">California Institute of the Arts · Apr 2026 · 10SDLMNX0USA</div></div>
-        <div class="cert-item"><div class="cert-name">Design Fundamentals with AI <span class="lang lang-kr">(AI를 활용한 디자인 기초)</span></div><div class="cert-meta">Adobe · Apr 2026 · WUUHKNLR474P</div></div>
-        <div class="cert-item"><div class="cert-name">Become a Graphic Designer <span class="lang lang-kr">(그래픽 디자이너 되기)</span></div><div class="cert-meta">LinkedIn · Feb 2023</div></div>
-        <div class="cert-item"><div class="cert-name">Graphic Design Foundations: Layout and Composition <span class="lang lang-kr">(그래픽 디자인 기초: 레이아웃과 구성)</span></div><div class="cert-meta">LinkedIn · Jan 2023</div></div>
-        <div class="cert-item"><div class="cert-name">Creative Video Editing Techniques <span class="lang lang-kr">(창의적 영상 편집 기법)</span></div><div class="cert-meta">LinkedIn · Jan 2023</div></div>
-        <div class="cert-item"><div class="cert-name">Modern Art &amp; Ideas <span class="lang lang-kr">(현대 미술과 아이디어)</span></div><div class="cert-meta">The Museum of Modern Art · Jan 2023 · RC2H4MJ9P282</div></div>
-        <div class="cert-item"><div class="cert-name">Foundations of User Experience (UX) Design <span class="lang lang-kr">(사용자 경험(UX) 디자인 기초)</span></div><div class="cert-meta">Google · Jan 2023 · 3ENNM4JDYBSY</div></div>
+      <h4 class="gap"><span lang="ko">강점</span><span lang="en">Strengths</span></h4>
+      <div class="cols three">
+        <div><h5><span lang="ko">지원 직무 수행 관련 차별화 역량 및 경험</span><span lang="en">Differentiated Capability &amp; Experience</span></h5><p><span lang="ko">다양한 산업군을 거치며 검증된 빠른 적응력과 탁월한 성과 창출 능력이 핵심입니다. 애플코리아 고객만족도 주간 1위 달성 및 캐나다 체류 중 IELTS 7.0 취득 등을 통해 글로벌 역량과 끈기를 증명했습니다.</span><span lang="en">Proven fast adaptability and strong performance across diverse industries. Ranked #1 in weekly customer satisfaction at Apple Korea, and earned IELTS 7.0 while based in Canada — evidence of global competence and persistence.</span></p></div>
+        <div><h5><span lang="ko">자기계발 및 성장 지향성</span><span lang="en">Self-Development &amp; Growth Orientation</span></h5><p><span lang="ko">끊임없이 새로운 기술과 표현 방식을 탐구하며 성장합니다. AI 도구 활용, 모션 그래픽, 전통-현대 융합 콘텐츠 제작 등 다양한 영역에서 실험과 학습을 이어가고 있습니다.</span><span lang="en">Continuously explores new technologies and expressive methods. Actively experiments with AI tools, motion graphics, and traditional-modern fusion content.</span></p></div>
+        <div><h5><span lang="ko">협업 및 커뮤니케이션</span><span lang="en">Collaboration &amp; Communication</span></h5><p><span lang="ko">다양한 팀과 클라이언트와의 협업 경험이 풍부하며, 명확한 커뮤니케이션을 통해 프로젝트를 성공적으로 완수해 왔습니다.</span><span lang="en">Extensive experience collaborating with diverse teams and clients, consistently delivering projects through clear communication.</span></p></div>
       </div>
-      <div class="cert-group hidden">
-        <div class="cert-group-title"><span class="lang lang-kr">AI · IT · 웹</span><span class="lang lang-en">AI, IT & Web</span> <span class="cert-count">13</span></div>
-        <div class="cert-item"><div class="cert-name">Google AI <span class="lang lang-kr">(구글 AI)</span></div><div class="cert-meta">Google · Apr 2026 · I2TCR2I94C1O</div></div>
-        <div class="cert-item"><div class="cert-name">AI for App Building <span class="lang lang-kr">(앱 빌딩을 위한 AI)</span></div><div class="cert-meta">Google · Apr 2026 · TR970MFQUCF5</div></div>
-        <div class="cert-item"><div class="cert-name">AI for Data Analysis <span class="lang lang-kr">(데이터 분석을 위한 AI)</span></div><div class="cert-meta">Google · Apr 2026 · 0J897WUSGE5E</div></div>
-        <div class="cert-item"><div class="cert-name">AI for Writing and Communicating <span class="lang lang-kr">(글쓰기와 커뮤니케이션을 위한 AI)</span></div><div class="cert-meta">Google · Apr 2026 · Y3WAUOFMAPJT</div></div>
-        <div class="cert-item"><div class="cert-name">AI for Research and Insights <span class="lang lang-kr">(연구와 인사이트를 위한 AI)</span></div><div class="cert-meta">Google · Apr 2026 · A3T2OJHXMJ4D</div></div>
-        <div class="cert-item"><div class="cert-name">AI for Brainstorming and Planning <span class="lang lang-kr">(브레인스토밍과 계획을 위한 AI)</span></div><div class="cert-meta">Google · Apr 2026 · 6T42DMX3ACLH</div></div>
-        <div class="cert-item"><div class="cert-name">AI Fundamentals <span class="lang lang-kr">(AI 기초)</span></div><div class="cert-meta">Google · Apr 2026 · Q1V06CRORQDT</div></div>
-        <div class="cert-item"><div class="cert-name">AI For Everyone <span class="lang lang-kr">(모두를 위한 AI)</span></div><div class="cert-meta">DeepLearning.AI · Jan 2023 · 55TZAJW4FL96</div></div>
-        <div class="cert-item"><div class="cert-name">Digital Thinking: Frameworks For Our Digital Reality <span class="lang lang-kr">(디지털 사고: 디지털 현실을 위한 프레임워크)</span></div><div class="cert-meta">University of California, Davis · Apr 2026 · BSBB9DBSKD1M</div></div>
-        <div class="cert-item"><div class="cert-name">What is the Metaverse? <span class="lang lang-kr">(메타버스란 무엇인가?)</span></div><div class="cert-meta">Meta · Feb 2023 · HU7Y67VGZ9PH</div></div>
-        <div class="cert-item"><div class="cert-name">Build Your Portfolio Website with HTML and CSS <span class="lang lang-kr">(HTML과 CSS로 포트폴리오 웹사이트 만들기)</span></div><div class="cert-meta">Coursera · Feb 2023 · 7XX3SQ82WRZF</div></div>
-        <div class="cert-item"><div class="cert-name">macOS Big Sur Essential Training <span class="lang lang-kr">(macOS Big Sur 필수 교육)</span></div><div class="cert-meta">LinkedIn · Feb 2023</div></div>
-        <div class="cert-item"><div class="cert-name">Technical Support Fundamentals <span class="lang lang-kr">(기술 지원 기초)</span></div><div class="cert-meta">Coursera · Feb 2023 · ANQTQU5KTJQ9</div></div>
-      </div>
-      <div class="cert-group hidden">
-        <div class="cert-group-title"><span class="lang lang-kr">어학</span><span class="lang lang-en">Language</span> <span class="cert-count">6</span></div>
-        <div class="cert-item"><div class="cert-name">IELTS General Task Band 7.0 <span class="lang lang-kr">(IELTS 제너럴 태스크 밴드 7.0)</span></div><div class="cert-meta">British Council · Feb 2020 · 19KR017404KIMJ001G</div></div>
-        <div class="cert-item"><div class="cert-name">Learn English: Beginning Grammar Specialization <span class="lang lang-kr">(영어 배우기: 초급 문법 전문과정)</span></div><div class="cert-meta">University of California, Irvine · Apr 2026 · 1I850WBE4L41</div></div>
-        <div class="cert-item"><div class="cert-name">Word Forms and Simple Present Tense <span class="lang lang-kr">(단어 형태와 단순 현재 시제)</span></div><div class="cert-meta">University of California, Irvine · Apr 2026 · 7994H9FWHYZJ</div></div>
-        <div class="cert-item"><div class="cert-name">Grammar and Punctuation <span class="lang lang-kr">(문법과 구두점)</span></div><div class="cert-meta">Coursera · Feb 2023 · HUGR8LHC39KP</div></div>
-        <div class="cert-item"><div class="cert-name">Training and Practicing in English Public Speaking <span class="lang lang-kr">(영어 발표 훈련 및 실습)</span></div><div class="cert-meta">Coursera · Feb 2023 · SNQZ8CK4NUMF</div></div>
-        <div class="cert-item"><div class="cert-name">A Bridge to the World: Korean Language for Advanced I <span class="lang lang-kr">(세계로 가는 다리: 고급 한국어 I)</span></div><div class="cert-meta">Coursera · Feb 2023 · F3WC3AULWCXN</div></div>
-      </div>
-      <div class="cert-group hidden">
-        <div class="cert-group-title"><span class="lang lang-kr">인문 · 사회 · 과학</span><span class="lang lang-en">Humanities, Society & Science</span> <span class="cert-count">13</span></div>
-        <div class="cert-item"><div class="cert-name">Learning and memory in the brain: a guide for teachers <span class="lang lang-kr">(뇌의 학습과 기억: 교사를 위한 가이드)</span></div><div class="cert-meta">University of Cambridge · May 2026 · 04NZVOTOXQRT</div></div>
-        <div class="cert-item"><div class="cert-name">Introduction to Cognitive Psychology and Neuropsychology <span class="lang lang-kr">(인지심리학 및 신경심리학 입문)</span></div><div class="cert-meta">University of Cambridge · May 2026 · 9HKOH3HF9JV6</div></div>
-        <div class="cert-item"><div class="cert-name">Positive Psychology: Martin E. P. Seligman’s Visionary Science <span class="lang lang-kr">(긍정심리학: 마틴 셀리그만의 비전 과학)</span></div><div class="cert-meta">Coursera · Oct 2023 · NVNGA6ZGHEZC</div></div>
-        <div class="cert-item"><div class="cert-name">The Addicted Brain <span class="lang lang-kr">(중독된 뇌)</span></div><div class="cert-meta">Coursera · Oct 2023 · JBL2RCNUDMYP</div></div>
-        <div class="cert-item"><div class="cert-name">The Korean Economic Development <span class="lang lang-kr">(한국의 경제 발전)</span></div><div class="cert-meta">Coursera · Oct 2023 · WFMW5WUWKDM5</div></div>
-        <div class="cert-item"><div class="cert-name">Introduction to Korean Philosophy and Culture <span class="lang lang-kr">(한국 철학과 문화 입문)</span></div><div class="cert-meta">Coursera · Feb 2023 · NT8P5F8AGNL4</div></div>
-        <div class="cert-item"><div class="cert-name">Healing with the Arts <span class="lang lang-kr">(예술로 치유하기)</span></div><div class="cert-meta">Coursera · Feb 2023 · PRSL3U5ZYDLE</div></div>
-        <div class="cert-item"><div class="cert-name">The Truth About Cats and Dogs <span class="lang lang-kr">(고양이와 개에 대한 진실)</span></div><div class="cert-meta">Coursera · Feb 2023 · A574JZRBMDEY</div></div>
-        <div class="cert-item"><div class="cert-name">Understanding Diversity and Inclusion <span class="lang lang-kr">(다양성과 포용성 이해하기)</span></div><div class="cert-meta">Coursera · Feb 2023 · NACDC8GWRKU2</div></div>
-        <div class="cert-item"><div class="cert-name">Shaping Urban Futures <span class="lang lang-kr">(도시 미래 설계)</span></div><div class="cert-meta">Coursera · Feb 2023 · 66QX62H2MUZT</div></div>
-        <div class="cert-item"><div class="cert-name">Renewable Energy and Green Building Entrepreneurship <span class="lang lang-kr">(재생에너지와 그린빌딩 기업가정신)</span></div><div class="cert-meta">Coursera · Feb 2023 · A7XRZMAAJW7K</div></div>
-        <div class="cert-item"><div class="cert-name">Transportation, Sustainable Buildings, Green Construction <span class="lang lang-kr">(교통, 지속가능 건물, 그린 건설)</span></div><div class="cert-meta">Coursera · Feb 2023 (Expired) · V4K843Y8NK7P</div></div>
-        <div class="cert-item"><div class="cert-name">From Climate Science to Action <span class="lang lang-kr">(기후 과학에서 행동으로)</span></div><div class="cert-meta">World Bank Group · Dec 2022 · GMAKE6CA7459</div></div>
-      </div>
-    </div>
-    <button class="accordion-btn" id="toggleCerts">더 보기 ▼</button>
-  </div>
 
-  <div class="section">
-    <div class="section-head">
-      <span class="section-num">05</span>
-      <span class="section-title"><span class="lang lang-kr">자기소개 및 강점</span><span class="lang lang-en">Profile & Strengths</span></span>
+      <h4 class="gap"><span lang="ko">자격증·수료 39건</span><span lang="en">39 certifications</span></h4>
+      <div class="certs">
+        <details>
+          <summary><span lang="ko">디자인 · 영상 · 미술</span><span lang="en">Design, Video &amp; Art</span> <span class="count">7</span></summary>
+          <ul>
+            <li>Fundamentals of Graphic Design <span lang="ko">(그래픽 디자인 기초)</span><small>California Institute of the Arts · 2026.04 · 10SDLMNX0USA</small></li>
+            <li>Design Fundamentals with AI <span lang="ko">(AI를 활용한 디자인 기초)</span><small>Adobe · 2026.04 · WUUHKNLR474P</small></li>
+            <li>Become a Graphic Designer <span lang="ko">(그래픽 디자이너 되기)</span><small>LinkedIn · 2023.02</small></li>
+            <li>Graphic Design Foundations: Layout and Composition <span lang="ko">(그래픽 디자인 기초: 레이아웃과 구성)</span><small>LinkedIn · 2023.01</small></li>
+            <li>Creative Video Editing Techniques <span lang="ko">(창의적 영상 편집 기법)</span><small>LinkedIn · 2023.01</small></li>
+            <li>Modern Art &amp; Ideas <span lang="ko">(현대 미술과 아이디어)</span><small>The Museum of Modern Art · 2023.01 · RC2H4MJ9P282</small></li>
+            <li>Foundations of User Experience (UX) Design <span lang="ko">(사용자 경험(UX) 디자인 기초)</span><small>Google · 2023.01 · 3ENNM4JDYBSY</small></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span lang="ko">AI · IT · 웹</span><span lang="en">AI, IT &amp; Web</span> <span class="count">13</span></summary>
+          <ul>
+            <li>Google AI <span lang="ko">(구글 AI)</span><small>Google · 2026.04 · I2TCR2I94C1O</small></li>
+            <li>AI for App Building <span lang="ko">(앱 빌딩을 위한 AI)</span><small>Google · 2026.04 · TR970MFQUCF5</small></li>
+            <li>AI for Data Analysis <span lang="ko">(데이터 분석을 위한 AI)</span><small>Google · 2026.04 · 0J897WUSGE5E</small></li>
+            <li>AI for Writing and Communicating <span lang="ko">(글쓰기와 커뮤니케이션을 위한 AI)</span><small>Google · 2026.04 · Y3WAUOFMAPJT</small></li>
+            <li>AI for Research and Insights <span lang="ko">(연구와 인사이트를 위한 AI)</span><small>Google · 2026.04 · A3T2OJHXMJ4D</small></li>
+            <li>AI for Brainstorming and Planning <span lang="ko">(브레인스토밍과 계획을 위한 AI)</span><small>Google · 2026.04 · 6T42DMX3ACLH</small></li>
+            <li>AI Fundamentals <span lang="ko">(AI 기초)</span><small>Google · 2026.04 · Q1V06CRORQDT</small></li>
+            <li>AI For Everyone <span lang="ko">(모두를 위한 AI)</span><small>DeepLearning.AI · 2023.01 · 55TZAJW4FL96</small></li>
+            <li>Digital Thinking: Frameworks For Our Digital Reality <span lang="ko">(디지털 사고: 디지털 현실을 위한 프레임워크)</span><small>University of California, Davis · 2026.04 · BSBB9DBSKD1M</small></li>
+            <li>What is the Metaverse? <span lang="ko">(메타버스란 무엇인가?)</span><small>Meta · 2023.02 · HU7Y67VGZ9PH</small></li>
+            <li>Build Your Portfolio Website with HTML and CSS <span lang="ko">(HTML과 CSS로 포트폴리오 웹사이트 만들기)</span><small>Coursera · 2023.02 · 7XX3SQ82WRZF</small></li>
+            <li>macOS Big Sur Essential Training <span lang="ko">(macOS Big Sur 필수 교육)</span><small>LinkedIn · 2023.02</small></li>
+            <li>Technical Support Fundamentals <span lang="ko">(기술 지원 기초)</span><small>Coursera · 2023.02 · ANQTQU5KTJQ9</small></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span lang="ko">어학</span><span lang="en">Language</span> <span class="count">6</span></summary>
+          <ul>
+            <li>IELTS General Task Band 7.0 <span lang="ko">(IELTS 제너럴 태스크 밴드 7.0)</span><small>British Council · 2020.02 · 19KR017404KIMJ001G</small></li>
+            <li>Learn English: Beginning Grammar Specialization <span lang="ko">(영어 배우기: 초급 문법 전문과정)</span><small>University of California, Irvine · 2026.04 · 1I850WBE4L41</small></li>
+            <li>Word Forms and Simple Present Tense <span lang="ko">(단어 형태와 단순 현재 시제)</span><small>University of California, Irvine · 2026.04 · 7994H9FWHYZJ</small></li>
+            <li>Grammar and Punctuation <span lang="ko">(문법과 구두점)</span><small>Coursera · 2023.02 · HUGR8LHC39KP</small></li>
+            <li>Training and Practicing in English Public Speaking <span lang="ko">(영어 발표 훈련 및 실습)</span><small>Coursera · 2023.02 · SNQZ8CK4NUMF</small></li>
+            <li>A Bridge to the World: Korean Language for Advanced I <span lang="ko">(세계로 가는 다리: 고급 한국어 I)</span><small>Coursera · 2023.02 · F3WC3AULWCXN</small></li>
+          </ul>
+        </details>
+        <details>
+          <summary><span lang="ko">인문 · 사회 · 과학</span><span lang="en">Humanities, Society &amp; Science</span> <span class="count">13</span></summary>
+          <ul>
+            <li>Learning and memory in the brain: a guide for teachers <span lang="ko">(뇌의 학습과 기억: 교사를 위한 가이드)</span><small>University of Cambridge · 2026.05 · 04NZVOTOXQRT</small></li>
+            <li>Introduction to Cognitive Psychology and Neuropsychology <span lang="ko">(인지심리학 및 신경심리학 입문)</span><small>University of Cambridge · 2026.05 · 9HKOH3HF9JV6</small></li>
+            <li>Positive Psychology: Martin E. P. Seligman’s Visionary Science <span lang="ko">(긍정심리학: 마틴 셀리그만의 비전 과학)</span><small>Coursera · 2023.10 · NVNGA6ZGHEZC</small></li>
+            <li>The Addicted Brain <span lang="ko">(중독된 뇌)</span><small>Coursera · 2023.10 · JBL2RCNUDMYP</small></li>
+            <li>The Korean Economic Development <span lang="ko">(한국의 경제 발전)</span><small>Coursera · 2023.10 · WFMW5WUWKDM5</small></li>
+            <li>Introduction to Korean Philosophy and Culture <span lang="ko">(한국 철학과 문화 입문)</span><small>Coursera · 2023.02 · NT8P5F8AGNL4</small></li>
+            <li>Healing with the Arts <span lang="ko">(예술로 치유하기)</span><small>Coursera · 2023.02 · PRSL3U5ZYDLE</small></li>
+            <li>The Truth About Cats and Dogs <span lang="ko">(고양이와 개에 대한 진실)</span><small>Coursera · 2023.02 · A574JZRBMDEY</small></li>
+            <li>Understanding Diversity and Inclusion <span lang="ko">(다양성과 포용성 이해하기)</span><small>Coursera · 2023.02 · NACDC8GWRKU2</small></li>
+            <li>Shaping Urban Futures <span lang="ko">(도시 미래 설계)</span><small>Coursera · 2023.02 · 66QX62H2MUZT</small></li>
+            <li>Renewable Energy and Green Building Entrepreneurship <span lang="ko">(재생에너지와 그린빌딩 기업가정신)</span><small>Coursera · 2023.02 · A7XRZMAAJW7K</small></li>
+            <li>Transportation, Sustainable Buildings, Green Construction <span lang="ko">(교통, 지속가능 건물, 그린 건설)</span><small>Coursera · 2023.02<span lang="ko"> (만료)</span><span lang="en"> (expired)</span> · V4K843Y8NK7P</small></li>
+            <li>From Climate Science to Action <span lang="ko">(기후 과학에서 행동으로)</span><small>World Bank Group · 2022.12 · GMAKE6CA7459</small></li>
+          </ul>
+        </details>
+      </div>
     </div>
-    <div class="about-item">
-      <div class="about-num">01</div>
-      <div class="about-title"><span class="lang lang-kr">지원 직무 수행 관련 차별화 역량 및 경험</span><span class="lang lang-en">Differentiated Capability & Experience</span></div>
-      <div class="about-desc"><span class="lang lang-kr">다양한 산업군을 거치며 검증된 빠른 적응력과 탁월한 성과 창출 능력이 핵심입니다. 애플코리아 고객만족도 주간 1위 달성 및 캐나다 체류 중 IELTS 7.0 취득 등을 통해 글로벌 역량과 끈기를 증명했습니다.</span><span class="lang lang-en">Proven fast adaptability and strong performance across diverse industries. Ranked #1 in weekly customer satisfaction at Apple Korea, and earned IELTS 7.0 while based in Canada — evidence of global competence and persistence.</span></div>
-    </div>
-    <div class="about-item">
-      <div class="about-num">02</div>
-      <div class="about-title"><span class="lang lang-kr">자기계발 및 성장 지향성</span><span class="lang lang-en">Self-Development & Growth Orientation</span></div>
-      <div class="about-desc"><span class="lang lang-kr">끊임없이 새로운 기술과 표현 방식을 탐구하며 성장합니다. AI 도구 활용, 모션 그래픽, 전통-현대 융합 콘텐츠 제작 등 다양한 영역에서 실험과 학습을 이어가고 있습니다.</span><span class="lang lang-en">Continuously explores new technologies and expressive methods. Actively experiments with AI tools, motion graphics, and traditional-modern fusion content.</span></div>
-    </div>
-    <div class="about-item">
-      <div class="about-num">03</div>
-      <div class="about-title"><span class="lang lang-kr">협업 및 커뮤니케이션</span><span class="lang lang-en">Collaboration & Communication</span></div>
-      <div class="about-desc"><span class="lang lang-kr">다양한 팀과 클라이언트와의 협업 경험이 풍부하며, 명확한 커뮤니케이션을 통해 프로젝트를 성공적으로 완수해 왔습니다.</span><span class="lang lang-en">Extensive experience collaborating with diverse teams and clients, consistently delivering projects through clear communication.</span></div>
-    </div>
-  </div>
+  </section>
 
-  <footer class="sig">
-    <div class="sig-meta"><span id="todayDate"></span></div>
-    <address class="footer-contact" aria-label="Contact">
-      <span>Joobo Kim</span>
-      <a href="mailto:hi@jubo.kim">hi@jubo.kim</a>
-      <a href="https://jubo.kim">jubo.kim</a>
-      <a href="tel:+821021424936">+82 10 2142 4936</a>
-    </address>
-  </footer>
-</div>
-<script>
-document.querySelectorAll('#langGroup button').forEach(btn=>{btn.addEventListener('click',()=>{document.body.className='lang-'+btn.dataset.lang;document.querySelectorAll('#langGroup button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');});});
-document.getElementById('themeToggle').addEventListener('click',()=>document.documentElement.classList.toggle('dark'));
-document.getElementById('printBtn').addEventListener('click',()=>window.print());
-document.getElementById('pdfBtn').addEventListener('click',()=>{html2pdf().set({margin:10,filename:'Joobo_Kim_Resume.pdf',image:{type:'jpeg',quality:0.98},html2canvas:{scale:2},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(document.getElementById('sheet')).save();});
-document.getElementById('toggleCerts').addEventListener('click',function(){const hidden=document.querySelectorAll('.cert-item.hidden,.cert-group.hidden');const expanded=this.textContent.includes('접기');hidden.forEach(el=>el.style.display=expanded?'none':'block');this.textContent=expanded?'더 보기 ▼':'접기 ▲';});
-document.getElementById('todayDate').textContent=new Date().toISOString().slice(0,10);
-// Avoid restoring an obsolete scroll offset after a content or language change.
-window.addEventListener('pageshow', () => {
-  const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-  if (window.scrollY > maxY) window.scrollTo(0, maxY);
-});
+  <section id="work" class="wrap">
+    <h2><span lang="ko">포트폴리오</span><span lang="en">Portfolio</span></h2>
+    <div class="fold">
+        <details id="pictures" name="work" open>
+          <summary><span lang="ko">그림</span><span lang="en">Pictures</span></summary>
+          <ul class="grid">
+            <li><a class="shot" href="../portfolio/assets/slide-10.webp">
+              <img src="../portfolio/assets/slide-10.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">Orangesprocket 스팀펑크 일러스트: 잠수정</span><span lang="en">Orangesprocket steampunk illustration: submarine</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-16.webp">
+              <img src="../portfolio/assets/slide-16.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">Orangesprocket 스팀펑크 일러스트: 비행선</span><span lang="en">Orangesprocket steampunk illustration: airship</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-12.webp">
+              <img src="../portfolio/assets/slide-12.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">Orangesprocket 스팀펑크 일러스트: 기관차</span><span lang="en">Orangesprocket steampunk illustration: locomotive</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-20.webp">
+              <img src="../portfolio/assets/slide-20.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">제국과 왕국, 게임 메인 일러스트</span><span lang="en">Empire and Kingdoms, main game illustration</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-24.webp">
+              <img src="../portfolio/assets/slide-24.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">제국과 왕국, 캐릭터 카드</span><span lang="en">Empire and Kingdoms, character cards</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-29.webp">
+              <img src="../portfolio/assets/slide-29.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">판툰 홍보 광고 일러스트</span><span lang="en">Pantoon advertising illustration</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-38.webp">
+              <img src="../portfolio/assets/slide-38.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">만화 전자상가</span><span lang="en">Comic: Electronic Complex</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-42.webp">
+              <img src="../portfolio/assets/slide-42.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">Doodle 드로잉</span><span lang="en">Doodle drawing</span></span></a></li>
+          </ul>
+          <p><a href="../portfolio/"><span lang="ko">전체 작품 38장 보기</span><span lang="en">See all 38 slides</span></a></p>
+        </details>
+        <details id="video" name="work">
+          <summary><span lang="ko">영상</span><span lang="en">Video</span></summary>
+          <ul class="grid">
+            <li><a class="shot" href="../portfolio/assets/slide-03.webp">
+              <img src="../portfolio/assets/slide-03.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">브래드이발소, 캐릭터 소스 및 장면 편집</span><span lang="en">Bread Barbershop, character assets and scene editing</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-04.webp">
+              <img src="../portfolio/assets/slide-04.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">소름 아파트 세탁소, 캐릭터 소스</span><span lang="en">Goosebumps Apt. Laundry Shop, character assets</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-06.webp">
+              <img src="../portfolio/assets/slide-06.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">클림트 인사이드, 전시 애니메이션</span><span lang="en">Klimt Inside, exhibition animation</span></span></a></li>
+            <li><a class="shot" href="../portfolio/assets/slide-34.webp">
+              <img src="../portfolio/assets/slide-34.webp" alt="" width="1600" height="1200" loading="lazy">
+              <span><span lang="ko">진정한 친구, 광고 스토리보드</span><span lang="en">True Friend, commercial storyboard</span></span></a></li>
+          </ul>
+          <p class="links"><a href="https://www.youtube.com/channel/UCDtYzUxA1mJwEnZXLxCkp3g"><span lang="ko">하늘그네 유튜브 채널</span><span lang="en">SkySwing on YouTube</span></a>
+          <a href="https://docs.google.com/presentation/d/1q1xuxjuLV2_f1vMxl2vSpOtYxfI-D3rfFukRiZ2JWzM/preview"><span lang="ko">움직이는 원본 보기 (구글 슬라이드)</span><span lang="en">Watch the moving originals (Google Slides)</span></a></p>
+        </details>
+        <details id="signs" name="work">
+          <summary><span lang="ko">간판제작</span><span lang="en">Signs</span></summary>
+          <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
+        </details>
+        <details id="architecture" name="work">
+          <summary><span lang="ko">건축</span><span lang="en">Architecture</span></summary>
+          <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
+        </details>
+        <details id="music" name="work">
+          <summary><span lang="ko">음악</span><span lang="en">Music</span></summary>
+          <p class="soon"><span lang="ko">자료 준비 중입니다.</span><span lang="en">Coming soon.</span></p>
+        </details>
+        <details id="games" name="work">
+          <summary><span lang="ko">게임·웹</span><span lang="en">Games &amp; web</span></summary>
+          <ul class="grid">
+            <li><a class="game" href="../../games/boss/"><img src="../../games/boss/assets/neighborhood.webp" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">사장님, 사장님!</strong><small><span lang="ko">경영 시뮬레이션</span><span lang="en">Business simulation</span></small></span></a></li>
+            <li><a class="game" href="https://kimjubo.github.io/cheolgap-jeonseon/"><img src="https://raw.githubusercontent.com/kimjubo/cheolgap-jeonseon/main/og.jpg" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">철갑 전선</strong><small><span lang="ko">타워 디펜스</span><span lang="en">Tower defense</span></small></span></a></li>
+            <li><a class="game" href="https://kimjubo.github.io/vs-ai/"><img src="https://raw.githubusercontent.com/kimjubo/vs-ai/main/public/art/cover.jpg" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">VS.AI</strong><small><span lang="ko">종스크롤 슈팅</span><span lang="en">Vertical shooter</span></small></span></a></li>
+            <li><a class="game" href="../../games/ladder/"><img src="https://raw.githubusercontent.com/kimjubo/laddergame/main/public/og.jpg" alt="" width="800" height="450" loading="lazy">
+              <span><strong lang="ko" class="keep">사다리게임</strong><small><span lang="ko">사다리 타기 도구</span><span lang="en">Ladder game tool</span></small></span></a></li>
+          </ul>
+          <p><a href="../../projects/"><span lang="ko">웹 프로젝트 모음</span><span lang="en">Web projects</span></a></p>
+        </details>
+    </div>
+  </section>
 
-</script>
+  <section id="contact" class="wrap contact">
+    <div>
+      <h2><span lang="ko">연락하기</span><span lang="en">Contact</span></h2>
+      <p><span lang="ko">필요한 작업을 적어 보내 주세요. 메일로 답장드립니다.</span><span lang="en">Tell me what you need. I will reply by email.</span></p>
+      <p><a href="mailto:hi@jubo.kim"><strong>hi@jubo.kim</strong></a></p>
+    </div>
+    <form id="form">
+      <div class="two">
+        <label><span lang="ko">이름 (필수)</span><span lang="en">Name (required)</span><input name="name" autocomplete="name" maxlength="80" required></label>
+        <label><span lang="ko">회신 이메일 (필수)</span><span lang="en">Reply email (required)</span><input type="email" name="email" autocomplete="email" maxlength="200" required></label>
+      </div>
+      <label><span lang="ko">의뢰 종류 (필수)</span><span lang="en">Type of work (required)</span>
+        <select name="kind" required>
+              <option value="" data-en="Choose one">선택</option>
+              <option value="그림" data-en="Pictures">그림</option>
+              <option value="영상" data-en="Video">영상</option>
+              <option value="간판제작" data-en="Signs">간판제작</option>
+              <option value="건축" data-en="Architecture">건축</option>
+              <option value="음악" data-en="Music">음악</option>
+              <option value="게임·웹" data-en="Games &amp; web">게임·웹</option>
+              <option value="기타" data-en="Other">기타</option>
+        </select>
+      </label>
+      <fieldset>
+        <legend><span lang="ko">예상 비용</span><span lang="en">Estimated budget</span></legend>
+        <div class="pick">
+              <label><input type="radio" name="budget" value="50만 원 미만"><span><span lang="ko">50만 원 미만</span><span lang="en">Under ₩500k</span></span></label>
+              <label><input type="radio" name="budget" value="50만~200만 원"><span><span lang="ko">50만~200만 원</span><span lang="en">₩500k–2M</span></span></label>
+              <label><input type="radio" name="budget" value="200만 원 이상"><span><span lang="ko">200만 원 이상</span><span lang="en">Over ₩2M</span></span></label>
+              <label><input type="radio" name="budget" value="미정" checked><span><span lang="ko">미정</span><span lang="en">Not sure</span></span></label>
+        </div>
+      </fieldset>
+      <label><span lang="ko">추가설명 (필수)</span><span lang="en">Details (required)</span><textarea name="details" rows="6" maxlength="5000" required></textarea></label>
+      <label class="trap" aria-hidden="true">website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <div class="actions">
+        <button class="fill big"><span lang="ko">보내기</span><span lang="en">Send</span></button>
+        <p id="status" role="status"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Joobo Kim</span><span><a href="mailto:hi@jubo.kim">hi@jubo.kim</a> · <a href="tel:+821021424936">+82 10 2142 4936</a></span></div></footer>
+
+<dialog id="viewer" aria-label="작품 크게 보기">
+  <img alt="">
+  <p></p>
+  <button type="button" class="line"><span lang="ko">닫기</span><span lang="en">Close</span></button>
+</dialog>
 </body>
 </html>
