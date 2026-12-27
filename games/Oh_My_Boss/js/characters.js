@@ -347,9 +347,10 @@ G.pet = i => {
 
 /* ── 썸네일 ── 화면 밖 렌더러로 한 번 찍어 이미지로 재사용 */
 let shot; const shots = new Map();
+const booth = () => { if (!shot) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(); r.setPixelRatio(1); s.add(new THREE.HemisphereLight('#ffffff', '#ffe0c0', 2.1)); const d = new THREE.DirectionalLight('#fff3df', 2.2); d.position.set(2, 4, 5); s.add(d); shot = { r, s, c: new THREE.PerspectiveCamera(30, 1, .1, 60) }; } return shot; };
 G.snap = (key, make, { size = 220, y = 1.1, dist = 3.2, h = 1.5, yaw = .3, bg = null } = {}) => {
   if (shots.has(key)) return shots.get(key);
-  if (!shot) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(); r.setPixelRatio(1); s.add(new THREE.HemisphereLight('#ffffff', '#ffe0c0', 2.1)); const d = new THREE.DirectionalLight('#fff3df', 2.2); d.position.set(2, 4, 5); s.add(d); shot = { r, s, c: new THREE.PerspectiveCamera(30, 1, .1, 60) }; }
+  booth();
   const o = make(), root = o.root || o; o.update?.(.016, 0); root.rotation.y = yaw; shot.s.add(root); shot.r.setSize(size, size, false); shot.r.setClearColor(bg || '#000000', bg ? 1 : 0);
   shot.c.position.set(0, h, dist); shot.c.lookAt(0, y, 0); shot.r.render(shot.s, shot.c); const u = shot.r.domElement.toDataURL('image/webp', .9); shot.s.remove(root); G.dispose(root); shots.set(key, u); return u;
 };
@@ -358,6 +359,16 @@ G.outfitShot = (i, face, hat) => G.snap(`o${i}-${face}-${hat}`, () => G.boss({ f
 G.petShot = i => G.snap('p' + i, () => G.pet(i), { y: .48, h: .8, dist: 2.6, yaw: .5 });
 G.staffShot = i => G.snap('s' + i, () => G.staff(i), i === 10 ? { y: .68, h: .95, dist: 3.1 } : { y: 1.1, h: 1.4, dist: 4.5 });
 G.guestShot = sp => G.snap('g' + sp, () => animal(sp, { shirt: '#6fb6d9' }), { y: 1.1, h: 1.4, dist: 4.5 });
+/* 살아 있는 초상화: 같은 렌더러로 매 장면 그려 작은 캔버스에 옮긴다. */
+const LIVE = 224;
+G.livePortraits = chars => {
+  chars.forEach(c => { c.root.visible = false; booth().s.add(c.root); });
+  return {
+    paint(dt, canvases) { const { r, s, c } = booth(), z = r.domElement; if (z.width !== LIVE || z.height !== LIVE) r.setSize(LIVE, LIVE, false); r.setClearColor('#000000', 0); c.position.set(0, 1.4, 4.7); c.lookAt(0, 1.08, 0);
+      chars.forEach((o, i) => { o.update(dt, 0); const cv = canvases[i]; if (!cv) return; if (cv.width !== LIVE) cv.width = cv.height = LIVE; o.root.visible = true; r.render(s, c); o.root.visible = false; const x = cv.getContext('2d'); x.clearRect(0, 0, LIVE, LIVE); x.drawImage(z, 0, 0); }); },
+    dispose() { chars.forEach(o => { shot.s.remove(o.root); G.dispose(o.root); }); }
+  };
+};
 G.bossShot = a => G.snap(`b${a.face}${a.outfit}${a.hat}`, () => G.boss(a), { y: 1.43, h: 1.5, dist: 3.35 });
 G.keeperShot = (k, make) => G.snap('k' + k, make, { y: 1.38, h: 1.45, dist: 3.4 });
 })();

@@ -241,10 +241,13 @@ G.playGame = (id, avatar, renderer, root) => new Promise(resolve => {
   const pause = on => { if (on && (state === 'play' || state === 'count')) { G.resumeTo = state; state = 'pause'; $('.gpause').hidden = false; $('[data-g=resume]').focus(); } else if (!on && state === 'pause') { state = 'count'; cd = 3.2; last = -1; $('.gpause').hidden = true; } };
   ev(document, ['visibilitychange', () => document.hidden && pause(true)]); ev(window, ['keydown', e => { if (e.key === 'Escape' || e.key === 'p') { e.preventDefault(); return pause(state !== 'pause'); } if (!live() || e.repeat && !e.key.startsWith('Arrow')) return; if (['ArrowLeft', 'ArrowRight', ' ', 'Backspace', 'Enter'].includes(e.key)) e.preventDefault(); L.key?.(e.key); }]);
   const end = r => { G.killScope('game'); G.scope = null; offs.forEach(f => f()); G.frame = null; G.game = null; root.hidden = true; root.innerHTML = ''; root.className = ''; G.dispose(scene); resolve(r); };
+  /* 카운트가 끝나기 전과 끝난 뒤에는 게임 버튼이 눌리지 않는다. */
+  ev(root, ['click', e => { if (!live() && !e.target.closest('[data-g]')) { e.preventDefault(); e.stopPropagation(); } }], true);
   ev(root, ['click', e => { const a = e.target.closest('[data-g]')?.dataset.g; if (a === 'pause') pause(true); if (a === 'resume') pause(false); if (a === 'restart') end({ restart: true }); if (a === 'quit') end(null); }]);
   const score = () => clamp(L.perf(), .2, 1.15); let st = '', tm = '', stars = 0; G.game = { g, L, pause, id: G.GAMES.indexOf(meta), get state() { return state; }, score, end };
   G.frame = dt => {
     if (state === 'pause') { renderer.render(scene, cam); return; } g.t += dt; G.tick(dt); g.fx.update(dt); if (G.game?.g !== g) return;
+    root.classList.toggle('hold', !live());
     if (state === 'count') { cd -= dt; const n = Math.ceil(cd - .2); if (n !== last) { last = n; const e = $('.gcount'); e.textContent = n > 0 ? n : '시작!'; e.className = 'gcount'; void e.offsetWidth; e.className = 'gcount show'; G.sfx(n > 0 ? 'count' : 'go'); } if (cd <= -.35) { state = 'play'; $('.gcount').className = 'gcount'; } }
     else if (state === 'play') { L.update(dt); if (meta.time && !g.paused2) { const b = Math.ceil(g.left); g.left = Math.max(0, g.left - dt); if (b !== Math.ceil(g.left) && g.left < 5) G.sfx('tick'); if (g.left <= 0) g.finish(); } }
     else if (state === 'end') { cd -= dt; if (cd <= 0) return end({ score: score(), detail: L.detail(), notes: L.notes?.() }); }
