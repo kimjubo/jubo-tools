@@ -51,7 +51,9 @@ const extras=()=>({seed:0,uid:'',company:'',resumes:[],board:[],read:[],exams:{}
 /* 앞지른 가상 회사마다 혜택 하나와 마을 장식 하나가 열린다. */
 const PERKS=[['🍭','솜사탕 수레','지원자가 분기마다 5명 찾아와요'],['✏️','커다란 연필','연구비가 5% 줄어요'],['🏡','숲속 정자','대출 한도가 5,000만원이 돼요'],['🌟','별 조명탑','모든 가게 관리비가 5% 줄어요'],['🐋','고래 동상','연말 총회를 지지율 +10으로 시작해요']],perk=(s,k)=>!!s.beat['ai'+k];
 const newBoard=s=>{s.board=shuffleBy(people.length,s.seed+s.turn*97).filter(id=>!s.staff.some(p=>p.id===id)&&!s.resumes.includes(id)).slice(0,perk(s,0)?5:4);return s;};
-const fresh=(seed=0,uid='')=>newBoard({version:1,turn:0,cash:1500,debt:0,bank:0,stars:5,xp:0,rep:55,listed:false,stock:100,issued:false,staff:[{id:0,level:1,store:0,mood:80}],stores:[{id:0,stats:[1,1,1],green:false}],history:[],log:['할머니가 물려준 빵집. 오늘부터 내가 사장이다!'],eventTurn:-1,won:false,...extras(),seed,uid});
+/* 시작 가게(본점). 빵집이 아니면 그 가게 값만큼 대출을 안고 시작해 순자산은 모두 같다. 첫 동료는 그 가게에 잘 맞는 사람이다. */
+const STARTERS=[0,1,3,8,2],BAKERY=1000,price=(s,id)=>id===0&&s.home?BAKERY:stores[id].price;
+const fresh=(seed=0,uid='',home=0)=>newBoard({version:1,turn:0,cash:1500,bank:0,stars:5,xp:0,rep:55,listed:false,stock:100,issued:false,staff:[{id:STARTERS[home],level:1,store:home,mood:80}],stores:[{id:home,stats:[1,1,1],green:false}],history:[],log:[home?`${stores[home].name}. 대출을 안고 문을 열었다. 오늘부터 내가 사장이다!`:'할머니가 물려준 빵집. 오늘부터 내가 사장이다!'],eventTurn:-1,won:false,...extras(),seed,uid,home,visit:{[home]:0},debt:stores[home].price});
 /* 이력서에서는 능력 하나가 가려져 있고, 실제 값은 이력서와 1까지 다를 수 있다. */
 const hidden=(s,id)=>({hid:hash(s.seed+11,id)%3,adj:hash(s.seed+7,id)%3-1}),skills=p=>people[p.id][3].map((v,i)=>i===p.hid?clamp(v+p.adj,1,5):v),applicants=s=>s.board.filter(id=>!s.staff.some(p=>p.id===id)&&!s.resumes.includes(id));
 const crew=(s,id)=>s.staff.filter(p=>p.store===id),capacity=s=>s.stores.length*CREW;
@@ -59,7 +61,7 @@ const crew=(s,id)=>s.staff.filter(p=>p.store===id),capacity=s=>s.stores.length*C
 const seat=(s,p,want)=>{const b=[want,...s.stores.map(b=>b.id)].find(id=>s.stores.some(b=>b.id===id)&&s.staff.filter(q=>q!==p&&q.store===id).length<CREW);p.store=b===undefined?WAIT:b;};
 /* 레벨마다 호칭 하나. 레벨이 오를수록 경험이 더 많이 필요하다. */
 const TITLES=['새내기 점주','성실한 점주','골목 사장님','단골 부자','골목대장','소문난 경영인','마을의 자랑','장사의 달인','경영 명장','전설의 사장님'],LEVELS=[0,3,7,12,18,25,33,42,52,63],level=s=>LEVELS.filter(n=>s.xp>=n).length,toLevel=s=>level(s)<LEVELS.length?LEVELS[level(s)]-s.xp:0,title=lv=>TITLES[lv-1];
-const net=s=>Math.round(s.cash+s.bank-s.debt+s.stores.reduce((a,b)=>a+800+stores[b.id].price+b.stats.reduce((x,y)=>x+y,0)*120,0));
+const net=s=>Math.round(s.cash+s.bank-s.debt+s.stores.reduce((a,b)=>a+800+price(s,b.id)+b.stats.reduce((x,y)=>x+y,0)*120,0));
 /* 외관 단계: 연구 합계 8에서 2단계, 14에서 3단계 */
 const STAGES=[8,14],points=b=>b.stats.reduce((x,y)=>x+y,0),stage=b=>1+STAGES.filter(n=>points(b)>=n).length,toNext=b=>stage(b)>2?0:STAGES[stage(b)-1]-points(b);
 const wage=p=>people[p.id][4]*(1+(p.level-1)*.2);
@@ -91,10 +93,10 @@ const act={
 upgradeCost:(s,id,i)=>Math.round(own(s,id).stats[i]*180*COST[id]*(perk(s,1)?.95:1)/10)*10,
 upgrade(s,id,i){const b=own(s,id);if(!b||b.stats[i]>=MAX_STAT)return no('이미 최고 단계예요.');const c=act.upgradeCost(s,id,i);if(!spend(s,c))return poor(s,c);const g=stage(b);b.stats[i]++;s.quests.research=true;return yes(stage(b)>g?`새 단장 완료! ${stores[id].name} 외관이 ${stage(b)}단계가 됐어요.`:`${['제품','서비스','홍보'][i]} 연구 완료! Lv.${b.stats[i]}이 됐어요.`);},
 green(s,id){const b=own(s,id);if(!b||b.green)return no('이미 친환경 가게예요.');if(!spend(s,350))return poor(s,350);b.green=true;s.rep=Math.min(100,s.rep+3);return yes('친환경 가게로 바꿨어요. 관리비가 줄고 평판이 올랐어요.');},
-buy(s,id){if(!stores[id]||own(s,id))return no('이미 우리 가게예요.');const c=stores[id].price;if(!spend(s,c))return poor(s,c);s.stores.push({id,stats:[1,1,1],green:false});s.visit[id]=s.turn;s.xp+=2;s.quests.expand=true;note(s,`${stores[id].name} 개점! 새로운 동료를 기다려요.`);return yes(`${stores[id].name}, 오늘부터 우리 가게예요!`);},
-sellValue(s,id){return Math.round(stores[id].price*.65+own(s,id).stats.reduce((a,c)=>a+c,0)*80);},
-sell(s,id){if(id===0||!own(s,id))return no('본점은 팔 수 없어요.');const v=act.sellValue(s,id);s.cash+=v;const out=crew(s,id);s.stores=s.stores.filter(b=>b.id!==id);out.forEach(p=>seat(s,p,0));note(s,`${stores[id].name}을 매각했어요.`);return yes(`${won(v)}을 받았어요. 직원은 자리가 있는 가게로 옮겼어요.`);},
-merge(s,id,target){const a=own(s,id),b=own(s,target);if(!a||!b||id===target||target===0)return no('합칠 수 없는 가게예요.');a.stats=a.stats.map((v,i)=>Math.min(MAX_STAT,v+Math.ceil(b.stats[i]/2)));const out=crew(s,target);s.stores=s.stores.filter(x=>x.id!==target);out.forEach(p=>seat(s,p,id));note(s,'가게 역량을 합쳐 더 단단해졌어요.');return yes('합병 완료! 연구 능력의 절반을 이어받았어요.');},
+buy(s,id){if(!stores[id]||own(s,id))return no('이미 우리 가게예요.');const c=price(s,id);if(!spend(s,c))return poor(s,c);s.stores.push({id,stats:[1,1,1],green:false});s.visit[id]=s.turn;s.xp+=2;s.quests.expand=true;note(s,`${stores[id].name} 개점! 새로운 동료를 기다려요.`);return yes(`${stores[id].name}, 오늘부터 우리 가게예요!`);},
+sellValue(s,id){return Math.round(price(s,id)*.65+own(s,id).stats.reduce((a,c)=>a+c,0)*80);},
+sell(s,id){if(id===s.home||!own(s,id))return no('본점은 팔 수 없어요.');const v=act.sellValue(s,id);s.cash+=v;const out=crew(s,id);s.stores=s.stores.filter(b=>b.id!==id);out.forEach(p=>seat(s,p,s.home));note(s,`${stores[id].name} 매각을 마쳤어요.`);return yes(`${won(v)}을 받았어요. 직원은 자리가 있는 가게로 옮겼어요.`);},
+merge(s,id,target){const a=own(s,id),b=own(s,target);if(!a||!b||id===target||target===s.home)return no('합칠 수 없는 가게예요.');a.stats=a.stats.map((v,i)=>Math.min(MAX_STAT,v+Math.ceil(b.stats[i]/2)));const out=crew(s,target);s.stores=s.stores.filter(x=>x.id!==target);out.forEach(p=>seat(s,p,id));note(s,'가게 역량을 합쳐 더 단단해졌어요.');return yes('합병 완료! 연구 능력의 절반을 이어받았어요.');},
 hire(s,id){if(!people[id]||mate(s,id))return no('이미 함께하는 동료예요.');if(!s.resumes.includes(id)&&!s.board.includes(id))return no('이번 분기에는 지원하지 않았어요.');if(s.staff.length>=capacity(s))return no('한 가게에 3명까지예요. 가게를 늘려 주세요.');const c=people[id][4]*3;if(!spend(s,c))return poor(s,c);const h=hidden(s,id),p={id,level:1,store:WAIT,mood:80,...h};s.staff.push(p);seat(s,p,s.stores[0].id);s.resumes=s.resumes.filter(x=>x!==id);s.quests.team=true;note(s,`${people[id][0]} 합류! 함께 성장해요.`);return yes(`${people[id][0]} 합류! 가려져 있던 ${['제품','서비스','홍보'][h.hid]} 능력은 ${skills(p)[h.hid]}${h.adj>0?', 이력서보다 뛰어나요!':h.adj<0?', 기대보단 조금 낮아요.':'이에요.'}`);},
 keep(s,id){if(!applicants(s).includes(id))return no('보관할 수 없는 이력서예요.');if(s.resumes.length>=KEEP_MAX)return no('이력서는 10명까지 보관할 수 있어요.');s.resumes.push(id);return yes(`${people[id][0]}의 이력서를 보관했어요. (${s.resumes.length}/${KEEP_MAX})`);},
 drop(s,id){if(!s.resumes.includes(id))return no('보관하지 않은 이력서예요.');s.resumes=s.resumes.filter(x=>x!==id);return yes('이력서를 돌려보냈어요.');},
@@ -119,8 +121,9 @@ speech(s,who){const p=mate(s,who);if(!p)return'boss';const k=skills(p);return['p
 setPlan(s,k){const p=plans(s).find(x=>x.k===k);if(!p||!planDue(s))return no('지금은 목표를 정할 때가 아니에요.');s.plan={k,y:yearOf(s.turn),turn:s.turn,base:p.base,target:p.target};return yes('올해 목표를 정했어요!');},
 /* 총회 결과를 회사에 반영한다. how: 2 모두 설득, 1 과반 지지, 0 실패 */
 closeHall(s,h){if(!hallDue(s)||h.y!==yearOf(s.turn)-1)return no('이미 끝난 총회예요.');const how=h.rows.every(r=>r.doubt<=0)?2:h.support>=50?1:0,goal=h.goal,boss=how&&h.used.includes(null)?1:0,x={how,goal,trust:[-5,5,8][how],rep:[-4,4,6][how],stars:[0,2,3][how]+(goal?2:0),xp:[0,2,3][how]+boss,stock:s.listed?[-8,8,15][how]:0};s.hallYear=h.y;s.trust=x.trust;s.rep=clamp(s.rep+x.rep,10,100);s.stars+=x.stars;s.xp+=x.xp;s.stock=Math.max(10,Math.round(s.stock*(1+x.stock/100)));note(s,`${h.y+1}년째 연말 ${s.listed?'주주총회':'이웃 보고회'}: ${['아쉬운 결과였어요.','과반의 지지를 얻었어요.','모두를 설득했어요!'][how]}`);return{ok:true,msg:'',...x};},
+rescueDebt:s=>s.debt>5000?s.debt:LOAN_LIMIT,
 canRescue(s){return s.cash<0&&s.cash+s.bank+(loanLimit(s)-s.debt)<0;},
-rescue(s){if(!act.canRescue(s))return no('예금 인출이나 대출로 먼저 해결할 수 있어요.');s.cash=500;s.bank=0;s.debt=LOAN_LIMIT;s.rep=Math.max(10,s.rep-15);note(s,'회생 지원으로 재출발. 부채 3,000만원을 안고 다시 시작해요.');return yes('회생 지원을 받았어요. 다시 시작해 봐요!');},
+rescue(s){if(!act.canRescue(s))return no('예금 인출이나 대출로 먼저 해결할 수 있어요.');s.cash=500;s.bank=0;s.debt=act.rescueDebt(s);s.rep=Math.max(10,s.rep-15);note(s,`회생 지원으로 재출발. 대출 ${won(s.debt)}을 안고 다시 시작해요.`);return yes('회생 지원을 받았어요. 다시 시작해 봐요!');},
 event(s){if(s.turn%4!==2||s.eventTurn===s.turn)return null;const n=(s.turn-2)/4,e=EVENTS[n%EVENTS.length],sales=forecast(s,.8).sales;return e.kind==='good'?e:{...e,cost:Math.max(50,Math.round(sales*e.rate/10)*10)};},
 answerEvent(s,accept){const e=act.event(s);if(!e)return no('이미 결정했어요.');if(accept&&!spend(s,e.cost))return poor(s,e.cost);s.eventTurn=s.turn;if(!accept)return yes(e.kind==='deal'?'이번에는 투자하지 않기로 했어요.':'다음 기회에 함께하기로 했어요.');
 if(e.kind==='ad'){s.ad=s.turn+2;return yes('광고 시작! 세 분기 동안 모든 가게 매출이 15% 올라요.');}
@@ -175,10 +178,10 @@ const safeAvatar=a=>a&&['face','outfit','pet'].every(k=>int(a[k],0,7))?{face:a.f
 /* 구버전 저장(2D판)도 같은 version 1이다. 검증 후 새 항목만 채운다. 잘못된 파일은 null. */
 function load(v){try{
 if(!v||v.version!==1||!fin(v.cash)||Math.abs(v.cash)>1e12||!int(v.turn,0,1e6)||!['debt','bank','stars','xp','rep','stock'].every(k=>fin(v[k])&&v[k]>=0))return null;
-if(!Array.isArray(v.stores)||!v.stores.length||!v.stores.every(b=>int(b.id,0,4)&&Array.isArray(b.stats)&&b.stats.length===3&&b.stats.every(n=>int(n,1,MAX_STAT)))||!uniq(v.stores.map(b=>b.id))||!v.stores.some(b=>b.id===0))return null;
+if(!Array.isArray(v.stores)||!v.stores.length||!v.stores.every(b=>int(b.id,0,4)&&Array.isArray(b.stats)&&b.stats.length===3&&b.stats.every(n=>int(n,1,MAX_STAT)))||!uniq(v.stores.map(b=>b.id))||!v.stores.some(b=>b.id===(v.home??0)))return null;
 if(!Array.isArray(v.staff)||!v.staff.every(p=>int(p.id,0,people.length-1)&&int(p.level,1,MAX_STAFF_LEVEL)&&(p.store===WAIT||v.stores.some(b=>b.id===p.store)))||!uniq(v.staff.map(p=>p.id)))return null;
 if(!Array.isArray(v.history)||!v.history.every(r=>['profit','sales','score','turn'].every(k=>fin(r[k])))||!Array.isArray(v.log)||!v.log.every(t=>typeof t==='string'))return null;
-const e=extras(),o={...fresh(),...v,avatar:safeAvatar(v.avatar)};
+const e=extras(),o={...fresh(),...v,home:v.home??0,avatar:safeAvatar(v.avatar)};
 o.staff=v.staff.map(p=>({id:p.id,level:p.level,store:p.store,...(int(p.hid,0,2)&&int(p.adj,-1,1)?{hid:p.hid,adj:p.adj}:{}),mood:fin(p.mood)?clamp(Math.round(p.mood),0,100):80,...(p.rest===true?{rest:true}:{})}));o.stores=v.stores.map(b=>({id:b.id,stats:[...b.stats],green:b.green===true}));
 for(const b of o.stores)crew(o,b.id).slice(CREW).forEach(p=>{p.store=WAIT;seat(o,p,WAIT);});
 o.seed=int(v.seed,0,2**31)?v.seed:0;o.uid=typeof v.uid==='string'&&/^[a-z0-9]{8,16}$/.test(v.uid)?v.uid:'';o.company=cleanName(v.company,12);
@@ -227,13 +230,13 @@ P('오늘 영업을 줄이고 대청소를 한다','담당자가 감탄했어요
 {title:'단골손님의 편지',icon:'💌',text:'“힘든 날마다 이 가게 덕분에 웃었어요.” 단골 할머니가 편지를 놓고 가셨어요.',picks:[
 P('손으로 답장을 쓰고 빵도 보내 드린다','할머니가 이웃들에게 답장을 자랑하고 다니신대요.',-.03,4,0,2),P('허락을 받고 할머니 이름을 딴 메뉴를 만든다','뜻밖의 인기 상품이 됐어요! 유명해진 할머니는 조금 쑥스러워하세요.',.1,0,-2,0),P('가게에 붙여 두고 할 일을 마친다','하루의 할 일을 끝까지 마쳤어요. 편지는 힘들 때 꺼내 볼 거예요.',.04,2,2,0)]}];
 const quests=[
-{id:'work',title:'첫 영업 시작하기',hint:'영업하기를 눌러 빵집 일 하나를 골라 보세요.',place:'work'},
-{id:'research',title:'빵집 연구 한 번 하기',hint:'내일 빵집에 들러 제품 연구를 눌러 보세요.',place:'store0'},
+{id:'work',title:'첫 영업 시작하기',hint:'영업하기를 눌러 우리 가게 일 하나를 골라 보세요.',place:'work'},
+{id:'research',title:'가게 연구 한 번 하기',hint:s=>`${stores[s.home].name}에 들러 제품 연구를 눌러 보세요.`,place:s=>'store'+s.home},
 {id:'team',title:'동료 채용하거나 교육하기',hint:'인재 사무소에서 함께할 동료를 만나 보세요.',place:'people'},
-{id:'expand',title:'두 번째 가게 열기',hint:'부동산에서 모레 카페(1,800만원)를 인수해 보세요.',place:'stores'},
+{id:'expand',title:'두 번째 가게 열기',hint:s=>{const id=[0,1,2,3,4].filter(i=>!own(s,i)).sort((a,b)=>price(s,a)-price(s,b))[0];return id===undefined?'부동산에 들러 보세요.':`부동산에서 새 가게를 인수해 보세요. ${stores[id].name}: ${won(price(s,id))}`;},place:'stores'},
 {id:'listed',title:'주식시장에 상장하기',hint:'레벨 5 · 순자산 2억원 · 평판 65를 채우면 돼요.',place:'stock',done:s=>s.listed},
 {id:'won',title:'순자산 10억원 기업 되기',hint:'가게를 늘리고 연구해서 큰 회사로 키워요.',place:'office',done:s=>s.won}];
-const quest=s=>quests.find(q=>!(q.done?q.done(s):s.quests[q.id]))||null;
+const quest=s=>{const q=quests.find(q=>!(q.done?q.done(s):s.quests[q.id])),f=v=>typeof v==='function'?v(s):v;return q?{...q,hint:f(q.hint),place:f(q.place)}:null;};
 const grade=x=>x>1?['초월!','✨',3]:x>=1?['대성공!','🌟',3]:x>=.8?['성공!','🌿',2]:x>=.6?['괜찮아요','🙂',1]:x>=.4?['아쉬워요','🍂',0]:['다시 도전!','🌧',0];
-const api={won,TITLES,LEVELS,toLevel,FIT,KEY,ability,need,power,short,working,market,demand,away,yearOf,CARE,PERKS,perk,loanLimit,EVENTS,plans,planNow,planDue,hallDue,hallBase,hallStart,hallSay,hallTea,hallOver,hit,title,stores,CREW,KEEP_MAX,WAIT,PAYS,SELF_MAX,ISSUES,EXAMS,RIVAL_MAX,TRAIT_MAX,NATURES,incidents,nature,skills,hidden,applicants,crew,capacity,issues,medal,ranking,card,pack,unpack,companyName,newBoard,people,fresh,level,stage,toNext,net,wage,storeSales,forecast,settle,spend,act,load,quests,quest,grade,safeAvatar,MAX_STAT,LOAN_LIMIT};if(typeof module!=='undefined')module.exports=api;else root.Boss=api;
+const api={price,STARTERS,won,TITLES,LEVELS,toLevel,FIT,KEY,ability,need,power,short,working,market,demand,away,yearOf,CARE,PERKS,perk,loanLimit,EVENTS,plans,planNow,planDue,hallDue,hallBase,hallStart,hallSay,hallTea,hallOver,hit,title,stores,CREW,KEEP_MAX,WAIT,PAYS,SELF_MAX,ISSUES,EXAMS,RIVAL_MAX,TRAIT_MAX,NATURES,incidents,nature,skills,hidden,applicants,crew,capacity,issues,medal,ranking,card,pack,unpack,companyName,newBoard,people,fresh,level,stage,toNext,net,wage,storeSales,forecast,settle,spend,act,load,quests,quest,grade,safeAvatar,MAX_STAT,LOAN_LIMIT};if(typeof module!=='undefined')module.exports=api;else root.Boss=api;
 })(typeof window==='undefined'?globalThis:window);
