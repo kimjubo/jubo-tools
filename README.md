@@ -7,7 +7,7 @@
 - [사장님, 사장님! 3D](https://kimjubo.github.io/jubo-tools/games/boss/)
 - [잡권](https://github.com/kimjubo/zakken)
 - [Skyjeans](https://github.com/kimjubo/Skyjeans)
-- [철갑 전선](https://github.com/kimjubo/cheolgap-jeonseon)
+- [철갑 전선 3D](https://github.com/kimjubo/cheolgap-jeonseon)
 - [VS.AI](https://github.com/kimjubo/vs-ai)
 - [사다리게임](https://github.com/kimjubo/laddergame)
 
