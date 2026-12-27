@@ -1,5 +1,7 @@
 /* node test.cjs: 경영 규칙·저장 호환·데이터 구성을 검사한다. 3D 화면은 브라우저에서 확인한다. */
 const assert = require('node:assert/strict'), fs = require('node:fs'), B = require('./engine.js'), A = B.act, clone = o => JSON.parse(JSON.stringify(o));
+for (const [n, t] of [[0, '0만원'], [650, '650만원'], [1500, '1,500만원'], [10000, '1억원'], [10650, '1억 650만원'], [123456, '12억 3,456만원'], [-12000, '-1억 2,000만원'], [9999.6, '1억원'], [-0.2, '0만원']]) assert.equal(B.won(n), t);
+assert.equal(new Set(B.TITLES).size, 10); assert.equal(B.title(1), B.TITLES[0]); assert.equal(B.title(B.level({ xp: 999 })), B.TITLES[9]); assert.deepEqual([0, 2, 3, 26, 27].map(xp => B.level({ xp })), [1, 1, 2, 9, 10]);
 let s = B.fresh(); assert.equal(B.level(s), 1); assert.equal(B.spend(s, 1600), false); assert.equal(B.spend(s, NaN), false); assert.equal(s.cash, 1500);
 const f0 = B.forecast(s); s.stores[0].stats[0]++; assert(B.forecast(s).sales > f0.sales); s.stores[0].green = true; assert(B.forecast(s).overhead < f0.overhead); s.debt = 1000; s.bank = 500; assert.equal(B.forecast(s).interest, 30); assert.equal(B.forecast(s).deposit, 5);
 { const r = B.forecast(s), c = s.cash; B.settle(s, 1); assert.equal(s.cash, c + r.profit); assert.equal(s.turn, 1); assert.equal(s.stars, 6); }

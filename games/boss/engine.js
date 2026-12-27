@@ -1,5 +1,7 @@
 /* 순수 경영 규칙. 화면·3D와 무관하며 Node에서 그대로 검사한다. 금액 단위는 만원. */
 (function(root){
+/* 금액 표기: 10650 → 1억 650만원, 20000 → 2억원 */
+const won=n=>{n=Math.round(n)||0;const a=Math.abs(n),e=Math.floor(a/10000),m=a%10000,f=v=>v.toLocaleString('ko-KR');return(n<0?'-':'')+(e?f(e)+'억':'')+(e&&m?' ':'')+(m||!e?f(m)+'만':'')+'원';};
 const stores=[
 {name:'내일 빵집',icon:'🥐',price:0,base:500,desc:'매일 아침, 골목을 깨우는 빵 냄새.',color:'#e7ad72'},
 {name:'모레 카페',icon:'☕',price:1800,base:720,desc:'누구에게나 잠깐 쉴 자리가 필요하니까.',color:'#98b8a3'},
@@ -45,7 +47,8 @@ const hidden=(s,id)=>({hid:hash(s.seed+11,id)%3,adj:hash(s.seed+7,id)%3-1}),skil
 const crew=(s,id)=>s.staff.filter(p=>p.store===id),capacity=s=>s.stores.length*CREW;
 /* 자리가 없는 직원은 빈 가게로, 그것도 없으면 대기(-1)로 옮긴다. */
 const seat=(s,p,want)=>{const b=[want,...s.stores.map(b=>b.id)].find(id=>s.stores.some(b=>b.id===id)&&s.staff.filter(q=>q!==p&&q.store===id).length<CREW);p.store=b===undefined?WAIT:b;};
-const level=s=>Math.min(10,1+Math.floor(s.xp/3));
+/* 레벨마다 호칭 하나. 경험 3마다 레벨이 오른다. */
+const TITLES=['새내기 점주','성실한 점주','골목 사장님','단골 부자','골목대장','소문난 경영인','마을의 자랑','장사의 달인','경영 명장','전설의 사장님'],LEVEL_XP=3,level=s=>Math.min(TITLES.length,1+Math.floor(s.xp/LEVEL_XP)),title=lv=>TITLES[lv-1];
 const net=s=>Math.round(s.cash+s.bank-s.debt+s.stores.reduce((a,b)=>a+800+stores[b.id].price+b.stats.reduce((x,y)=>x+y,0)*120,0));
 /* 외관 단계: 연구 합계 8에서 2단계, 14에서 3단계 */
 const STAGES=[8,14],points=b=>b.stats.reduce((x,y)=>x+y,0),stage=b=>1+STAGES.filter(n=>points(b)>=n).length,toNext=b=>stage(b)>2?0:STAGES[stage(b)-1]-points(b);
@@ -53,17 +56,17 @@ const wage=p=>people[p.id][4]*(1+(p.level-1)*.2);
 const storeSales=(s,b,score=1)=>{const st=b.stats.slice();s.staff.filter(p=>p.store===b.id).forEach(p=>skills(p).forEach((v,i)=>st[i]+=v*p.level*.22));s.self.forEach((v,i)=>st[i]+=v*.25);return(1+.08*nature(s).shops.filter(x=>x===b.id).length)*stores[b.id].base*(.8+st[0]*.13+st[1]*.09+st[2]*.1)*(.6+s.rep/100)*score;};
 const forecast=(s,score=1)=>{let sales=0,overhead=0;for(const b of s.stores){sales+=storeSales(s,b,score);overhead+=stores[b.id].base*(b.green?.26:.34);}const salary=s.staff.reduce((a,p)=>a+wage(p),0),materials=sales*.32,interest=s.debt*.03,deposit=s.bank*.01,pay=s.pay;if(nature(s).thrift)overhead*=.92;return{pay,sales:Math.round(sales),materials:Math.round(materials),overhead:Math.round(overhead),salary:Math.round(salary),interest:Math.round(interest),deposit:Math.round(deposit),profit:Math.round(sales-materials-overhead-salary-pay-interest+deposit)};};
 const note=(s,t)=>{s.log.unshift(t);s.log=s.log.slice(0,30);};
-function settle(s,score){score=clamp(score,.2,1.15);const r=forecast(s,score);s.cash+=r.profit;s.wallet+=r.pay;s.turn++;s.xp++;s.rep=clamp(s.rep+(score>=1?3:score<.5?-3:0),10,100);if(score>=1)s.stars++;s.stock=Math.max(10,Math.round(s.stock*(1+clamp(r.profit/10000,-.25,.2))));s.history.push({turn:s.turn,...r,score,stock:s.stock});s.history=s.history.slice(-20);note(s,`${s.turn}분기 결산 · 순이익 ${r.profit.toLocaleString('ko-KR')}만원`);newBoard(s);return r;}
+function settle(s,score){score=clamp(score,.2,1.15);const r=forecast(s,score);s.cash+=r.profit;s.wallet+=r.pay;s.turn++;s.xp++;s.rep=clamp(s.rep+(score>=1?3:score<.5?-3:0),10,100);if(score>=1)s.stars++;s.stock=Math.max(10,Math.round(s.stock*(1+clamp(r.profit/10000,-.25,.2))));s.history.push({turn:s.turn,...r,score,stock:s.stock});s.history=s.history.slice(-20);note(s,`${s.turn}분기 결산 · 순이익 ${won(r.profit)}`);newBoard(s);return r;}
 function spend(s,n){if(!Number.isFinite(n)||n<0||s.cash<n)return false;s.cash-=n;return true;}
 /* 행동: 성공하면 {ok:true,msg}, 실패하면 상태를 바꾸지 않고 {ok:false,msg} */
-const yes=msg=>({ok:true,msg}),no=msg=>({ok:false,msg}),poor=(s,n)=>no(`운영 자금이 ${Math.round(n-s.cash).toLocaleString('ko-KR')}만원 부족해요.`);
+const yes=msg=>({ok:true,msg}),no=msg=>({ok:false,msg}),poor=(s,n)=>no(`운영 자금이 ${won(n-s.cash)} 부족해요.`);
 const own=(s,id)=>s.stores.find(b=>b.id===id),mate=(s,id)=>s.staff.find(p=>p.id===id);
 const act={
 upgrade(s,id,i){const b=own(s,id);if(!b||b.stats[i]>=MAX_STAT)return no('이미 최고 단계예요.');const c=b.stats[i]*180;if(!spend(s,c))return poor(s,c);const g=stage(b);b.stats[i]++;s.quests.research=true;return yes(stage(b)>g?`새 단장 완료! ${stores[id].name} 외관이 ${stage(b)}단계가 됐어요.`:`${['제품','서비스','홍보'][i]} 연구 완료! Lv.${b.stats[i]}이 됐어요.`);},
 green(s,id){const b=own(s,id);if(!b||b.green)return no('이미 친환경 가게예요.');if(!spend(s,350))return poor(s,350);b.green=true;s.rep=Math.min(100,s.rep+3);return yes('친환경 가게로 바꿨어요. 관리비가 줄고 평판이 올랐어요.');},
 buy(s,id){if(!stores[id]||own(s,id))return no('이미 우리 가게예요.');const c=stores[id].price;if(!spend(s,c))return poor(s,c);s.stores.push({id,stats:[1,1,1],green:false});s.xp+=2;s.quests.expand=true;note(s,`${stores[id].name} 개점! 새로운 동료를 기다려요.`);return yes(`${stores[id].name}, 오늘부터 우리 가게예요!`);},
 sellValue(s,id){return Math.round(stores[id].price*.65+own(s,id).stats.reduce((a,c)=>a+c,0)*80);},
-sell(s,id){if(id===0||!own(s,id))return no('본점은 팔 수 없어요.');const v=act.sellValue(s,id);s.cash+=v;const out=crew(s,id);s.stores=s.stores.filter(b=>b.id!==id);out.forEach(p=>seat(s,p,0));note(s,`${stores[id].name}을 매각했어요.`);return yes(`${v.toLocaleString('ko-KR')}만원을 받았어요. 직원은 자리가 있는 가게로 옮겼어요.`);},
+sell(s,id){if(id===0||!own(s,id))return no('본점은 팔 수 없어요.');const v=act.sellValue(s,id);s.cash+=v;const out=crew(s,id);s.stores=s.stores.filter(b=>b.id!==id);out.forEach(p=>seat(s,p,0));note(s,`${stores[id].name}을 매각했어요.`);return yes(`${won(v)}을 받았어요. 직원은 자리가 있는 가게로 옮겼어요.`);},
 merge(s,id,target){const a=own(s,id),b=own(s,target);if(!a||!b||id===target||target===0)return no('합칠 수 없는 가게예요.');a.stats=a.stats.map((v,i)=>Math.min(MAX_STAT,v+Math.ceil(b.stats[i]/2)));const out=crew(s,target);s.stores=s.stores.filter(x=>x.id!==target);out.forEach(p=>seat(s,p,id));note(s,'가게 역량을 합쳐 더 단단해졌어요.');return yes('합병 완료! 연구 능력의 절반을 이어받았어요.');},
 hire(s,id){if(!people[id]||mate(s,id))return no('이미 함께하는 동료예요.');if(!s.resumes.includes(id)&&!s.board.includes(id))return no('이번 분기에는 지원하지 않았어요.');if(s.staff.length>=capacity(s))return no('한 가게에 3명까지예요. 가게를 늘려 주세요.');const c=people[id][4]*3;if(!spend(s,c))return poor(s,c);const h=hidden(s,id),p={id,level:1,store:WAIT,...h};s.staff.push(p);seat(s,p,s.stores[0].id);s.resumes=s.resumes.filter(x=>x!==id);s.quests.team=true;note(s,`${people[id][0]} 합류! 함께 성장해요.`);return yes(`${people[id][0]} 합류! 가려져 있던 ${['제품','서비스','홍보'][h.hid]} 능력은 ${skills(p)[h.hid]}${h.adj>0?', 이력서보다 뛰어나요!':h.adj<0?', 기대보단 조금 낮아요.':'이에요.'}`);},
 keep(s,id){if(!applicants(s).includes(id))return no('보관할 수 없는 이력서예요.');if(s.resumes.length>=KEEP_MAX)return no('이력서는 10명까지 보관할 수 있어요.');s.resumes.push(id);return yes(`${people[id][0]}의 이력서를 보관했어요. (${s.resumes.length}/${KEEP_MAX})`);},
@@ -72,10 +75,10 @@ train(s,id){const p=mate(s,id);if(!p||p.level>=MAX_STAFF_LEVEL)return no('더 �
 starTrain(s,id){const p=mate(s,id);if(!p||p.level>=MAX_STAFF_LEVEL)return no('더 배울 과정이 없어요.');if(s.stars<3)return no('성장의 별이 3개 필요해요.');s.stars-=3;p.level++;s.xp++;s.quests.team=true;return yes(`별 집중 연수 완료! ${people[id][0]} Lv.${p.level}`);},
 assign(s,id,store){const p=mate(s,id);if(!p||store!==WAIT&&!own(s,store))return no('배치할 수 없는 가게예요.');if(store===WAIT){p.store=WAIT;return yes(`${people[id][0]}, 잠시 대기해요. 급여는 그대로 나가요.`);}if(p.store!==store&&crew(s,store).length>=CREW)return no('한 가게에는 3명까지 일할 수 있어요.');p.store=store;return yes(`${people[id][0]} → ${stores[store].name}`);},
 fire(s,id){if(!mate(s,id))return no('우리 직원이 아니에요.');const c=people[id][4];if(!spend(s,c))return poor(s,c);s.staff=s.staff.filter(p=>p.id!==id);return yes('퇴직 위로금을 전하고 계약을 마쳤어요.');},
-deposit(s,n){n=Math.round(n);if(!(n>0))return no('맡길 돈이 없어요.');if(!spend(s,n))return poor(s,n);s.bank+=n;return yes(`${n.toLocaleString('ko-KR')}만원을 맡겼어요.`);},
-withdraw(s,n){n=Math.round(n);if(!(n>0)||s.bank<n)return no('예금 잔액이 부족해요.');s.bank-=n;s.cash+=n;return yes(`${n.toLocaleString('ko-KR')}만원을 찾았어요.`);},
-loan(s,n){n=Math.round(n);if(!(n>0)||s.debt+n>LOAN_LIMIT)return no('대출 한도는 3,000만원이에요.');s.debt+=n;s.cash+=n;return yes(`${n.toLocaleString('ko-KR')}만원을 빌렸어요. 분기마다 3% 이자가 나가요.`);},
-repay(s,n){n=Math.round(n);if(!(n>0)||s.debt<n)return no('갚을 대출이 없어요.');if(!spend(s,n))return poor(s,n);s.debt-=n;return yes(`${n.toLocaleString('ko-KR')}만원을 갚았어요.`);},
+deposit(s,n){n=Math.round(n);if(!(n>0))return no('맡길 돈이 없어요.');if(!spend(s,n))return poor(s,n);s.bank+=n;return yes(`${won(n)}을 맡겼어요.`);},
+withdraw(s,n){n=Math.round(n);if(!(n>0)||s.bank<n)return no('예금 잔액이 부족해요.');s.bank-=n;s.cash+=n;return yes(`${won(n)}을 찾았어요.`);},
+loan(s,n){n=Math.round(n);if(!(n>0)||s.debt+n>LOAN_LIMIT)return no('대출 한도는 3,000만원이에요.');s.debt+=n;s.cash+=n;return yes(`${won(n)}을 빌렸어요. 분기마다 3% 이자가 나가요.`);},
+repay(s,n){n=Math.round(n);if(!(n>0)||s.debt<n)return no('갚을 대출이 없어요.');if(!spend(s,n))return poor(s,n);s.debt-=n;return yes(`${won(n)}을 갚았어요.`);},
 ready(s){return level(s)>=5&&net(s)>=20000&&s.rep>=65;},
 list(s){if(s.listed||!act.ready(s))return no('아직 상장 조건을 채우지 못했어요.');if(!spend(s,500))return poor(s,500);s.listed=true;s.stars+=5;note(s,'기업공개 성공! 골목에서 시작한 꿈이 자랐어요.');return yes('상장 성공! 성장의 별 5개를 받았어요.');},
 issue(s){if(!s.listed||s.issued)return no('유상증자는 한 번만 할 수 있어요.');s.issued=true;s.cash+=3000;s.stock=Math.round(s.stock*.8);return yes('3,000만원을 조달했어요. 주가는 20% 희석됐어요.');},
@@ -86,8 +89,8 @@ canRescue(s){return s.cash<0&&s.cash+s.bank+(LOAN_LIMIT-s.debt)<0;},
 rescue(s){if(!act.canRescue(s))return no('예금 인출이나 대출로 먼저 해결할 수 있어요.');s.cash=500;s.bank=0;s.debt=LOAN_LIMIT;s.rep=Math.max(10,s.rep-15);note(s,'회생 지원으로 재출발. 부채 3,000만원을 안고 다시 시작해요.');return yes('회생 지원을 받았어요. 다시 시작해 봐요!');},
 event(s){return s.turn>0&&s.turn%2===0&&s.eventTurn!==s.turn?events[Math.floor(s.turn/2-1)%events.length]:null;},
 answerEvent(s,accept){const e=act.event(s);if(!e)return no('이미 결정했어요.');if(accept&&!spend(s,e.cost))return poor(s,e.cost);s.eventTurn=s.turn;if(!accept)return yes('다음 기회에 함께하기로 했어요.');s.rep=Math.min(100,s.rep+e.rep);s.xp+=e.xp;shift(s,0,1);note(s,'이웃과 동료를 위한 선택이 가게의 내일을 바꿔요.');return yes(e.rep?`평판이 ${e.rep} 올랐어요!`:`경험이 ${e.xp} 올랐어요!`);},
-setPay(s,n){const o=PAYS.find(x=>x[0]===n);if(!o||s.pay===n)return no('고를 수 없는 월급이에요.');if(level(s)<o[1])return no(`사장님 레벨 ${o[1]}부터 받을 수 있어요.`);s.pay=n;return yes(n?`이제 분기마다 ${n}만원을 월급으로 받아요.`:'당분간 월급을 받지 않아요.');},
-study(s,i){if(!int(i,0,2)||s.self[i]>=SELF_MAX)return no('이미 최고 단계예요.');const c=act.studyCost(s,i);if(s.wallet<c)return no(`개인 통장에 ${c-s.wallet}만원이 더 필요해요.`);s.wallet-=c;s.self[i]++;return yes(`${['제품','서비스','홍보'][i]} 공부 완료! 모든 가게에 도움이 돼요.`);},
+setPay(s,n){const o=PAYS.find(x=>x[0]===n);if(!o||s.pay===n)return no('고를 수 없는 월급이에요.');if(level(s)<o[1])return no(`사장님 레벨 ${o[1]}부터 받을 수 있어요.`);s.pay=n;return yes(n?`이제 분기마다 ${won(n)}을 월급으로 받아요.`:'당분간 월급을 받지 않아요.');},
+study(s,i){if(!int(i,0,2)||s.self[i]>=SELF_MAX)return no('이미 최고 단계예요.');const c=act.studyCost(s,i);if(s.wallet<c)return no(`개인 통장에 ${won(c-s.wallet)}이 더 필요해요.`);s.wallet-=c;s.self[i]++;return yes(`${['제품','서비스','홍보'][i]} 공부 완료! 모든 가게에 도움이 돼요.`);},
 studyCost:(s,i)=>(s.self[i]+1)*60,
 read(s,i){if(!int(i,0,issues(s)-1))return no('아직 나오지 않은 호예요.');if(!s.read.includes(i))s.read.push(i);return yes('');},
 examOpen:(s,k)=>[0,1,2].every(i=>s.read.includes(k*3+i)),
@@ -175,5 +178,5 @@ const quests=[
 {id:'won',title:'순자산 10억 기업 되기',hint:'가게를 늘리고 연구해서 큰 회사로 키워요.',place:'office',done:s=>s.won}];
 const quest=s=>quests.find(q=>!(q.done?q.done(s):s.quests[q.id]))||null;
 const grade=x=>x>1?['초월!','✨',3]:x>=1?['대성공!','🌟',3]:x>=.8?['성공!','🌿',2]:x>=.6?['괜찮아요','🙂',1]:x>=.4?['아쉬워요','🍂',0]:['다시 도전!','🌧',0];
-const api={stores,CREW,KEEP_MAX,WAIT,PAYS,SELF_MAX,ISSUES,EXAMS,RIVAL_MAX,TRAIT_MAX,NATURES,incidents,nature,skills,hidden,applicants,crew,capacity,issues,medal,ranking,card,pack,unpack,companyName,newBoard,people,events,fresh,level,stage,toNext,net,wage,storeSales,forecast,settle,spend,act,load,quests,quest,grade,safeAvatar,MAX_STAT,LOAN_LIMIT};if(typeof module!=='undefined')module.exports=api;else root.Boss=api;
+const api={won,TITLES,LEVEL_XP,title,stores,CREW,KEEP_MAX,WAIT,PAYS,SELF_MAX,ISSUES,EXAMS,RIVAL_MAX,TRAIT_MAX,NATURES,incidents,nature,skills,hidden,applicants,crew,capacity,issues,medal,ranking,card,pack,unpack,companyName,newBoard,people,events,fresh,level,stage,toNext,net,wage,storeSales,forecast,settle,spend,act,load,quests,quest,grade,safeAvatar,MAX_STAT,LOAN_LIMIT};if(typeof module!=='undefined')module.exports=api;else root.Boss=api;
 })(typeof window==='undefined'?globalThis:window);
