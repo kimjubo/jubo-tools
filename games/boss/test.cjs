@@ -1,13 +1,25 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),B=require('./engine.js');
-let s=B.fresh();assert.equal(B.level(s),1);assert.equal(s.stores.length,1);assert.equal(B.spend(s,1600),false);assert.equal(s.cash,1500);assert.equal(B.spend(s,NaN),false);
-const before=B.forecast(s);s.stores[0].stats[0]++;assert(B.forecast(s).sales>before.sales);s.stores[0].green=true;assert(B.forecast(s).overhead<before.overhead);s.debt=1000;s.bank=500;assert.equal(B.forecast(s).interest,30);assert.equal(B.forecast(s).deposit,5);let r=B.forecast(s),cash=s.cash;B.settle(s,1);assert.equal(s.cash,cash+r.profit);assert.equal(s.turn,1);assert.equal(s.stars,6);
-s=B.fresh();for(let i=0;i<80;i++)B.settle(s,1);assert.equal(s.history.length,20);assert.equal(B.level(s),10);assert(Number.isFinite(B.net(s)));
-const els=new Map();function el(k){if(!els.has(k))els.set(k,{innerHTML:'',textContent:'',style:{},dataset:{},open:false,clientWidth:400,clientHeight:320,showModal(){this.open=true},close(){this.open=false},insertAdjacentHTML(){},querySelectorAll(){return []},addEventListener(){},append(){},getBoundingClientRect(){return{left:0}},classList:{toggle(){}}});return els.get(k);}
-const document={querySelector:el,querySelectorAll:()=>[],createElement:()=>el('new')};const context={Boss:B,document,window:{},localStorage:{getItem:()=>null,setItem(){}},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},requestAnimationFrame:()=>1,cancelAnimationFrame(){},performance:{now:()=>0},console,URL,Blob};vm.createContext(context);vm.runInContext(fs.readFileSync(__dirname+'/game.js','utf8'),context);
-function run(code){return vm.runInContext(code,context)}
-for(const page of ['office','stores','people','finance','stock','records','settings']){run(`tab='${page}';render()`);assert(el('#app').innerHTML.length>500);}
-run('s=Boss.fresh();hire(1);upgrade(0,0);train(0)');assert.equal(run('s.staff.length'),2);assert.equal(run('s.stores[0].stats[0]'),2);assert.equal(run('s.staff[0].level'),2);
-run('deposit(500);deposit(-500);loan(500);loan(-500)');assert.equal(run('s.debt'),0);assert.equal(run('s.bank'),0);
-for(let i=0;i<8;i++){run(`playGame(${i})`);assert.equal(run('playing'),true);run('finish(.8)');assert.equal(run('playing'),false);}
-assert.equal(run('s.turn'),8);run('s.cash=50000;s.xp=12;s.rep=80;listCompany()');assert.equal(run('s.listed'),true);run('issue();issue()');assert.equal(run('s.cash'),52500);run('answerMeeting(true)');assert.equal(run('s.rep'),85);
-console.log('PASS: economic invariants, all 7 screens, hiring/research/training, finance, 8 game initialization/settlement paths, IPO, one-time issuance, shareholder result.');
+/* node test.cjs: 경영 규칙·저장 호환·데이터 구성을 검사한다. 3D 화면은 브라우저에서 확인한다. */
+const assert = require('node:assert/strict'), fs = require('node:fs'), B = require('./engine.js'), A = B.act, clone = o => JSON.parse(JSON.stringify(o));
+let s = B.fresh(); assert.equal(B.level(s), 1); assert.equal(B.spend(s, 1600), false); assert.equal(B.spend(s, NaN), false); assert.equal(s.cash, 1500);
+const f0 = B.forecast(s); s.stores[0].stats[0]++; assert(B.forecast(s).sales > f0.sales); s.stores[0].green = true; assert(B.forecast(s).overhead < f0.overhead); s.debt = 1000; s.bank = 500; assert.equal(B.forecast(s).interest, 30); assert.equal(B.forecast(s).deposit, 5);
+{ const r = B.forecast(s), c = s.cash; B.settle(s, 1); assert.equal(s.cash, c + r.profit); assert.equal(s.turn, 1); assert.equal(s.stars, 6); }
+s = B.fresh(); for (let i = 0; i < 80; i++) B.settle(s, 1); assert.equal(s.history.length, 20); assert.equal(B.level(s), 10); assert(s.log.length <= 30);
+/* 실패한 행동은 상태를 바꾸지 않는다 */
+s = B.fresh(); s.cash = 0; for (const fn of [() => A.upgrade(s, 0, 0), () => A.green(s, 0), () => A.buy(s, 1), () => A.hire(s, 1), () => A.train(s, 0), () => A.fire(s, 0), () => A.deposit(s, 100), () => A.withdraw(s, 1), () => A.loan(s, 3500), () => A.repay(s, 1), () => A.sell(s, 0), () => A.merge(s, 0, 1), () => A.list(s), () => A.issue(s), () => A.meeting(s, true), () => A.rescue(s), () => A.deposit(s, -5), () => A.deposit(s, NaN)]) { const b = clone(s); assert.equal(fn().ok, false); assert.deepEqual(clone(s), b); }
+/* 가게·직원·금융 */
+s = B.fresh(); s.cash = 50000; assert(A.buy(s, 1).ok && !A.buy(s, 1).ok); assert(A.buy(s, 2).ok); assert(A.hire(s, 1).ok && !A.hire(s, 1).ok); assert(A.assign(s, 1, 2).ok && !A.assign(s, 1, 4).ok); assert(A.train(s, 1).ok); assert(A.upgrade(s, 2, 0).ok); assert(A.merge(s, 1, 2).ok); assert.equal(s.staff[1].store, 1); assert.deepEqual(s.stores.find(b => b.id === 1).stats, [2, 2, 2]); assert(A.sell(s, 1).ok); assert.equal(s.staff[1].store, 0);
+{ const n = B.net(s); A.deposit(s, 500); A.withdraw(s, 500); A.loan(s, 500); A.repay(s, 500); assert.equal(B.net(s), n); }
+/* 상장·총회·증자·회생·열매 */
+s = B.fresh(); s.cash = 50000; s.xp = 12; s.rep = 80; assert(A.list(s).ok && !A.list(s).ok); assert(A.issue(s).ok && !A.issue(s).ok); assert(A.meeting(s, true).ok && !A.meeting(s, true).ok); assert.equal(s.rep, 85); s.cash = 200000; assert(A.win(s).ok && !A.win(s).ok);
+s = B.fresh(); s.cash = -4000; assert(A.canRescue(s) && A.rescue(s).ok); assert.equal(s.cash, 500); s = B.fresh(); s.cash = -100; assert(!A.canRescue(s));
+s = B.fresh(); for (let i = 0; i < 3; i++) assert(A.find(s).ok); assert(!A.find(s).ok); s.turn = 1; assert(A.find(s).ok); s.turn = 2; assert(A.event(s) && A.answerEvent(s, true).ok && !A.event(s));
+/* 2D판 저장을 그대로 이어받는다 */
+const old = { version: 1, turn: 7, cash: 3210, debt: 500, bank: 100, stars: 8, xp: 9, rep: 70, listed: false, stock: 120, issued: false, staff: [{ id: 0, level: 2, store: 0 }], stores: [{ id: 0, stats: [3, 1, 1], green: true }, { id: 1, stats: [1, 1, 1], green: false }], history: [{ turn: 7, profit: 5, sales: 9, score: 1 }], log: ['a'], eventTurn: 6, won: false };
+const up = B.load(clone(old)); for (const k of Object.keys(old)) assert.deepEqual(up[k], old[k]); assert.equal(up.avatar, null); assert(up.quests.work && up.quests.research && up.quests.expand); assert(B.load(clone(up)));
+for (const bad of [null, {}, { ...old, version: 2 }, { ...old, cash: '1' }, { ...old, stores: [] }, { ...old, stores: [{ id: 9, stats: [1, 1, 1] }] }, { ...old, staff: [{ id: 0, level: 9, store: 0 }] }, { ...old, history: [{}] }, { ...old, log: [1] }]) assert.equal(B.load(bad), null);
+assert.equal(B.safeAvatar({ face: 8, outfit: 0, pet: 0 }), null); assert(!/[<>]/.test(B.safeAvatar({ face: 1, outfit: 1, pet: 1, name: '<b>x</b>' }).name));
+{ const q = B.fresh(); assert.equal(B.quest(q).id, 'work'); q.quests.work = true; assert.equal(B.quest(q).id, 'research'); }
+/* 꾸미기 8종씩, 미니게임 8종, 참조 파일 */
+const src = fs.readFileSync(__dirname + '/js/characters.js', 'utf8'), sec = (a, b) => (src.split(a)[1].split(b)[0].match(/\{ name: '/g) || []).length; assert.equal(sec('G.FACES = [', '\n];'), 8); assert.equal(sec('G.OUTFITS = [', '\n];'), 8); assert.equal(sec('G.PETS = [', '\n];'), 8); assert.equal((fs.readFileSync(__dirname + '/js/games.js', 'utf8').match(/^D\[\d\] = \{/gm) || []).length, 8);
+for (const [, p] of fs.readFileSync(__dirname + '/index.html', 'utf8').matchAll(/(?:src|href)="((?:js|vendor|style|engine)[^"?]*)/g)) assert(fs.existsSync(__dirname + '/' + p), p);
+console.log('PASS: 경영 규칙, 실패 시 상태 보존, 상장·회생·이벤트, 2D판 저장 호환, 얼굴·옷·펫·미니게임 각 8종');
