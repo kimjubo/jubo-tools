@@ -43,7 +43,7 @@ function refresh() {
   if (!W) return; drawStatus(); const m = W.mode, open = !$('#dialog').hidden, h = $('#hud'), show = m === 'follow' && !open && !busy; h.hidden = !show; const q = B.quest(s); W.beacon = q ? q.place : null;
   if (show) { h.innerHTML = `${q ? `<button id="quest" data-h="quest"><i>지금 할 일</i><b>${q.title}</b><span>${q.hint}</span></button>` : ''}<div class="keys">WASD·방향키로 걷기 · 누르면 그곳으로 · E 들어가기 · M 마을 보기</div><div class="dock"><button data-h="map">🏘️ 마을 보기</button><button class="go" data-h="work">▶ 영업하기</button></div>`; }
   const menu = m === 'overview' && !open, bar = $('#modebar'); bar.hidden = !menu; if (menu) put(bar, '<div><b>어디로 갈까요?</b><span>간판을 누르면 바로 도착해요 · 숫자 1~8</span></div><button class="btn" data-h="back">돌아가기</button>');
-  const L = $('#labels'); L.hidden = !menu; if (menu) put(L, W.places.map((p, i) => `<button data-go="${p.id}" class="${p.z < -10 ? 'far' : ''}" aria-label="${p.label}. ${p.tip}">${p.kind === 'menu' ? i + 1 + (p.z > -5 ? ' ' + p.label : '') : p.owned ? '우리 가게' : '매물'}<span class="t"><b>${p.label}</b>${p.tip}</span></button>`).join('')); else setHot(null, true);
+  const L = $('#labels'); L.hidden = !menu; if (menu) put(L, W.places.map((p, i) => `<button data-go="${p.id}" class="${p.z < -10 ? 'far' : ''}" aria-label="${p.label}. ${p.tip}">${p.kind === 'menu' ? i + 1 + (p.z > -10 ? ' ' + p.label : '') : p.owned ? '우리 가게' : '매물'}<span class="t"><b>${p.label}</b>${p.tip}</span></button>`).join('')); else setHot(null, true);
   $('#jobs').hidden = m !== 'work' || open; if (m === 'work') drawJobs();
 }
 /* 같은 내용이면 다시 그리지 않는다. 커서 아래 요소가 바뀌면 깜빡이기 때문이다. */
