@@ -71,7 +71,7 @@ const PAGES = {
 };
 function openPlace(id) {
   const p = W.place(id); if (!p) return; if (id === 'closet') return fade(() => openStudio(false)); if (id === 'work') return act.work(); if (p.kind === 'game') return introGame(p.game);
-  if (p.kind === 'shop' && !p.owned) { place = 'stores'; toast('아직 매물이에요. 부동산 화면을 열어 드릴게요.'); } else place = id; W.me.path = []; W.focus = p; W.mode = 'focus'; G.sfx('open'); refresh(); draw(true);
+  if (p.kind === 'shop' && !p.owned) { place = 'stores'; toast('아직 매물이에요. 부동산 화면을 열어 드릴게요.'); } else place = id; W.me.path = []; W.focus = p; W.mode = 'focus'; G.sfx('door'); refresh(); draw(true);
 }
 function draw(first) {
   const el = $('#panel'), shop = place.startsWith('store') && place !== 'stores', top = el.querySelector('.pbody')?.scrollTop || 0; let title, img, pg;
@@ -83,7 +83,7 @@ function apply(r, snd = 'coin') { if (!r.msg) return r.ok; toast(r.msg, !r.ok); 
 function questCheck() { for (const q of B.quests) { const done = q.done ? q.done(s) : s.quests[q.id]; if (done && !s.quests['r_' + q.id]) { s.quests['r_' + q.id] = true; s.stars++; save(); setTimeout(() => { toast(`할 일 완료! “${q.title}” ⭐ +1`); G.sfx('great'); }, 1300); } } }
 $('#panel').onclick = async e => {
   const b = e.target.closest('[data-a]'); if (!b || b.disabled || busy) return; const [a, x, y] = b.dataset.a.split(':'), id = +x, X = B.act;
-  if (a === 'close') closePanel(); else if (a === 'gowork') { closePanel(); act.work(); } else if (a === 'quest') { closePanel(); act.quest(); } else if (a === 'upgrade') apply(X.upgrade(s, id, +y), 'great'); else if (a === 'green') apply(X.green(s, id), 'great');
+  if (a === 'close') closePanel(); else if (a === 'gowork') { closePanel(); act.work(); } else if (a === 'quest') { closePanel(); act.quest(); } else if (a === 'upgrade') apply(X.upgrade(s, id, +y), 'register'); else if (a === 'green') apply(X.green(s, id), 'great');
   else if (a === 'buy') { const d = B.stores[id]; if (await confirmBox(d.name + ' 인수', `${money(d.price)}을 내고 가게를 열까요? 인수 뒤 현금은 ${money(s.cash - d.price)}이 남아요.`, '인수하기')) { closePanel(); const p = W.place('store' + id); W.focus = p; W.mode = 'focus'; busy = true; refresh(); await wait(900); apply(X.buy(s, id), 'win'); await wait(2300); busy = false; setMode('follow'); } }
   else if (a === 'sell') { if (await confirmBox(B.stores[id].name + ' 매각', `${money(X.sellValue(s, id))}을 받고 가게를 넘겨요. 연구 단계는 사라지고 동료는 빵집으로 옮겨요. 되돌릴 수 없어요.`, '매각하기', true)) { if (place !== 'stores') closePanel(); apply(X.sell(s, id)); } }
   else if (a === 'merge') { const list = s.stores.filter(q => q.id !== id && q.id !== 0), r = await modal(`<h2>어느 가게를 합칠까요?</h2><p>고른 가게는 문을 닫고, 연구 단계의 절반이 ${B.stores[id].name}으로 옮겨 와요. 되돌릴 수 없어요.</p><div class="acts">${list.map(q => `<button class="btn" data-m="${q.id}">${B.stores[q.id].name}</button>`).join('')}<button class="btn ghost" data-m="no">취소</button></div>`, 'small'); if (r !== 'no') apply(X.merge(s, id, +r), 'great'); }
@@ -105,7 +105,7 @@ async function introGame(i) {
 async function play(i) { busy = true; let r; do { await fade(() => { W.mode = 'work'; ['#labels', '#modebar', '#hud', '#status', '#prompt'].forEach(q => $(q).hidden = true); r = G.playGame(i, s.avatar, renderer, $('#game')); }); r = await r; } while (r?.restart); resetView(); if (!r) { busy = false; setMode('work'); return; } s.plays++; const old = s.best[i], rec = old === undefined || r.score > old + .005; if (rec) s.best[i] = r.score; busy = false; await settle(r.score, G.GAMES[i].name, { detail: r.detail, rec: rec && old !== undefined, notes: r.notes }); }
 async function autoWork() { const f = B.forecast(s, .5); if (await confirmBox('이번 분기는 맡겨 둘까요?', `동료들이 성과 50%로 영업해요. 예상 순이익은 <b>${money(f.profit)}</b>이고 별은 받을 수 없어요.`, '맡기기')) settle(.5, '자동 영업', {}); }
 async function settle(score, name, o) {
-  const lv = B.level(s), sold = B.settle(s, score), g = B.grade(score), n = starCount(score); s.quests.work = true; save(); setMode('follow'); W.sync(s); G.sfx(score >= .8 ? 'win' : score >= .6 ? 'good' : 'lose'); W.me.char.act(score >= .6 ? 'cheer' : 'think', 3); W.me.char.mood(score >= .6 ? 'happy' : 'sad', 3);
+  const lv = B.level(s), sold = B.settle(s, score), g = B.grade(score), n = starCount(score); s.quests.work = true; save(); setMode('follow'); W.sync(s); G.sfx(score >= .8 ? 'win' : score >= .6 ? 'good' : 'lose'); W.me.char.act(score >= .6 ? 'cheer' : 'think', 3); W.me.char.mood(score >= .6 ? 'happy' : 'sad', 3); setTimeout(() => G.sfx('register'), 2100);
   await modal(`<div class="center"><span class="tag">${s.turn}번째 분기 · ${name}</span><div class="bigstars" aria-label="별 ${n}개">${[0, 1, 2].map(k => `<i class="${k < n ? 'on' : ''}" style="animation-delay:${.2 + k * .22}s">★</i>`).join('')}</div><h2>${g[0]}</h2><p>영업 성과 <b>${Math.round(score * 100)}%</b>${o.detail ? ' · ' + o.detail : ''}</p>${o.rec ? '<p class="up"><b>🏅 최고 기록을 새로 썼어요!</b></p>' : ''}${score >= 1 ? '<p>⭐ 성장의 별 +1 · 💗 평판 +3</p>' : ''}${B.level(s) > lv ? `<p class="up"><b>🎉 사장님 레벨 ${B.level(s)}!</b></p>` : ''}</div>${o.notes ? `<div class="notes">${o.notes.map(q => `<div>${q.ok ? '⭕' : '❌'} ${q.t}<br><span class="fine">${q.y}</span></div>`).join('')}</div>` : ''}<div class="card">${statement(sold)}</div><p class="tipline">💡 ${sold.profit < 0 ? '적자예요. 별을 더 모으거나 급여 부담을 줄여 보세요.' : s.stores[0].stats[0] < 3 ? '번 돈으로 빵집의 제품을 연구하면 다음 분기 매출이 올라요.' : s.stores.length < 2 && s.cash >= 1800 ? '모레 카페를 인수할 만큼 돈이 모였어요. 부동산에 들러 보세요!' : '현금을 조금 남기고 연구와 교육에 나눠 투자해 보세요.'}</p><button class="btn primary big" data-m="ok">${seasonIcon[s.turn % 4]} ${G.SEASONS[s.turn % 4].name} 맞이하기</button>`);
   questCheck(); refresh(); await after();
 }
@@ -162,6 +162,11 @@ function bindStage(cv) {
 
 /* ── 시간·화질·반복 ── */
 const nightNow = () => { if (opt.time !== 'auto') return opt.time === 'night' ? 1 : 0; const d = new Date(), h = d.getHours() + d.getMinutes() / 60; return h >= 20 || h < 5 ? 1 : h >= 18 ? (h - 18) / 2 : h < 7 ? (7 - h) / 2 : 0; };
+const JOB = ['rush', 'rush', 'rush', 'think', 'think', 'think', 'sneak', 'cafe'];
+G.audio.scene = () => {
+  const g = G.game; if (g) return { music: JOB[g.id], soft: g.state === 'pause', fast: g.state === 'play' && G.GAMES[g.id].time > 0 && g.g.left <= 10 }; if (ST) return { music: 'cafe' }; const n = W && W.night > .5, q = s.turn % 4;
+  return { music: !W || W.mode === 'title' ? 'title' : n ? 'night' : ['spring', 'summer', 'autumn', 'winter'][q], air: q === 3 ? 'airWinter' : n ? 'airNight' : q === 1 ? 'airSummer' : 'airDay', soft: ['#panel', '#modal', '#dialog'].some(e => !$(e).hidden), winter: q === 3 };
+};
 let ratio = 1; function applyOpt() { G.audio.music = opt.music; G.audio.sfx = opt.sfx; G.audio.volume(); W.setNight(nightNow()); const low = opt.quality === 'low'; ratio = Math.min(devicePixelRatio || 1, low ? 1 : opt.quality === 'high' ? 2 : 1.6); renderer.shadowMap.enabled = !low; W.scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); resetView(); }
 function resetView() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); W.resize(innerWidth, innerHeight); }
 let last = 0, slow = 0, frames = 0; const loop = t => {
@@ -179,5 +184,5 @@ async function boot() {
   await Promise.race([Promise.all([document.fonts.load('40px Jua', text), document.fonts.load('40px "Gowun Dodum"', text)]).catch(() => {}), wait(2500)]); await wait(30);
   W = G.World(renderer); applyOpt(); W.onEnter = openPlace; W.sync(s, false); W.setAvatar(s.avatar || { face: 0, outfit: 0, pet: 0, hat: true }); W.populate(9); W.snapCam = true; title(); addEventListener('resize', () => { resetView(); drawStatus(); }); setInterval(() => { if (opt.time === 'auto' && !G.game) W.setNight(nightNow()); }, 60000); document.fonts.addEventListener?.('loadingdone', () => { G.redrawText(); G.game?.g.onfont?.(); }); requestAnimationFrame(loop); await wait(250); $('#loading').classList.add('off'); setTimeout(() => $('#loading').remove(), 700);
 }
-G.debug = { get s() { return s; }, set s(v) { s = v; W.sync(s); refresh(); }, get W() { return W; }, get ST() { return ST; }, play, openPlace, act, settle }; boot();
+G.audio.warm(); G.debug = { get s() { return s; }, set s(v) { s = v; W.sync(s); refresh(); }, get W() { return W; }, get ST() { return ST; }, play, openPlace, act, settle }; boot();
 })();

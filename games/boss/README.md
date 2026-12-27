@@ -23,10 +23,13 @@
 브라우저 localStorage에 자동 저장(`jubo-boss-v1`). 2D판 저장도 이어지며 처음 한 번 아바타를 만든다. 안내소에서 JSON 파일로 내보내고 불러올 수 있다.
 
 ## 구조
-- `engine.js` 경영 규칙(화면과 무관) · `js/kit.js` 도형·소리·트윈 · `js/characters.js` 아바타·직원·이웃·펫
+- `engine.js` 경영 규칙(화면과 무관) · `js/kit.js` 도형·트윈 · `js/audio.js` 소리 · `js/characters.js` 아바타·직원·이웃·펫
 - `js/world.js` 마을·건물·계절·이동 · `js/games.js` 미니게임 · `js/main.js` 화면과 진행
 - `vendor/three.min.js` three.js r188 + RoundedBoxGeometry + mergeGeometries (MIT, `THREE-LICENSE.txt`)
 - `assets/characters.webp`, `stores.webp`, `neighborhood.webp`는 2D판 그림으로, 3D 모델의 원화다.
+
+## 소리
+배경음악 10곡(타이틀, 사계절, 밤, 일터 4곡), 환경음 4종, 효과음과 말소리 57개. 이 게임을 위해 새로 작곡했고 `audio/src`의 코드로 연주·녹음했다. 다시 만들기: `node render.mjs <폴더>` → `encode.ps1 <폴더>` → `node pack.mjs <폴더>`.
 
 모델·음악·효과음은 모두 코드로 만든 자체 제작물이다. 기존 작품의 캐릭터나 음악을 쓰지 않는다.
 

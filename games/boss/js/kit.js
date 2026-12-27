@@ -144,45 +144,4 @@ G.particles = (scene, n = 90) => {
     update(dt) { ps.forEach((p, j) => { if (p.life > 0) { p.life -= dt * 1.3; p.vy -= 9 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; o.position.set(p.x, p.y, p.z); o.rotation.set(p.life * 6, p.life * 4, 0); o.scale.setScalar(Math.max(0, p.life) * p.size); } else o.scale.setScalar(0); o.updateMatrix(); m.setMatrixAt(j, o.matrix); }); m.instanceMatrix.needsUpdate = true; }
   };
 };
-
-/* 소리: 파일 없이 브라우저에서 합성한다. */
-const S = G.audio = { ctx: null, music: .5, sfx: .7, timer: null, step: 0, mood: 'town' };
-S.start = () => {
-  if (S.ctx) { if (S.ctx.state === 'suspended' && !document.hidden) S.ctx.resume(); return; }
-  const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-  S.ctx = new C(); S.mg = S.ctx.createGain(); S.sg = S.ctx.createGain(); S.mg.connect(S.ctx.destination); S.sg.connect(S.ctx.destination); S.volume();
-  S.next = S.ctx.currentTime + .1; S.timer = setInterval(S.schedule, 120);
-};
-S.volume = () => { if (S.ctx) { S.mg.gain.value = S.music * .32; S.sg.gain.value = S.sfx * .5; } };
-const note = (out, f, t, d, type = 'sine', v = .3, slide = 0) => {
-  const o = S.ctx.createOscillator(), g = S.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, f + slide), t + d);
-  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .012); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g).connect(out); o.start(t); o.stop(t + d + .02);
-};
-const hz = m => 440 * 2 ** ((m - 69) / 12);
-const chords = { town: [[53, 57, 60, 64], [52, 55, 59, 62], [50, 53, 57, 60], [55, 59, 62, 65], [53, 57, 60, 64], [52, 56, 59, 62], [57, 60, 64, 67], [55, 58, 62, 65]], game: [[60, 64, 67, 69], [57, 60, 64, 67], [53, 57, 60, 65], [55, 59, 62, 67]] };
-const rnd = G.rng(77), mel = Array.from({ length: 128 }, () => rnd());
-S.schedule = () => {
-  if (!S.ctx || S.ctx.state !== 'running') return; if (S.next < S.ctx.currentTime) S.next = S.ctx.currentTime + .05;
-  while (S.next < S.ctx.currentTime + .4) {
-    const list = chords[S.mood], len = S.mood === 'game' ? .19 : .27, bar = Math.floor(S.step / 8), ch = list[bar % list.length], b = S.step % 8, t = S.next + (b % 2 ? len * .18 : 0), r = mel[S.step % 128];
-    if (S.music > 0) {
-      if (b === 0) note(S.mg, hz(ch[0] - 12), t, len * 5, 'triangle', .5); if (b === 4) note(S.mg, hz(ch[2] - 12), t, len * 3, 'triangle', .35);
-      if (b === 2 || b === 5) ch.slice(1).forEach((n, i) => note(S.mg, hz(n), t + i * .012, len * 2.4, 'sine', .16));
-      if (r > .42) { const n = ch[Math.floor(r * 40) % 4] + 12 + (r > .9 ? 12 : 0); note(S.mg, hz(n), t, len * 3, 'sine', .26); note(S.mg, hz(n + 12), t, len * 1.2, 'sine', .06); }
-      if (b % 2 === 1) note(S.mg, 5200, t, .035, 'square', .012);
-    }
-    S.next += len; S.step++;
-  }
-};
-const sfx = {
-  tap: (o, t) => note(o, 620, t, .08, 'sine', .3, 260), open: (o, t) => [523, 659, 784].forEach((f, i) => note(o, f, t + i * .05, .16, 'sine', .25)), close: (o, t) => [659, 494].forEach((f, i) => note(o, f, t + i * .06, .14, 'sine', .22)),
-  coin: (o, t) => { note(o, 988, t, .09, 'square', .09); note(o, 1319, t + .07, .3, 'square', .09); }, good: (o, t) => [659, 880].forEach((f, i) => note(o, f, t + i * .06, .2, 'triangle', .35)),
-  great: (o, t) => [659, 784, 988, 1319].forEach((f, i) => note(o, f, t + i * .06, .28, 'triangle', .32)), bad: (o, t) => { note(o, 220, t, .28, 'triangle', .4, -110); note(o, 165, t + .08, .25, 'triangle', .3, -70); },
-  win: (o, t) => [523, 659, 784, 1047, 784, 1047, 1319].forEach((f, i) => note(o, f, t + i * .11, .4, 'triangle', .3)), lose: (o, t) => [392, 370, 349, 294].forEach((f, i) => note(o, f, t + i * .17, .35, 'triangle', .28)),
-  count: (o, t) => note(o, 523, t, .18, 'triangle', .4), go: (o, t) => note(o, 1047, t, .45, 'triangle', .4), step: (o, t) => note(o, 170 + Math.random() * 50, t, .05, 'sine', .12, -60), hop: (o, t) => note(o, 330, t, .14, 'sine', .25, 330),
-  crash: (o, t) => { note(o, 130, t, .35, 'sawtooth', .22, -80); note(o, 75, t, .4, 'square', .16, -30); }, thud: (o, t) => note(o, 120, t, .16, 'sine', .6, -60), shake: (o, t) => [0, .07, .14].forEach(d => note(o, 900 + Math.random() * 500, t + d, .06, 'triangle', .09)), tick: (o, t) => note(o, 1400, t, .03, 'square', .05), stamp: (o, t) => { note(o, 95, t, .18, 'sine', .7, -40); note(o, 480, t + .02, .05, 'square', .08); }
-};
-G.sfx = n => { if (S.ctx?.state === 'running' && S.sfx) sfx[n](S.sg, S.ctx.currentTime); };
-G.voice = (ch, pitch = 1) => { if (S.ctx?.state === 'running' && S.sfx && /[가-힣a-z0-9]/i.test(ch)) note(S.sg, (300 + ch.charCodeAt(0) % 12 * 22) * pitch, S.ctx.currentTime, .06, 'triangle', .17, 40); };
-document.addEventListener('visibilitychange', () => { if (S.ctx) document.hidden ? S.ctx.suspend() : S.ctx.resume(); });
 })();
