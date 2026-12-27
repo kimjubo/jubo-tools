@@ -4,7 +4,7 @@
 
 ## 게임
 
-- [사장님, 사장님! 3D](https://kimjubo.github.io/jubo-tools/games/boss/)
+- [사장님, 사장님! 3D](https://kimjubo.github.io/jubo-tools/games/Oh_My_Boss/)
 - [잡권](https://github.com/kimjubo/zakken)
 - [Skyjeans](https://github.com/kimjubo/Skyjeans)
 - [철갑 전선 3D](https://github.com/kimjubo/cheolgap-jeonseon)
