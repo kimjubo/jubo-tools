@@ -85,6 +85,12 @@ G.bake = root => {
   }
   return root;
 };
+/* 능력치 막대: 숫자 대신 길이로 보여 준다. 100이면 가득 차고, 화면 읽기 프로그램에는 값을 읽어 준다. */
+const ABILITY = [['🎁', '제품'], ['💗', '서비스'], ['📣', '홍보']];
+G.gauge = (v, i, name = ABILITY[i][1]) => `<span class="gauge g${i} ${v >= 100 ? 'full' : ''}" role="img" aria-label="${name} ${v}"><i style="width:${v > 0 ? G.clamp(v, 3, 100) : 0}%"></i></span>`;
+G.statBars = (list, on = -1, hid = -1) => `<span class="nums">${list.map((v, i) => `<span class="nrow ${i === on ? 'on' : ''}"><small>${ABILITY[i][0]}<em> ${ABILITY[i][1]}</em></small>${i === hid ? '<span class="secret">? 가려져 있어요</span>' : G.gauge(v, i)}</span>`).join('')}</span>`;
+/* 고르기 목록에는 그림을 넣을 수 없어서 높이가 다른 글자 막대를 쓴다. */
+G.statMini = list => list.map((v, i) => ABILITY[i][0] + '▁▂▃▄▅▆▇█'[G.clamp(Math.floor(v / 12.5), 0, 7)]).join(' ');
 G.dispose = root => root.traverse(o => {
   if (o.geometry && !o.geometry.userData.shared) o.geometry.dispose();
   if (o.material && !o.material.userData.shared) { o.material.map?.dispose(); o.material.dispose(); }

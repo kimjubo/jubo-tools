@@ -47,7 +47,12 @@ for (const xp of [0, 5, 12, 26, 27, 80]) assert.equal(B.level(B.load({ ...clone(
 assert.deepEqual(B.load({ ...clone(old), log: ['순이익 10000만원', '10,650만원 · 9,999만원', '-12000만원'] }).log, ['순이익 1억원', '1억 650만원 · 9,999만원', '-1억 2,000만원']);
 /* 가게마다 중요한 능력과 잘 맞는 직원이 다르다 */
 { const best = [], who = []; for (let id = 0; id < 5; id++) { const c = B.fresh(1); c.stores = [{ id, stats: [3, 3, 3], green: false }]; c.staff = []; c.self = [5, 5, 5]; const f = () => B.storeSales(c, c.stores[0]), was = f(), g = [0, 1, 2].map(i => { c.stores[0].stats[i]++; const d = f() - was; c.stores[0].stats[i]--; return d; }); best.push(g.indexOf(Math.max(...g))); who.push(B.people.map((_, i) => { c.staff = [{ id: i, level: 1, store: id, mood: 60 }]; return [f(), i]; }).sort((a, b) => b[0] - a[0])[0][1]); } assert(new Set(best).size === 3, best.join()); assert(new Set(who).size >= 4, who.join()); }
-{ const c = B.fresh(1); c.stores[0].stats = [8, 8, 8]; assert.equal(B.short(c, c.stores[0]).length, 3); const low = B.storeSales(c, c.stores[0]); c.staff = [0, 7, 15].map(id => ({ id, level: 5, store: 0, mood: 80 })); assert(B.storeSales(c, c.stores[0]) > low * 1.3); }
+/* 직원 능력이 가게의 빈 곳을 그대로 메꾸고, 가득 찬 뒤에는 직원 능력만큼 보너스가 된다 */
+{ const c = B.fresh(1), b = c.stores[0], near = (x, y) => Math.abs(x - y) < 1e-9; c.staff = []; const none = B.gauge(c, b), low = B.storeSales(c, b); assert(none.every(x => x.team === 0 && x.bonus === 0 && x.lack === B.FULL - B.STEP));
+  c.staff = [{ id: 0, level: 1, store: 0, mood: 60 }]; const v = B.ability(c.staff[0]); B.gauge(c, b).forEach((x, i) => assert(near(none[i].lack - x.lack, v[i]) && x.bonus === 0)); const one = B.storeSales(c, b); assert(one > low);
+  b.stats = [8, 8, 8]; c.staff = []; const full = B.storeSales(c, b); assert(B.gauge(c, b).every(x => x.lack === 0 && x.bonus === 0)); c.staff = [{ id: 0, level: 1, store: 0, mood: 60 }]; B.gauge(c, b).forEach((x, i) => assert(near(x.bonus, v[i]) && x.lack === 0)); assert(near(B.storeSales(c, b) - full, one - low));
+  c.staff = [0, 7, 15].map(id => ({ id, level: 5, store: 0, mood: 80 })); assert(B.storeSales(c, b) > full * 1.3); c.staff[0].rest = true; assert(B.gauge(c, b)[0].bonus < 30);
+  b.stats = [8, 1, 1]; c.staff = [{ id: 0, level: 1, store: -1, mood: 60 }]; const r = A.assign(c, 0, 0); assert(r.ok && r.msg.includes('서비스·홍보 메꾸기') && r.msg.includes('제품 보너스')); }
 /* 일한 가게만 성과를 그대로 받고, 오래 비운 가게는 떨어진다 */
 { const c = B.fresh(1); c.cash = 99999; A.buy(c, 1); const f = B.forecast(c, 1.1, 0), g = B.forecast(c, 1.1, 1); assert(f.sales !== g.sales); const n = B.forecast(c, 1, 0).sales; c.visit[1] = -4; assert(B.forecast(c, 1, 0).sales < n); }
 /* 컨디션 */

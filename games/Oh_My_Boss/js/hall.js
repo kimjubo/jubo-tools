@@ -20,7 +20,7 @@ G.playHall = (s, esc) => new Promise(done => {
   const enter = () => { crowd = h.rows.map(r => { const c = G.animal(FOLK[r.who][0], { shirt: '#6fb6d9' }); c.root.rotation.y = .15; return c; }); live = G.livePortraits(crowd); before = performance.now(); raf = requestAnimationFrame(tick); }, leave = () => { cancelAnimationFrame(raf); live.dispose(); };
   const ask = () => { if (h.rows[sel].doubt > 0) { crowd[sel].talk(1.8); crowd[sel].act('wave', 1.1); } };
   const react = x => { const c = crowd[sel]; c.talk(0); if (x.won) { c.act('cheer', 2.6); c.mood('happy', 1e9); } else if (x.ok) { c.act(null, 0); c.mood('happy', 2.6); } else { c.act('think', 2.6); c.mood('sad', 2.6); } };
-  const nums = (v, on) => `<span class="nums">${v.map((x, i) => `<i class="${i === on ? 'on' : ''}"><small>${G.WORRY[i][0]} ${G.WORRY[i][2]}</small>${x}</i>`).join('')}</span>`;
+  const nums = G.statBars;
   /* 질문은 이웃마다 한 번 정해지면 답할 때까지 바뀌지 않는다. */
   const question = i => { const r = h.rows[i], key = i + ':' + r.kind + ':' + r.q; if (!picked.has(key)) { const real = r.kind === 0 && !askedReport; if (real) askedReport = true; picked.set(key, real ? reportQuestion(base) : G.MEET[r.kind][r.q]); } return picked.get(key); };
   const head = () => `<div class="hhead"><div><span class="tag">${base.y + 1}년째 연말</span><h2>${listed ? '연말 주주총회' : '연말 이웃 보고회'}</h2></div>${h ? `<div class="row turnrow">${step || result ? '' : '<button class="btn help" data-help>❓ 방법</button>'}<div class="turns">남은 차례 <b>${Math.max(0, h.rounds - h.round + 1)}</b></div></div>` : ''}</div>`;
@@ -43,7 +43,7 @@ G.playHall = (s, esc) => new Promise(done => {
   const TIPS = [null,
     ['.folk', true, () => ['누구에게 먼저 답할지 골라요', `질문하는 분은 <b>직접 고를 수 있어요.</b> 답하기 쉬운 걱정부터 골라도 좋아요. 한 분을 눌러 보세요!`, '다음']],
     ['.htalk', false, () => ['고른 분의 질문이에요', `말풍선 꼬리가 가리키는 분이 묻고 있어요. 지금은 <b>${G.WORRY[h.rows[sel].kind][1]}</b> 걱정이에요. 다른 분을 고르면 질문도 바뀌어요.`, '다음']],
-    ['.htalk + .hteam', true, () => ['답할 동료를 골라요', `이 걱정에는 <b>${G.WORRY[h.rows[sel].kind][2]}</b> 능력이 중요해요. 노란 칸의 숫자가 가장 높은 동료를 눌러 보세요!`]],
+    ['.htalk + .hteam', true, () => ['답할 동료를 골라요', `이 걱정에는 <b>${G.WORRY[h.rows[sel].kind][2]}</b> 능력이 중요해요. 노란 줄의 막대가 가장 긴 동료를 눌러 보세요!`]],
     ['.htalk', false, () => ['가장 근거 있는 답을 골라요', '맞히면 걱정이 줄고 지지율이 올라요. 틀리면 지지율이 내려갈 수 있어요.']],
     ['.htalk', false, () => ['이렇게 하면 돼요!', `남은 차례 안에 되풀이해요. 동료는 답할 때마다 💬를 하나씩 써요. 모자라면 <b>차 한 잔 돌리기</b>로 채워요.`, '알겠어요']]];
   const coach = () => {
