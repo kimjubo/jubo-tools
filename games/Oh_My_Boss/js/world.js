@@ -76,7 +76,7 @@ const SHOPS = [
   { sign: '모레 카페', icon: 'coffee', wall: '#5fbfae', roof: '#e2704f', aw: '#ff9fb5', props: ['coffee', 'cake', 'coffee'], door: '#2f8f80', extra(g, w, h, F) { g.add(cyl(.55, .55, .07, '#c98d56', 2.4, .85, F + 1.7), cyl(.06, .06, .85, '#5a4238', 2.4, .42, F + 1.7), sph(.1, '#ff8fae', 2.4, .98, F + 1.7)); both(s => g.add(cyl(.27, .27, .08, '#fff3da', 2.4 + s * .85, .48, F + 1.7), cyl(.05, .05, .48, '#5a4238', 2.4 + s * .85, .24, F + 1.7))); } },
   { sign: '초록 마켓', icon: 'cabbage', wall: '#8ccf86', roof: '#e2704f', aw: '#3fa56a', props: ['apple', 'carrot', 'cabbage'], door: '#2f7f4f', extra(g, w, h, F) { [['#ff6257', .9], ['#ff9440', 1.8], ['#a9d873', 2.7]].forEach(([c, x]) => { g.add(rot(box(.85, .4, .7, '#c08f5e', x, .4, F + .95, .04), .25)); for (let i = 0; i < 6; i++) g.add(sph(.14, c, x - .26 + (i % 3) * .26, .66 - (i > 2) * .06, F + .82 + (i > 2) * .27)); }); } },
   { sign: '뚝딱 공방', icon: 'hammer', wall: '#c9b3ec', roof: '#e2704f', aw: '#ffcf5e', props: ['hammer', 'crate'], door: '#7f5fae', extra(g, w, h, F) { for (let i = 0; i < 4; i++) g.add(rot(box(.16, 2, .12, i % 2 ? '#d9a468' : '#c08f5e', w / 2 + .3 + i * .1, 1, F - .4 - i * .25, .02), 0, 0, -.14)); for (let i = 0; i < 9; i++) g.add(sph(.17, i % 2 ? '#a98be0' : '#c3aaf0', -w / 2 + .1 + (i % 5) * .28, h - .2 - (i % 3) * .22, F + .16)); } },
-  { sign: '구름 연구소', icon: 'robot', wall: '#f2f6ff', roof: '#8fbdf2', kind: 'dome', aw: '#8fb8f0', props: ['robot', 'milk'], door: '#5f8fd8', sbg: '#e4f2ff', sfg: '#2f4f8a', sframe: '#6f9fe0' }
+  { sign: '구름 전자', icon: 'robot', wall: '#f2f6ff', roof: '#8fbdf2', kind: 'dome', aw: '#8fb8f0', props: ['robot', 'milk'], door: '#5f8fd8', sbg: '#e4f2ff', sfg: '#2f4f8a', sframe: '#6f9fe0' }
 ];
 /* 가게마다 어울리는 일 세 가지. 번호는 최고 기록 저장에 쓰이므로 바꾸지 않는다. base는 규칙을 함께 쓰는 게임이다. */
 G.GAMES = [
@@ -93,7 +93,7 @@ G.GAMES = [
   { shop: 3, name: '못 박기', icon: 'nail', emoji: '🔨', time: 40, line: '솟은 못을 톡톡톡' },
   { shop: 1, name: '카페 손님 응대', icon: 'chat', arg: 'coffee', item: 'coffee', emoji: '💬', time: 60, line: '편안한 쉼을 만들어요', base: 7, talks: 'cafe' },
   { shop: 3, name: '수리 상담', icon: 'chat', arg: 'hammer', item: 'gear', emoji: '💬', time: 60, line: '고칠 방법을 함께 찾아요', base: 7, talks: 'workshop' },
-  { shop: 4, name: '연구소 상담', icon: 'chat', arg: 'robot', item: 'robot', emoji: '💬', time: 60, line: '어려운 기술을 쉽게 설명해요', base: 7, talks: 'lab' },
+  { shop: 4, name: '제품 상담', icon: 'chat', arg: 'robot', item: 'robot', emoji: '💬', time: 60, line: '어려운 기술을 쉽게 설명해요', base: 7, talks: 'lab' },
   { shop: 1, name: '메뉴판 검토', icon: 'menu', emoji: '📋', time: 0, line: '카페 글에서 틀린 말을 찾아요', base: 5, docs: [0, 1, 2, 3, 4, 10, 11, 12, 15, 19, 20, 22, 24] }
 ];
 SHOPS.forEach((o, i) => o.grow = GROW[i]); SHOPS[1].looks = { 3: { kind: 'deck' } }; SHOPS[2].looks = { 3: { kind: 'deck' } };

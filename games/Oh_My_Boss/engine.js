@@ -7,7 +7,7 @@ const stores=[
 {name:'모레 카페',icon:'☕',price:1800,base:720,desc:'누구에게나 잠깐 쉴 자리가 필요하니까.',color:'#98b8a3'},
 {name:'초록 마켓',icon:'🥬',price:3200,base:1100,desc:'좋은 물건을, 정직한 가격으로.',color:'#93b987'},
 {name:'뚝딱 공방',icon:'🔨',price:5200,base:1700,desc:'고치는 즐거움, 만드는 보람.',color:'#aaa3ca'},
-{name:'구름 연구소',icon:'🤖',price:8500,base:2600,desc:'사람을 돕는 작은 기술을 연구해요.',color:'#8eb7cd'}];
+{name:'구름 전자',icon:'🤖',price:8500,base:2600,desc:'사람을 돕는 작은 기술을 연구해요.',color:'#8eb7cd'}];
 const people=[
 ['하루','제빵사','따끈한 빵처럼 믿음직한 동료예요.',[4,2,1],45,0],
 ['보리','매니저','손님의 이름을 기억하는 다정한 해결사예요.',[1,4,2],55,1],
@@ -197,7 +197,7 @@ o.visit={};for(const b of o.stores)o.visit[b.id]=int(v.visit?.[b.id],0,o.turn)?v
 /* 예전 규칙(경험 3마다 레벨 1)의 저장은 레벨이 내려가지 않게 경험을 옮긴다. */
 if(v.rules!==2){const lv=Math.min(LEVELS.length,1+Math.floor(v.xp/3));o.xp=Math.max(v.xp,LEVELS[lv-1]+(lv<LEVELS.length?v.xp%3:0));}o.rules=2;
 /* 예전 소식에 남은 10000만원, 10,650만원 같은 표기를 1억원으로 바꾼다. */
-o.log=v.log.map(t=>t.replace(/(-?\d[\d,]*)만원/g,(m,n)=>{const x=+n.replaceAll(',','');return Math.abs(x)>=10000?won(x):m;}));
+o.log=v.log.map(t=>t.replaceAll('구름 연구소','구름 전자').replace(/(-?\d[\d,]*)만원/g,(m,n)=>{const x=+n.replaceAll(',','');return Math.abs(x)>=10000?won(x):m;}));
 o.best={};for(let i=0;i<15;i++)if(fin(v.best?.[i]))o.best[i]=clamp(v.best[i],0,1.15);
 o.quests=v.quests&&typeof v.quests==='object'?{...v.quests}:e.quests;o.finds=v.finds&&int(v.finds.n,0,FINDS)&&int(v.finds.turn,0,1e6)?{turn:v.finds.turn,n:v.finds.n}:e.finds;o.plays=int(v.plays,0,1e9)?v.plays:0;
 if(v.turn>0)o.quests.work=true;if(v.stores.length>1)o.quests.expand=true;if(v.staff.length>1||v.staff.some(p=>p.level>1))o.quests.team=true;if(v.stores.some(b=>b.stats.some(n=>n>1)))o.quests.research=true;
