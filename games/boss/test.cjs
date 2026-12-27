@@ -19,7 +19,12 @@ const up = B.load(clone(old)); for (const k of Object.keys(old)) assert.deepEqua
 for (const bad of [null, {}, { ...old, version: 2 }, { ...old, cash: '1' }, { ...old, stores: [] }, { ...old, stores: [{ id: 9, stats: [1, 1, 1] }] }, { ...old, staff: [{ id: 0, level: 9, store: 0 }] }, { ...old, history: [{}] }, { ...old, log: [1] }]) assert.equal(B.load(bad), null);
 assert.equal(B.safeAvatar({ face: 8, outfit: 0, pet: 0 }), null); assert(!/[<>]/.test(B.safeAvatar({ face: 1, outfit: 1, pet: 1, name: '<b>x</b>' }).name));
 { const q = B.fresh(); assert.equal(B.quest(q).id, 'work'); q.quests.work = true; assert.equal(B.quest(q).id, 'research'); }
-/* 꾸미기 8종씩, 미니게임 8종, 참조 파일 */
-const src = fs.readFileSync(__dirname + '/js/characters.js', 'utf8'), sec = (a, b) => (src.split(a)[1].split(b)[0].match(/\{ name: '/g) || []).length; assert.equal(sec('G.FACES = [', '\n];'), 8); assert.equal(sec('G.OUTFITS = [', '\n];'), 8); assert.equal(sec('G.PETS = [', '\n];'), 8); assert.equal((fs.readFileSync(__dirname + '/js/games.js', 'utf8').match(/^D\[\d\] = \{/gm) || []).length, 8);
+/* 꾸미기 8종씩, 미니게임 11종, 참조 파일 */
+const src = fs.readFileSync(__dirname + '/js/characters.js', 'utf8'), sec = (a, b) => (src.split(a)[1].split(b)[0].match(/\{ name: '/g) || []).length; assert.equal(sec('G.FACES = [', '\n];'), 8); assert.equal(sec('G.OUTFITS = [', '\n];'), 8); assert.equal(sec('G.PETS = [', '\n];'), 8); assert.equal((fs.readFileSync(__dirname + '/js/games.js', 'utf8').match(/^D\[\d+\] = \{/gm) || []).length, 11);
+/* 문제: 가게별 손님 이야기 15개, 문서마다 틀린 말 3개, 총회 16개 */
+{ const G = {}; new Function('G', fs.readFileSync(__dirname + '/js/questions.js', 'utf8'))(G); const all = Object.values(G.TALKS); assert.equal(all.length, 4); for (const l of all) { assert.equal(l.length, 15); for (const [q, a, why] of l) assert(q && why && a.length === 3 && new Set(a).size === 3); } assert.equal(new Set(all.flat().map(q => q[0])).size, 60); assert.equal(G.DOCS.length, 25); for (const d of G.DOCS) { const w = d.s.split('*').filter((_, i) => i % 2); assert(w.length === 3 && w.every(x => x.split('|').length === 3 && x.split('|')[0] !== x.split('|')[1]), d.t); } assert.equal(G.MEET.length, 16);
+  const used = [...fs.readFileSync(__dirname + '/js/world.js', 'utf8').matchAll(/docs: \[([^\]]+)\]/g)].flatMap(m => m[1].split(',').map(Number)).sort((a, b) => a - b); assert.deepEqual(used, G.DOCS.map((_, i) => i)); }
+/* 외관 단계 */
+{ const b = { id: 0, stats: [1, 1, 1] }; assert.equal(B.stage(b), 1); assert.equal(B.toNext(b), 5); b.stats = [4, 2, 2]; assert.equal(B.stage(b), 2); assert.equal(B.toNext(b), 6); b.stats = [8, 5, 1]; assert.equal(B.stage(b), 3); assert.equal(B.toNext(b), 0); }
 for (const [, p] of fs.readFileSync(__dirname + '/index.html', 'utf8').matchAll(/(?:src|href)="((?:js|vendor|style|engine)[^"?]*)/g)) assert(fs.existsSync(__dirname + '/' + p), p);
-console.log('PASS: 경영 규칙, 실패 시 상태 보존, 상장·회생·이벤트, 2D판 저장 호환, 얼굴·옷·펫·미니게임 각 8종');
+console.log('PASS: 경영 규칙, 실패 시 상태 보존, 상장·회생·이벤트, 2D판 저장 호환, 얼굴·옷·펫 각 8종, 미니게임 11종, 문제 묶음, 외관 단계');
