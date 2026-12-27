@@ -215,7 +215,11 @@ function robot() {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(.74, .52), faceMat(f, 'open')); face.geometry.userData.shared = true; face.position.set(0, HY + .01, .437); p.head.add(face);
   return animate(p, f, face);
 }
+/* 새 동료 열 명은 동물 이웃이다. 호두는 진짜 강아지라서 펫 모델을 쓴다. */
+const CREW = { 6: ['rabbit', { shirt: '#c98d6b', dress: true, bow: '#7a4632' }], 7: ['dog', { shirt: '#4f9fd6', pants: '#33507a', scale: .95 }], 8: ['bear', { shirt: '#e0803f', pants: '#4a5f7d', scale: 1.08 }], 9: ['cat', { coat: '#5b5f8f', shirt: '#ffcf45', pants: '#3d4163' }], 11: ['duck', { shirt: '#ffffff', pants: '#39507a', scale: .92 }], 12: ['sheep', { coat: '#8fcab8', shirt: '#ffffff', pants: '#6a8f86' }], 13: ['fox', { coat: '#2f5d8a', shirt: '#ff8f6b', pants: '#263f5e' }], 14: ['frog', { shirt: '#d9695a', pants: '#54627a', goggles: true }], 15: ['mouse', { coat: '#ffffff', shirt: '#7dbb9e', pants: '#7a86a0', goggles: true, scale: .95 }] };
+const dogCrew = () => { const p = G.pet(0), root = new THREE.Group(); p.root.scale.setScalar(1.75); root.add(p.root, rot(tor(.3, .05, '#e84f5d', 0, .62, .2), 1.35)); return { root, height: 1.4, mood() {}, talk() {}, act() { p.joy(1.2); }, update: (dt, sp) => p.update(dt, sp) }; };
 G.staff = id => {
+  if (id === 10) return dogCrew(); if (CREW[id]) return animal(...CREW[id]);
   if (id === 2) return animal('panda', { coat: '#c3a8ec', shirt: '#6f9a72', pants: '#5a8a6c', goggles: true });
   if (id === 4) return robot();
   const c = human(STAFF_FACES[id], STAFF_OUTFITS[id]);
@@ -254,7 +258,8 @@ G.snap = (key, make, { size = 220, y = 1.1, dist = 3.2, h = 1.5, yaw = .3, bg = 
 G.faceShot = i => G.snap('f' + i, () => G.boss({ face: i, outfit: 5, hat: false }), { y: 1.36, h: 1.45, dist: 2.75 });
 G.outfitShot = (i, face, hat) => G.snap(`o${i}-${face}-${hat}`, () => G.boss({ face, outfit: i, hat }), { y: .98, h: 1.35, dist: 4.4 });
 G.petShot = i => G.snap('p' + i, () => G.pet(i), { y: .45, h: .8, dist: 2.35, yaw: .5 });
-G.staffShot = i => G.snap('s' + i, () => G.staff(i), { y: 1.05, h: 1.35, dist: 4.1 });
+G.staffShot = i => G.snap('s' + i, () => G.staff(i), i === 10 ? { y: .68, h: .95, dist: 3.1 } : { y: 1.05, h: 1.35, dist: 4.1 });
+G.guestShot = sp => G.snap('g' + sp, () => animal(sp, { shirt: '#6fb6d9' }), { y: 1.05, h: 1.35, dist: 4.1 });
 G.bossShot = a => G.snap(`b${a.face}${a.outfit}${a.hat}`, () => G.boss(a), { y: 1.38, h: 1.45, dist: 3 });
 G.keeperShot = (k, make) => G.snap('k' + k, make, { y: 1.3, h: 1.4, dist: 3.1 });
 })();
