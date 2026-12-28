@@ -221,16 +221,18 @@ D[10] = {
       down(p) { const o = g.ray(p, cells.map(c => c.o)); if (o) whack(o.userData.i); }, key(k) { if (/^[1-9]$/.test(k)) whack(+k - 1); }, perf: () => .3 + .7 * pts / 82 - chick * .04, status: () => `🔨 ${Math.floor(pts)}점`, detail: () => `박은 못 ${done}개 · 놓침 ${slip}개 · 병아리 ${chick}번`, bot() { const i = cells.findIndex(c => c.it && c.it.type !== 'chick' && c.it.life < 99); if (i >= 0) whack(i); } };
   }
 };
-G.GAMES.forEach((m, i) => { const d = G.LESSON[m.base] || D[m.base ?? i]; Object.assign(m, { how: d.how, keys: d.keys, tip: d.tip }); });
+/* 놀이의 규칙을 찾아 일마다 설명과 시간, 배울 말을 채운다. */
+const rules = i => { const m = G.GAMES[i]; return G.PLAY[m.base] || G.LESSON[m.base] || D[m.base ?? i]; };
+G.GAMES.forEach((m, i) => { const d = rules(i); if (!d) return; const T = m.town || 0; Object.assign(m, { how: d.how, keys: d.keys, tip: d.tip }); if (m.time === undefined) m.time = Array.isArray(d.time) ? d.time[T] : d.time || 0; m.learn ??= d.learn?.[T]; });
 
 /* ── 공통 틀 ── */
-G.playGame = (id, avatar, renderer, root) => new Promise(resolve => {
+G.playGame = (id, avatar, renderer, root, ctx = {}) => new Promise(resolve => {
   G.scope = 'game';
-  const meta = G.GAMES[id], def = G.LESSON[meta.base] || D[meta.base ?? id], scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 120), w0 = innerWidth, h0 = innerHeight;
+  const meta = G.GAMES[id], def = rules(id), scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 120), w0 = innerWidth, h0 = innerHeight;
   root.innerHTML = `<div class="gtop"><button class="round" data-g="pause" aria-label="일시정지">Ⅱ</button><div class="gbar"><div class="gline"><span class="gstatus"></span><span class="gtime">${meta.time || '천천히'}</span></div><div class="gtrack"><i></i><b style="left:${.6 / 1.15 * 100}%">★</b><b style="left:${.8 / 1.15 * 100}%">★</b><b style="left:${1 / 1.15 * 100}%">★</b></div></div></div><div class="gsay" role="status"></div><div class="gfloat"></div><div class="gctl"></div><div class="gcount"></div><div class="gpause" hidden><div class="sheet small"><h2>잠깐 쉬는 중이에요</h2><p class="tipline">💡 ${def.tip}</p><button class="btn primary big" data-g="resume">이어서 하기</button><button class="btn" data-g="restart">처음부터 다시</button><button class="btn ghost" data-g="quit">다른 일 고르기</button><p class="fine">돌아가면 이번 분기는 진행되지 않아요.</p></div></div>`; root.hidden = false; root.className = 'on';
   const $ = s => root.querySelector(s), hemi = new THREE.HemisphereLight('#ffffff', '#ead3b0', 1.75), sun = new THREE.DirectionalLight('#fff2da', 2.1); sun.position.set(-6, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); sun.shadow.normalBias = .04; sun.shadow.bias = -.0006; scene.add(hemi, sun);
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v3 = new THREE.Vector3(); let state = 'count', cd = 3.2, last = -1, shake = 0, over = false, view = null, base = new THREE.Vector3();
-  const g = { scene, cam, avatar, meta, time: meta.time || 1, left: meta.time || 1, t: 0, combo: 0, portrait: w0 / h0 < .8, boss: G.boss(avatar), fx: G.particles(scene, 120),
+  const g = { scene, cam, avatar, meta, ctx, time: meta.time || 1, left: meta.time || 1, t: 0, combo: 0, portrait: w0 / h0 < .8, boss: G.boss(avatar), fx: G.particles(scene, 120),
     view(x, y, z, a, b, c, wide) { view = { p: [x, y, z], l: [a, b, c], wide }; fit(); }, say(h) { $('.gsay').innerHTML = h; }, controls(h, cls = '') { const e = $('.gctl'); e.className = 'gctl ' + cls; e.innerHTML = h; return cls ? e : e.querySelectorAll('button').length === 1 ? e.firstElementChild : e; },
     float(t, x, y, z, cls = '') { v3.set(x, y, z).project(cam); const e = document.createElement('span'); e.className = 'float ' + cls; e.textContent = t; e.style.left = clamp((v3.x + 1) * 50, g.portrait ? 29 : 14, g.portrait ? 71 : 86) + '%'; e.style.top = clamp((1 - v3.y) * 50, 27, 80) + '%'; $('.gfloat').append(e); setTimeout(() => e.remove(), 1000); },
     hit(t, x, y, z) { g.combo++; g.float(g.combo > 1 ? `${t} · ${g.combo}콤보` : t, x, y, z, 'good'); G.combo(g.combo); }, miss(t, x, y, z) { g.combo = 0; g.float(t, x, y, z, 'bad'); G.sfx('bad'); shake = Math.max(shake, .12); }, shake(s) { shake = Math.max(shake, s); },
@@ -250,7 +252,7 @@ G.playGame = (id, avatar, renderer, root) => new Promise(resolve => {
     root.classList.toggle('hold', !live());
     if (state === 'count') { cd -= dt; const n = Math.ceil(cd - .2); if (n !== last) { last = n; const e = $('.gcount'); e.textContent = n > 0 ? n : '시작!'; e.className = 'gcount'; void e.offsetWidth; e.className = 'gcount show'; G.sfx(n > 0 ? 'count' : 'go'); } if (cd <= -.35) { state = 'play'; $('.gcount').className = 'gcount'; } }
     else if (state === 'play') { L.update(dt); if (meta.time && !g.paused2) { const b = Math.ceil(g.left); g.left = Math.max(0, g.left - dt); if (b !== Math.ceil(g.left) && g.left < 5) G.sfx('tick'); if (g.left <= 0) g.finish(); } }
-    else if (state === 'end') { cd -= dt; if (cd <= 0) return end({ score: score(), detail: L.detail(), notes: L.notes?.() }); }
+    else if (state === 'end') { cd -= dt; if (cd <= 0) { const notes = L.notes?.(); return end({ score: score(), detail: L.detail(), result: L.result?.(), notes: meta.learn ? [{ ok: true, t: `<b>오늘 배운 말: ${meta.learn[0]}</b>`, y: meta.learn[1] }, ...(notes || [])] : notes }); } }
     const s2 = L.status(), t2 = meta.time ? Math.ceil(g.left) + '초' : '천천히'; if (s2 !== st) $('.gstatus').textContent = st = s2; if (t2 !== tm) { $('.gtime').textContent = tm = t2; $('.gtime').classList.toggle('hot', !!meta.time && g.left <= 8); } const pf = L.perf(); $('.gtrack i').style.width = clamp(pf / 1.15, 0, 1) * 100 + '%'; const ns = [.6, .8, 1].filter(x => pf >= x).length; if (ns !== stars) { if (ns > stars && state === 'play') G.sfx('great'); stars = ns; root.querySelectorAll('.gtrack b').forEach((b, i) => b.classList.toggle('on', i < ns)); }
     if (shake > .002) { cam.position.set(base.x + rand(-1, 1) * shake, base.y + rand(-1, 1) * shake, base.z); shake *= Math.exp(-9 * dt); } else cam.position.copy(base); renderer.render(scene, cam);
   };

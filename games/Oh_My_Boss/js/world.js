@@ -54,8 +54,8 @@ function building(o, stage = 1) {
   g.add(pot(-w / 2 - .1, F + .55, 1, '#ff9fb5'), pot(w / 2 + .1, F + .55, 1.1, '#fff3a8'));
   if (o.extra) o.extra(g, w, h, F); for (let i = 2; i <= stage; i++) o.grow[i](g, w, h, F, H, stage);
   bake(g);
-  const sy = kind === 'temple' ? h + .72 : kind === 'dome' ? h + .5 : kind === 'flat' ? h + .5 : h + .52, sw = o.sw || Math.min(5, w * .82), s = sign(o.sign, { w: sw, h: sw * .245, bg: o.sbg || '#fff4d8', fg: o.sfg || '#5b4030', frame: o.sframe || '#9a6a43' });
-  s.position.set(0, sy, F + (kind === 'temple' ? .62 : kind === 'dome' ? .25 : .42)); s.rotation.x = -.1; g.add(s);
+  const sy = kind === 'temple' ? h + .72 : kind === 'dome' ? h + .5 : kind === 'flat' ? h + .5 : h + .52, sw = o.sw || Math.min(5, w * .82), own = G.shopSigns[o.shop], s = own ? G.signBoard(o.sign, o.kindNo, own, { w: sw }) : sign(o.sign, { w: sw, h: sw * .245, bg: o.sbg || '#fff4d8', fg: o.sfg || '#5b4030', frame: o.sframe || '#9a6a43' });
+  s.position.set(0, sy, F + (kind === 'temple' ? .62 : kind === 'dome' ? .47 : .42)); s.rotation.x = -.1; g.add(s);
   const ic = G.prop(o.icon); ic.scale.setScalar(o.is || 1.55); ic.userData.live = true; const iy = stage > 1 ? kind === 'deck' ? H + 1.5 : H + (kind === 'dome' ? .4 : .75) : o.iy || sy + sw * .1225 + .75; ic.position.set(0, iy, s.position.z - .1); g.add(ic); g.userData = { icon: ic, iy };
   return g;
 }
@@ -91,7 +91,7 @@ G.GAMES = [
   { shop: 3, name: '못 박기', icon: 'nail', emoji: '🔨', time: 40, line: '솟은 못을 톡톡톡' },
   { shop: 1, name: '카페 손님 응대', icon: 'chat', arg: 'coffee', item: 'coffee', emoji: '💬', time: 60, line: '편안한 쉼을 만들어요', base: 7, talks: 'cafe' },
   { shop: 3, name: '수리 상담', icon: 'chat', arg: 'hammer', item: 'gear', emoji: '💬', time: 60, line: '고칠 방법을 함께 찾아요', base: 7, talks: 'workshop' },
-  { shop: 4, name: '제품 상담', icon: 'chat', arg: 'robot', item: 'robot', emoji: '💬', time: 60, line: '어려운 기술을 쉽게 설명해요', base: 7, talks: 'lab' },
+  { shop: 4, name: '불량품 찾기', icon: 'job_defect', arg: 'robot', prop: 'robot', emoji: '🔍', line: '견본과 다른 곳을 콕 짚어요', base: 'defect' },
   { shop: 1, name: '메뉴판 검토', icon: 'menu', emoji: '📋', time: 0, line: '카페 글에서 틀린 말을 찾아요', base: 5, docs: [0, 1, 2, 3, 4, 10, 11, 12, 15, 19, 20, 22, 24] }
 ];
 SHOPS0.forEach((o, i) => o.grow = GROW[i]); SHOPS0[1].looks = { 3: { kind: 'deck' } }; SHOPS0[2].looks = { 3: { kind: 'deck' } };
@@ -105,7 +105,8 @@ const TOWN = [
   { flip: -1, slot: [4, 2, 1, 0, 3], tint: ['#7f9ad8', .26], sand: ['#cfd3e2', '#bcc1d4'], road: ['#8f94ac', '#c9cde0'], plaza: ['#7a7fa6', '#e3e6f5', '#b4b9d6', '#f4f5ff'], sea: ['#6fa6e0', '#3a4f9a'], roofs: ['#6a5fb0', '#4f6fb5', '#b0609c'], aws: ['#ffcf45', '#ff8fb8'],
     skin: [['#ffd9ec', '#7a5fc0', '#ffcf45', '#5f4a9a'], ['#5a63a8', '#e07fb0', '#ffd98a', '#3a4280'], ['#bfe6e0', '#4f6fb5', '#ff8fb8', '#3f5a96'], ['#d5c9f5', '#4a4f7f', '#ffb04a', '#5a4a8a'], ['#e9edff', '#8f7fe0', '#8ff3ff', '#5f5fc0']] }
 ];
-const cfg = id => { const t = Boss.townOf(id), k = Boss.kindOf(id), q = TOWN[t].skin?.[k]; return { ...SHOPS0[k], sign: Boss.stores[id].name, ...(q ? { wall: q[0], roof: q[1], aw: q[2], door: q[3] } : {}) }; };
+G.shopSigns = {}; /* 사장님이 꾸민 간판. main.js가 저장에서 넣어 준다. */
+const cfg = id => { const t = Boss.townOf(id), k = Boss.kindOf(id), q = TOWN[t].skin?.[k]; return { ...SHOPS0[k], shop: id, kindNo: k, sign: Boss.stores[id].name, ...(q ? { wall: q[0], roof: q[1], aw: q[2], door: q[3] } : {}) }; };
 /* 가게 자리: 광장을 감싸며 조금씩 돌아앉는다 */
 const SLOTS = [[-20, 8.5, .14], [-8.2, 8, .06], [3.4, 11.2, -.04], [13.8, 7.2, -.14], [24, 10.8, -.26]];
 /* 건물 기준 좌표 → 마을 좌표 */
@@ -206,17 +207,18 @@ G.World = function (renderer, town = 0) {
     const at2 = spots.map(([x, z]) => [x * fx, z]), [x, z] = at2.find(([x, z]) => offRoad(x, z) > 1.8 && free(x, z, 1.7)) || at2[0], g = bake(make()); g.position.set(x, 0, z); scene.add(g); decor[k] = { g, b: block(x, z, 2.6, 2.6, 3) }; if (celebrate !== false) { G.pop(g); W.fx.burst(x, 3, z, ['#ffcf45', '#ff8f6b', '#6fc3a5'], 40, 6, 2); }
   }); W.decor = decor;
   W.sync = (state, celebrate) => {
+    G.shopSigns = state.signs || {};
     W.home = town ? Math.max(0, SHOPS.findIndex((_, i) => state.stores.some(b => b.id === town * 5 + i))) : state.home || 0;
     syncDecor(state, celebrate);
     shopPlaces.forEach((p, i) => {
-      const id = town * 5 + i, held = state.held?.[id], own = state.stores.find(b => b.id === id), sum = own ? own.stats.reduce((a, b) => a + b, 0) : 0, key = own ? `o${sum}${own.green}` : 'lot' + held; if (p.key === key) return; const first = !p.key; p.key = key;
+      const id = town * 5 + i, held = state.held?.[id], own = state.stores.find(b => b.id === id), sum = own ? own.stats.reduce((a, b) => a + b, 0) : 0, key = own ? `o${sum}${own.green}${JSON.stringify(state.signs?.[id] || '')}` : 'lot' + held; if (p.key === key) return; const first = !p.key; p.key = key;
       if (p.group.children.length) { scene.remove(p.group); G.dispose(p.group); }
       const was = p.stage; p.stage = own ? Boss.stage(own) : 0; const g = own ? building(SHOPS[i], p.stage) : lot(i, Boss.price(state, id), held === undefined ? '' : Boss.ais[held][1]); p.owned = !!own; p.tip = own ? '영업하고, 연구하고, 꾸며요' : held === undefined ? '부동산에서 인수할 수 있어요' : `지금은 ${Boss.ais[held][1]}의 가게예요. 되찾을 수 있어요`; p.solid.h = own ? p.stage > 1 ? 8.8 : 6 : 3;
       /* 연구 한 번마다 가게 앞 줄에 깃발이 하나씩 늘어난다 */
       if (sum > 3) { const b = group(); for (let k = 0; k < sum - 3; k++) { const x = (k / 20 - .5) * 6.6; b.add(rot(cone(.14, .3, ['#ff8f6b', '#ffcf45', '#6fc3a5', '#7db4e6'][k % 4], x, 2.72 - Math.cos(x / 3.3 * 1.5) * .28, 3.95, 3), Math.PI)); } for (let k = 0; k < 20; k++) { const x = ((k + .5) / 20 - .5) * 6.7; b.add(box(.36, .03, .03, '#c98d56', x, 2.88 - Math.cos(x / 3.3 * 1.5) * .28, 3.95, .01)); } both(s => b.add(cyl(.05, .06, 2.9, '#c98d56', s * 3.4, 1.45, 3.95))); g.add(bake(b)); }
       if (own?.green) { const v = bake(group(rot(box(1.7, .08, 1.2, '#3f6fae', 0, 0, 0, .02), 0), ...[-.5, 0, .5].map(x => box(.04, .1, 1.2, '#dff0ff', x, .01, 0, .005)))); if (p.stage > 1) { v.position.set(-3.75, 2.3, -.6); v.rotation.x = .5; g.add(cyl(.06, .08, 2.3, '#7f8fae', -3.75, 1.15, -.6)); } else { v.position.set(-1.75, 4.25, -.6); v.rotation.z = .55; if (i === 4) v.position.set(-1.2, 5, 1); } g.add(v); }
       g.position.set(p.x, 0, p.z); g.rotation.y = p.a; p.group = g; scene.add(g); if (!first && celebrate !== false) { G.pop(g); const big = p.stage !== was; W.fx.burst(p.x, 3, p.z + 3, ['#ffcf45', '#ff8f6b', '#6fc3a5', '#ffffff'], big ? 70 : 24, big ? 8 : 5, 2); }
-    }); grid = null; W.staffSync(state);
+    }); grid = null; W.staffSync(state); W.residentSync(state);
     if (state.turn % 4 !== W.season) W.setSeason(state.turn % 4);
   };
   /* 남쪽 잔디 공원: 소풍 자리와 꽃밭 */
@@ -275,11 +277,11 @@ G.World = function (renderer, town = 0) {
   /* 이웃과 직원 */
   const spots = ROADS.slice(0, 10).flatMap(r => r.pts.filter((_, i) => i % 7 === 3)).filter(([x, z]) => free(x, z, .6)), lines = ['오늘 바람이 참 좋죠? 이런 날엔 빵 냄새가 더 멀리 간대요.', '서비스 연구를 하면 저 같은 단골이 늘어날 거예요!', '분수대 앞 벤치, 제가 제일 좋아하는 자리예요.', '나무를 톡 건드려 보세요. 가끔 열매가 떨어지거든요.', '친환경 가게로 바꾸면 관리비가 줄어든대요. 멋지죠?', '현금은 조금 남겨 두는 게 좋아요. 급여 날이 금방 오니까요.', '평판이 높으면 손님이 더 많이 찾아와요. 저도 소문내고 있어요!', '일하고 별 세 개를 받으면 성장의 별도 준대요.', '사장님 펫, 정말 귀여워요! 이름이 뭐예요?', '가게가 늘면 직원도 더 뽑을 수 있대요. 가게마다 세 명씩이요.'];
   const addNpc = (char, x, z, o) => { const n = { char, x, z, a: Math.random() * 6, path: [], wait: Math.random() * 4, ...o }; scene.add(char.root); W.npcs.push(n); return n; };
-  const names = { bear: '곰곰이', cat: '치즈', rabbit: '토리', dog: '바둑이', duck: '꽥순이', pig: '꿀꿀이', frog: '개굴이', sheep: '몽실이', panda: '대나무', fox: '여울이', mouse: '찍찍이' };
-  const cols = ['#6fb6d9', '#f08a7a', '#ffcf5e', '#8dc48a', '#b79be0', '#ff9fbc', '#5fc0b5', '#e8a04a'];
-  W.populate = n => { G.shuffle(G.SPECIES.filter(s => s !== 'panda')).slice(0, n).forEach((sp, i) => { const [x, z] = G.pick(spots); addNpc(G.animal(sp, { shirt: cols[i % 8], dress: i % 3 === 0, bow: i % 4 === 1 ? '#ff7f9f' : null }), x, z, { name: names[sp], sp, line: () => G.pick(lines), pitch: 1 + (i % 4) * .14 }); }); };
+  /* 이웃: 직원으로 뽑으면 가게 앞으로 옮겨 가고, 다른 이웃이 이사 온다. 겉모습은 뽑은 뒤와 같다. */
+  W.residentSync = state => { const now = Boss.residents(state, town); W.npcs = W.npcs.filter(n => { if (n.resident === undefined || now.includes(n.resident)) return true; scene.remove(n.char.root); G.dispose(n.char.root); return false; });
+    now.filter(id => !W.npcs.some(n => n.resident === id)).forEach((id, i) => { const [x, z] = G.pick(spots), q = Boss.people[id]; addNpc(G.staff(id), x, z, { resident: id, name: q[0], line: () => G.pick([...lines, q[2], `저는 ${q[1]} 일을 해 봤어요. 사장님 가게에서 일해 보고 싶어요!`]), pitch: 1 + (id % 4) * .14 }); }); };
   W.staffSync = state => { const here = p => p.store < 0 || Boss.townOf(p.store) === town; W.npcs = W.npcs.filter(n => { if (n.staff === undefined || state.staff.some(p => p.id === n.staff && here(p))) return true; scene.remove(n.char.root); return false; });
-    state.staff.filter(here).forEach(p => { let n = W.npcs.find(q => q.staff === p.id); const s = p.store < 0 ? W.place('people') : shopPlaces[p.store % 5], i = state.staff.filter(q => q.store === p.store).indexOf(p), [hx, hz] = spot(s, .6 + i * 1.15, 4.1 + (i % 2) * .5); if (!n) n = addNpc(G.staff(p.id), hx, hz, { staff: p.id, name: Boss.people[p.id][0], home: true, pitch: [1.2, 1.1, .75, 1.35, 1.6, .95, 1.4, 1, .6, 1.25, 1.8, 1.5, 1.05, .9, .8, 1.45][p.id], line: () => G.pick([['갓 구운 빵, 하나 드셔 보실래요?', '제품 연구를 하면 신메뉴를 만들 수 있어요!'], ['단골손님 이름은 전부 외웠어요.', '서비스가 좋아지면 손님이 오래 머물러요.'], ['새로운 아이디어가 떠올랐어요! …대나무 식빵?', '연구는 실패해도 배우는 게 있어요.'], ['우리 가게 이야기, 온 동네에 알릴게요!', '홍보 연구, 저한테 맡겨 주세요!'], ['삐빅. 오늘도 정상 작동 중.', '반복 업무는 제가 할게요. 삐빅.'], ['매출에서 원가와 급여를 빼야 진짜 이익이에요.', '현금 흐름표, 정리해 두었어요.'], ['거품으로 토끼를 그렸어요. 저 닮았죠?', '커피는 향으로 먼저 마시는 거예요.'], ['오늘 배달길은 제가 다 외웠어요!', '빠른 것보다 안전한 게 먼저예요.'], ['…못은, 거짓말을 안 해요.', '튼튼한 의자 하나면 하루가 편하죠.'], ['간판 글씨, 1cm만 옮기면 완벽해요.', '색 하나로 가게 분위기가 바뀌어요.'], ['멍! 멍멍!', '왈! (꼬리를 힘차게 흔든다)'], ['뭐든 시켜만 주세요! 중간은 해요!', '사장님, 오늘 하나 더 배웠어요!'], ['화난 손님은 사실 속상한 손님이에요.', '먼저 듣고, 그다음에 말해요.'], ['한 번 온 손님은 꼭 다시 오게 만들게요.', '명함 다 돌리고 왔습니다!'], ['삐걱 소리가 나면 저를 불러 주세요.', '고치면 새것보다 정들어요.'], ['빵 부스러기 세 개 발견. 바로 치울게요!', '깨끗한 가게가 맛있는 가게예요.']][p.id]) }); n.hx = hx; n.hz = hz; n.x = hx; n.z = hz; n.a = 0; }); };
+    state.staff.filter(here).forEach(p => { let n = W.npcs.find(q => q.staff === p.id); const s = p.store < 0 ? W.place('people') : shopPlaces[p.store % 5], i = state.staff.filter(q => q.store === p.store).indexOf(p), [hx, hz] = spot(s, .6 + i * 1.15, 4.1 + (i % 2) * .5); if (!n) n = addNpc(G.staff(p.id), hx, hz, { staff: p.id, name: Boss.people[p.id][0], home: true, pitch: [1.2, 1.1, .75, 1.35, 1.6, .95, 1.4, 1, .6, 1.25, 1.8, 1.5, 1.05, .9, .8, 1.45][p.id], line: () => G.pick([['갓 구운 빵, 하나 드셔 보실래요?', '제품 연구를 하면 신메뉴를 만들 수 있어요!'], ['단골손님 이름은 전부 외웠어요.', '서비스가 좋아지면 손님이 오래 머물러요.'], ['새로운 아이디어가 떠올랐어요! …대나무 식빵?', '연구는 실패해도 배우는 게 있어요.'], ['우리 가게 이야기, 온 동네에 알릴게요!', '홍보 연구, 저한테 맡겨 주세요!'], ['삐빅. 오늘도 정상 작동 중.', '반복 업무는 제가 할게요. 삐빅.'], ['매출에서 원가와 급여를 빼야 진짜 이익이에요.', '현금 흐름표, 정리해 두었어요.'], ['거품으로 토끼를 그렸어요. 저 닮았죠?', '커피는 향으로 먼저 마시는 거예요.'], ['오늘 배달길은 제가 다 외웠어요!', '빠른 것보다 안전한 게 먼저예요.'], ['…못은, 거짓말을 안 해요.', '튼튼한 의자 하나면 하루가 편하죠.'], ['간판 글씨, 1cm만 옮기면 완벽해요.', '색 하나로 가게 분위기가 바뀌어요.'], ['멍! 멍멍!', '왈! (꼬리를 힘차게 흔든다)'], ['뭐든 시켜만 주세요! 중간은 해요!', '사장님, 오늘 하나 더 배웠어요!'], ['화난 손님은 사실 속상한 손님이에요.', '먼저 듣고, 그다음에 말해요.'], ['한 번 온 손님은 꼭 다시 오게 만들게요.', '명함 다 돌리고 왔습니다!'], ['삐걱 소리가 나면 저를 불러 주세요.', '고치면 새것보다 정들어요.'], ['빵 부스러기 세 개 발견. 바로 치울게요!', '깨끗한 가게가 맛있는 가게예요.']][p.id] || [Boss.people[p.id][2], '사장님, 오늘도 잘 부탁드려요!']) }); n.hx = hx; n.hz = hz; n.x = hx; n.z = hz; n.a = 0; }); };
 
   /* 화면 → 마을 좌표. 땅이 휘어 있으므로 광선을 따라가며 휘기 전 좌표로 되돌려 검사한다. */
   const v = new THREE.Vector3();

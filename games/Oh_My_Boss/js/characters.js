@@ -235,6 +235,7 @@ function human(faceSpec, outfit, hat = true) {
   const skull = group(sph(R, faceSpec.skin, 0, 0, 0), sph(.042, faceSpec.skin, 0, -.095, .507, 1.15, .85, .9)); hd.add(skull);
   const hair = new THREE.Group(); faceSpec.build(hair, faceSpec.hair); hair.add(cap(faceSpec.hair, -1.72, 1.045, 1.36));
   if (hat && outfit.hat) { [...hair.children].forEach(o => { if (o.userData.top) hair.remove(o); const q = o.userData.low; if (o.userData.back && (outfit.fit || {}).ear) o.position.z = o.userData.back; if (q) { o.scale.setScalar(q[0]); o.position.set(0, q[1], q[2]); } }); press(hair, outfit.fit || outfit.hat.fit); outfit.hat(hd); }
+  outfit.wear?.(hd, p);
   mold(skull, jowl); mold(hair, jowl); hd.add(hair); p.head.add(hd);
   outfit.build(p, faceSpec.skin); p.body.add(cyl(.09, .1, .1, faceSpec.skin, 0, .5, 0));
   return finish(p, hd, faceSpec);
@@ -278,7 +279,7 @@ const TAILS = {
   duck: (b, q) => b.add(sweep([[0, .0, -.27], [0, .06, -.42], [0, .2, -.5]], .12, q.c, { flat: .5, base: .9, fat: .2 }))
 };
 for (const k of ['bear', 'rabbit', 'panda', 'sheep']) TAILS[k] = (b, q) => b.add(sph(k === 'rabbit' ? .13 : .1, q.earC || (k === 'bear' ? q.c : '#ffffff'), 0, .03, -.37));
-function animal(sp, { shirt = '#6fb6d9', pants = '#5b6b8a', dress = false, coat = null, goggles = false, bow: ribbon = null, scale = 1, eye } = {}) {
+function animal(sp, { shirt = '#6fb6d9', pants = '#5b6b8a', dress = false, coat = null, goggles = false, bow: ribbon = null, scale = 1, eye, wear = null } = {}) {
   const q = SPEC[sp], p = rig(), skin = q.skin || q.c, limb = q.limb || skin, hd = at(new THREE.Group(), 0, HY, 0); hd.scale.set(q.w, q.h, 1);
   const spec = { skin, eye: eye || q.eye || 'round', iris: q.iris, mouth: q.mouth || 'smile', mouthY: q.m ? .8 : .74, noMouth: !!q.beak || !!q.snout, patch: q.patch, noEyes: q.noEyes, gap: q.patch ? 98 : 106, eyeY: .43, spot: q.spot };
   const h = new THREE.Group(); h.add(sph(R, skin));
@@ -292,7 +293,7 @@ function animal(sp, { shirt = '#6fb6d9', pants = '#5b6b8a', dress = false, coat 
   else if (goggles) { hd.add(rot(tor(.496, .034, '#8a5a3c', 0, .145, -.05), 1.2)); both(s => hd.add(rot(cyl(.135, .135, .1, '#e0a94c', s * .15, .41, .33), .75), rot(cyl(.1, .1, .12, '#9bdcff', s * .15, .42, .34), .75), rot(sph(.025, '#ffffff', s * .15 - .035, .47, .37, 1.4, .6, .8), .75))); }
   /* 개구리 눈은 툭 튀어나온 입체 눈이라 깜빡일 때 납작해진다. */
   if (q.noEyes) p.lids = [-1, 1].map(s => { const e = at(new THREE.Group(), s * .285, .425, .27); e.userData.live = true; e.add(sph(.115, '#fffdf4', 0, 0, 0, 1, 1.06, .62), sph(.07, INK, 0, -.005, .048, 1, 1.18, .5), sph(.022, '#ffffff', -.022, .035, .083, 1, 1, .5)); hd.add(e); return e; });
-  p.head.add(hd);
+  wear?.(hd, p); p.head.add(hd);
   const main = coat || shirt; torso(p, main); sleeves(p, main, limb, !!coat || !dress, 0, coat ? shade(coat, .84) : dress ? '#ffffff' : null);
   if (dress) { skirt(p, shirt, .44, .27, '#ffffff', .03); legs(p, limb, limb, limb, false, false); collar(p, '#ffffff'); buttons(p, '#ffffff', 2, 0, .33, .1); } else legs(p, pants, q.limb ? limb : '#8a5a3c', limb);
   if (coat) { skirt(p, coat, .42, .24, shade(coat, .84)); drape(p, hug(.08, .46, .01), shirt, .5, false); both(s => p.body.add(sweep([[s * .14, .47, .1], [s * .17, .34, .245], [s * .1, .18, .315], [s * .075, .06, .335]], .06, shade(coat, .84), { flat: .3, base: .6, fat: .4, end: .3, from: new V(0, .2, 0) }))); pocket(p, shade(coat, .92), .85, .06, .12, .09, shade(coat, .8)); }
@@ -301,6 +302,20 @@ function animal(sp, { shirt = '#6fb6d9', pants = '#5b6b8a', dress = false, coat 
   const c = finish(p, hd, spec); c.root.scale.setScalar(scale); return c;
 }
 G.animal = animal;
+/* 단골 외우기(js/play/regular.js)의 손님: 있던 모자·안경을 사람과 동물에게 자유롭게 씌운다. 원래 인물의 모습에는 영향이 없다.
+   look: { sp 동물 이름 또는 face 얼굴 번호, outfit 옷 번호, hat 모자 이름, specs 안경 색, shades 선글라스 색, scarf 목도리 색, 그 밖은 animal의 옷 설정 } */
+const HAT = { chef: 0, top: 1, beret: 2, helmet: 3, crown: 4, phones: 5, rain: 6, straw: 7 };
+const eyewear = (h, c, lens, animalFace) => { const gx = animalFace ? .205 : .182, y = animalFace ? .01 : -.03, w = .142; both(s => { h.add(rot(tor(w, .026, c, s * gx, y, .505), .02, s * .36)); if (lens) h.add(rot(sph(w * .96, lens, s * gx, y, .497, 1, 1, .16), .02, s * .36)); h.add(sweep([[s * (gx + .13), y + .01, .44], [s * .48, y + .03, .27], [s * .55, y + .02, .04]], .024, c, { flat: 1, base: 1, end: .8, sides: 5, seg: 4 })); }); h.add(tor(.05, .02, c, 0, y + .005, .555, Math.PI)); };
+G.guest = ({ sp, face = 0, outfit = 0, hat, specs, shades, scarf, ...rest }) => {
+  const o = G.OUTFITS[HAT[hat]], wear = (h, p) => {
+    if (specs) eyewear(h, specs, null, !!sp); if (shades) eyewear(h, shades, '#2f3340', !!sp);
+    if (scarf) p.body.add(rot(tor(.2, .075, scarf, 0, .455, .02), 1.45), sweep([[.12, .43, .22], [.15, .28, .34], [.13, .1, .36]], .085, scarf, { flat: .4, base: .8, fat: .6, end: .8, n: [.2, .2, 1], seg: 5 }));
+    /* 동물은 귀와 털이 있어 모자를 조금 크게, 조금 높게 얹는다. */
+    if (sp && o) { const g = new THREE.Group(); o.hat(g); const k = sp === 'sheep' ? 1.2 : hat === 'phones' ? 1.02 : 1.06; g.scale.setScalar(k); g.position.y = hat === 'phones' ? 0 : .03; h.add(g); }
+  };
+  if (sp) return animal(sp, { ...rest, wear });
+  return human(G.FACES[face], { ...G.OUTFITS[outfit], hat: o?.hat, fit: o?.fit, wear }, !!o);
+};
 G.randomGuest = () => animal(G.pick(G.SPECIES.filter(x => x !== 'panda')), { shirt: G.pick(['#6fb6d9', '#f08a7a', '#ffcf5e', '#8dc48a', '#b79be0', '#ff9fbc', '#5fc0b5']), pants: G.pick(['#5b6b8a', '#7a5a48', '#4f7a68']), dress: Math.random() > .55, bow: Math.random() > .7 ? '#ff7f9f' : null });
 
 /* ── 컴보이64 ── */

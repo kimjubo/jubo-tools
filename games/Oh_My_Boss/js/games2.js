@@ -9,7 +9,6 @@ const SKY = ['#ffe9cf', '#cfeefb', '#ffe0bd', '#d9d4f6'], WALL = ['#fff3dc', '#e
 /* 뜻이 있는 숫자만 보여 주는 한 줄 */
 const chips = a => `<span class="lchips">${a.map(([k, v]) => `<span>${k} <b>${v}</b></span>`).join('')}</span>`;
 const room = (g, y) => { const t = g.meta.town; g.scene.background = new THREE.Color(SKY[t]); g.scene.add(at(box(40, .3, 24, '#e6c39a'), 0, -.2, 0), at(box(40, 14, .3, WALL[t]), 0, 6, -4.2), box(40, .24, .2, TRIM[t], 0, 1, -4, .04)); if (!y || !g.portrait) return; const s = G.sign(g.meta.name, { w: 5, h: .95, frame: TRIM[t] }); s.position.set(0, y + 1.5, -3.7); g.scene.add(s); };
-const learn = g => ({ ok: true, t: `<b>오늘 배운 말: ${g.meta.learn[0]}</b>`, y: g.meta.learn[1] });
 
 /* ── 제품: 몇 개 만들고 얼마에 팔까 ── */
 /* 값 단계: 비싸면 손님이 줄고 하나당 이익은 는다. */
@@ -38,7 +37,7 @@ make: {
     const next = () => { if (open || !last) return; last = null; guests.forEach(c => { g.scene.remove(c.root); G.dispose(c.root); }); guests = []; if (++day >= days) { day = days - 1; g.finish(); } else start(); };
     start(); return { update(dt) { g.boss.update(dt, 0); guests.forEach(c => c.update(dt, 0)); shelf.forEach((p, i) => p.scale.setScalar(Math.max(.001, G.damp(p.scale.x, i < showN ? .62 : 0, 12, dt)))); if (last && (rest -= dt) <= 0) next(); },
       key(k) { if (last) { if (k === ' ' || k === 'Enter') next(); return; } if (k === 'ArrowLeft') turn(-1); if (k === 'ArrowRight') turn(1); if (/^[1-3]$/.test(k) && T > 1) setP(+k - 1); if (k === ' ' || k === 'Enter') sell(); },
-      perf: () => .2 + total / days * .95, status: () => `📅 ${day + 1}/${days}　💰 ${won(sum)}`, detail: () => `모은 이익 ${won(sum)}`, notes: () => [learn(g), ...notes],
+      perf: () => .2 + total / days * .95, status: () => `📅 ${day + 1}/${days}　💰 ${won(sum)}`, detail: () => `모은 이익 ${won(sum)}`, notes: () => notes,
       bot() { if (last) return next(); if (!open) return; const need = d.base * (1 + list[day][1] / 100), b = G.makeBest(d, T, Math.round(need)); if (T > 1 && pi !== b.pi) return setP(b.pi); if (Math.abs(qty - b.qty) > step * .55 && !(b.qty > qty && qty >= max)) turn(Math.sign(b.qty - qty)); else sell(); } };
   }
 },
@@ -65,7 +64,7 @@ serve: {
         st.forEach((s, i) => { const n = crew.filter(c => c.at === i && Math.abs(c.x - X[i]) < 1.2).length; if (s.q.length && Math.abs(s.q[0].c.root.position.x - X[i]) < .4) { s.k += dt * n / s.work; if (s.k >= 1) { s.k = 0; const q = s.q.shift(); if (i < N - 1) st[i + 1].q.push(q); else { served++; q.gone = true; q.c.act('cheer', 1); g.hit('+1', X[i], 2.4, 1); g.fx.burst(X[i], 1.6, 1, ['#ffcf45', '#fff'], 8); leave(q); } G.sfx('pop'); } }
           s.q.forEach((q, k) => { q.tx = X[i] - .12 * k; const p = q.c.root.position, z = 1.55 + k * .72; p.x += clamp(q.tx - p.x, -4.5 * dt, 4.5 * dt); p.z = G.damp(p.z, z, 6, dt); q.c.root.rotation.y = Math.abs(q.tx - p.x) > .15 ? 1.4 : Math.PI; }); const on = jam() === i ? 1 + Math.sin(g.t * 7) * .06 : .001; s.ring.scale.set(on, 1, on); }); relabel(); },
       down(p) { const o = g.ray(p, st.map(s => s.o)); if (o) move(st.findIndex(s => s.o === o)); }, key(k) { if (/^[1-4]$/.test(k)) card === 'ask' ? +k <= 3 && answer(+k - 1) : !card && +k <= N && move(+k - 1); if (k === 'Enter' || k === ' ') go(); },
-      perf: () => .2 + .55 * Math.min(1.1, served / goal) ** 1.5 + right * .0925, status: () => `🙂 ${served}/${goal}　💬 ${right}`, detail: () => `손님 ${served}명 · 좋은 답 ${right}/4`, notes: () => [learn(g), ...notes],
+      perf: () => .2 + .55 * Math.min(1.1, served / goal) ** 1.5 + right * .0925, status: () => `🙂 ${served}/${goal}　💬 ${right}`, detail: () => `손님 ${served}명 · 좋은 답 ${right}/4`, notes: () => notes,
       bot() { if (card === 'ask') return answer(order.indexOf(0)); if (card === 'done') return go(); if (g.t < idle) return; const j = jam(); if (j >= 0 && crew.filter(c => c.at === j).length < 3) { move(j); idle = g.t + 2.1; } else { const e = st.findIndex((s, i) => s.q.length && !crew.some(c => c.at === i)); if (e >= 0) { move(e); idle = g.t + 2.1; } } } };
   }
 },
@@ -92,7 +91,7 @@ ad: {
       g.say(`${chips([['새 손님', all + '명'], ['한 명 데려온 값', won(cost)], ...(T > 2 ? [['단골', Math.round(all / 2) + '명']] : [])])}<br>${ok ? '효과가 큰 곳에 많이 썼어요!' : `이번에는 ${WAY[best][1]} 쪽이 가장 효과가 컸어요.`}`); notes.push({ ok: !pickd[0] && !pickd[1], t: `${w[0]} → <b>${w[2][0]}</b>`, y: `${w[3]} 광고비 6만원으로 ${all}명, 한 명에 ${won(cost)}이 들었어요.` }); g.controls(`<button class="btn big primary">${i < n - 1 ? '다음 광고 만들기' : '결과 보기'}</button>`).onclick = go; rest = 5.5; };
     const go = () => { if (!lock) return; if (++part > 2) { part = 0; pickd = []; if (++i >= n) { i = n - 1; part = 2; g.finish(); return; } } stage(); }; stage();
     return { update(dt) { g.boss.update(dt, 0); cast.forEach(c => c.update(dt, 0)); it.rotation.y += dt * .7; if (lock && (rest -= dt) <= 0) go(); }, key(k) { if (/^[1-3]$/.test(k)) answer(+k - 1); if (k === 'Enter' || k === ' ') lock ? go() : part === 2 && run(); },
-      perf: () => .2 + score / 9 * .95, status: () => `📣 ${i + 1}/${n}　🙂 ${brought}명`, detail: () => `새 손님 ${brought}명`, notes: () => [learn(g), ...notes],
+      perf: () => .2 + score / 9 * .95, status: () => `📣 ${i + 1}/${n}　🙂 ${brought}명`, detail: () => `새 손님 ${brought}명`, notes: () => notes,
       bot() { if (lock) return go(); if (part < 2) return answer(order.indexOf(0)); const b = rate[i].indexOf(1.7), w = plan.findIndex((p, k) => k !== b && p); if (w >= 0) put(w, -1); else if (plan[b] < 6) put(b, 1); else run(); } };
   }
 }

@@ -126,6 +126,26 @@ G.sign = (text, { w = 4.6, h = 1.15, bg = '#fff4d8', fg = '#5b4030', frame = '#9
   return g;
 };
 
+/* 사장님이 꾸민 간판. 저장 모양은 engine.js의 safeSign과 같다:
+   { bg, fg, frame: 색 번호, pic: 그림 번호(-1은 없음), px·py·ps: 그림 자리(0~1)와 크기(1~3), tx·ty·ts: 글자 자리와 크기, sub: 덧붙인 말 번호(0은 없음) } */
+G.SIGN_COLORS = [['크림', '#fff4d8'], ['흰색', '#ffffff'], ['노랑', '#ffd451'], ['주황', '#ff9a4d'], ['빨강', '#d9453c'], ['분홍', '#ffa9c0'], ['하늘', '#8fd3f0'], ['남색', '#2f4a86'], ['초록', '#2f8f62'], ['연두', '#b9dc7a'], ['보라', '#7d5fc4'], ['밤색', '#5b4030']];
+G.SIGN_PICS = [['bread', 'loaf', 'cake', 'pie', 'starcake', 'star'], ['coffee', 'juice', 'ade', 'coldbrew', 'cake', 'star'], ['cabbage', 'apple', 'carrot', 'milk', 'applebox', 'star'], ['hammer', 'chair', 'table', 'frame', 'crate', 'star'], ['robot', 'speaker', 'torch', 'gear', 'camera', 'star']];
+G.SIGN_SUBS = [['', '갓 구운 빵', '매일 아침 굽는 빵', '동네 1등 맛집을 꿈꾸는 곳'], ['', '커피와 쉼', '잠깐 쉬어 가세요', '향이 좋은 커피 한 잔'], ['', '신선한 장보기', '오늘 들어온 채소', '없는 것 빼고 다 있어요'], ['', '고치고 만들고', '튼튼한 나무 가구', '무엇이든 뚝딱 고쳐요'], ['', '쉬운 전자제품', '써 보고 고르세요', '똑똑한 물건이 가득']];
+G.signLum = i => { const c = new THREE.Color(G.SIGN_COLORS[i][1]), f = v => v; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
+/* 글자와 바탕의 밝기 차이: 1(똑같음)~21. 4.5를 넘으면 잘 읽힌다. */
+G.signContrast = d => { const a = G.signLum(d.bg), b = G.signLum(d.fg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };
+G.signBoard = (name, kind, d, { w = 4.6, h = w * .245 } = {}) => {
+  const W = 768, H = Math.round(W * h / w), fg = G.SIGN_COLORS[d.fg][1], sub = G.SIGN_SUBS[kind][d.sub];
+  const tex = G.canvas(W, H, x => { x.fillStyle = G.SIGN_COLORS[d.bg][1]; x.fillRect(0, 0, W, H); x.fillStyle = fg; x.textAlign = 'center'; x.textBaseline = 'middle';
+    let size = H * [.36, .48, .62][d.ts - 1]; x.font = `${size}px ${G.FONT}`; const tw = x.measureText(name).width; if (tw > W * .94) { size *= W * .94 / tw; x.font = `${size}px ${G.FONT}`; }
+    const half = Math.min(x.measureText(name).width / 2 + W * .02, W * .49), cx = G.clamp(d.tx * W, half, W - half), low = (sub ? size * .82 : size * .5) + H * .05, cy = G.clamp(d.ty * H, size * .5 + H * .04, H - low); x.fillText(name, cx, cy);
+    if (sub) { let s2 = H * .2; x.font = `${s2}px ${G.FONT}`; const t2 = x.measureText(sub).width; if (t2 > W * .9) s2 *= W * .9 / t2; x.font = `${s2}px ${G.FONT}`; const h2 = x.measureText(sub).width / 2 + W * .02; x.globalAlpha = .88; x.fillText(sub, G.clamp(cx, h2, W - h2), cy + size * .5 + s2 * .55); } });
+  signTextures.push(tex); const g = G.group(G.box(w + .26, h + .26, .2, G.SIGN_COLORS[d.frame][1], 0, 0, 0, .1)), face = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: tex, roughness: .8, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: glow }));
+  signMats.add(face.material); face.material.addEventListener('dispose', () => { signMats.delete(face.material); const i = signTextures.indexOf(tex); if (i >= 0) signTextures.splice(i, 1); }); face.position.z = .115; face.userData.live = true; g.add(face);
+  if (d.pic >= 0) { const p = G.prop(G.SIGN_PICS[kind][d.pic]), s = h * [.62, .85, 1.12][d.ps - 1]; p.scale.setScalar(s); p.position.set((d.px - .5) * w, (.5 - d.py) * h, .12 + s * .3); g.add(p); }
+  return g;
+};
+
 /* 트윈 */
 const tweens = new Set();
 G.ease = { out: t => 1 - (1 - t) ** 3, inout: t => t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2, back: t => 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2, lin: t => t, bounce: t => { const n = 7.56, d = 2.75; if (t < 1 / d) return n * t * t; if (t < 2 / d) return n * (t -= 1.5 / d) * t + .75; if (t < 2.5 / d) return n * (t -= 2.25 / d) * t + .9375; return n * (t -= 2.625 / d) * t + .984; } };
