@@ -75,7 +75,7 @@ ad: {
   how: [['🎯', '우리 물건이 꼭 필요한 손님을 골라요'], ['✍️', '정직하고 알아듣기 쉬운 문구를 골라요'], ['📣', '광고비를 나눠 쓰고 결과를 숫자로 확인해요']], keys: '버튼 터치 · 숫자 1~3', tip: '“최고”, “무조건”처럼 확인할 수 없는 말은 피하고, 언제·어디서·무엇을 알려 줘요.',
   setup(g) {
     const d = g.meta.data, T = g.meta.town, n = 3, list = G.shuffle(d.briefs), notes = []; room(g); const sx = low() ? 3.7 : 0, base = g.portrait ? [.35, 3, 9.5, .35, .9, 0, 7.2] : [sx, 2.8, 8.2, sx, 1.15, 0, 7.4]; g.view(...base); g.boss.root.position.set(-2.2, 0, 0); g.boss.root.rotation.y = .45; g.scene.add(g.boss.root);
-    g.scene.add(cyl(.09, .11, 2.4, '#a8693f', 1.6, 1.2, -.6), box(2.9, 1.9, .16, '#a8693f', 1.6, 2.2, -.55, .06), box(2.65, 1.65, .1, '#fffdf4', 1.6, 2.2, -.45, .04)); const it = prop(['cake', 'coffee', 'cabbage', 'hammer', 'robot'][g.meta.kind]); it.scale.setScalar(1.35); it.position.set(1.6, 2.15, -.2); g.scene.add(it);
+    g.scene.add(cyl(.09, .11, 2.4, '#a8693f', 1.6, 1.2, -.6), box(2.9, 1.9, .16, '#a8693f', 1.6, 2.2, -.55, .06), box(2.65, 1.65, .1, '#fffdf4', 1.6, 2.2, -.45, .04)); const it = prop(G.CASES[T][g.meta.kind].make.prop); it.scale.setScalar(1.35); it.position.set(1.6, 2.15, -.2); g.scene.add(it);
     /* 알리는 길마다 닿는 사람 수와, 본 사람 가운데 오는 비율이 다르다. 어느 길이 좋은지는 써 봐야 안다. */
     const WAY = [['📄', '전단'], ['📱', '온라인'], T > 2 ? ['💌', '단골 소식'] : ['🗣️', '이웃 소개']]; let i = 0, part = 0, order = [], pickd = [], lock = true, rest = 0, score = 0, plan = [1, 1, 1], cast = [], brought = 0; const tested = T > 1;
     const rate = Array.from({ length: n }, () => G.shuffle([1.7, 1, .5]));
