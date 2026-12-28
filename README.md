@@ -29,21 +29,8 @@
 - [아이디어](https://github.com/kimjubo/idea)
 - [휴먼캐슬 하늘마루](https://github.com/kimjubo/humancastle)
 
-## 개발 도구·참고 저장소
-
-- [caveman](https://github.com/kimjubo/caveman)
-- [rimochan-nyamuru-manga-forge](https://github.com/kimjubo/rimochan-nyamuru-manga-forge)
-- [free-claude-code](https://github.com/kimjubo/free-claude-code)
-- [ai-job-search](https://github.com/kimjubo/ai-job-search)
-- [awesome-design-md](https://github.com/kimjubo/awesome-design-md)
-- [bootstrap-material-design](https://github.com/kimjubo/bootstrap-material-design)
-
-## 이전 실험
-
-- [Study_test (보관)](https://github.com/kimjubo/Study_test)
-
 ## 경로와 유지 관리
 
 분류는 이 저장소의 games/, tools/, projects/에서 관리한다. 개별 저장소의 이름, 배포 주소, 이력은 유지한다. 배포되지 않은 저장소는 저장소 링크만 제공한다.
 
-포트폴리오 원본은 tools/portfolio/, 이력서 원본은 tools/resume/index.html이다. 이전 portfolio/와 JUBO_RESUME_2026_V3.html은 새 경로로 이동시키며 쿼리와 작품 번호 해시를 보존한다. 이후 수정은 새 경로에서 한다. 기존 portfolio/assets 등 호환 파일은 기존 링크를 위해 유지한다.
+포트폴리오 원본은 tools/portfolio/이다. 이전 portfolio/는 새 경로로 이동시키며 쿼리와 작품 번호 해시를 보존한다. 이력서는 jubo.kim으로 옮겼고 tools/resume/는 그 주소로 이동만 시킨다. JUBO_RESUME_2026_V3.html은 이전 이력서 문서로 그대로 열린다. 이후 수정은 새 경로에서 한다. 기존 portfolio/assets 등 호환 파일은 기존 링크를 위해 유지한다.
