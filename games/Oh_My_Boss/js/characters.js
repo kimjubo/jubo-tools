@@ -26,6 +26,7 @@ function drawFace(x, f, st) {
     const px = cx + s * gap; x.strokeStyle = line; x.lineWidth = 12;
     const arc = up => { x.beginPath(); x.arc(px, ey + (up ? 16 : -12), 30, up ? Math.PI * 1.12 : Math.PI * .12, up ? Math.PI * 1.88 : Math.PI * .88); x.stroke(); };
     if (f.noEyes) { /* 눈을 입체로 만든 동물 */ }
+    else if (st === 'shock') { x.fillStyle = '#fff'; x.strokeStyle = ink; x.lineWidth = 8; x.beginPath(); x.ellipse(px, ey, 39, 45, 0, 0, 7); x.fill(); x.stroke(); x.fillStyle = ink; x.beginPath(); x.arc(px, ey + 2, 11, 0, 7); x.fill(); }
     else if (st === 'blink') arc(false);
     else if (st === 'happy' || (f.eye === 'smile' && st !== 'sad')) arc(true);
     else {
@@ -39,11 +40,14 @@ function drawFace(x, f, st) {
       if (f.eye === 'lash') { x.lineWidth = 9; for (const k of [0, 1, 2]) { x.beginPath(); x.moveTo(px + s * (17 + k * 6), ey - 35 + k * 12); x.lineTo(px + s * (33 + k * 8), ey - 50 + k * 16); x.stroke(); } }
       if (f.eye === 'cat' || f.eye === 'fox') { x.lineWidth = 10; x.beginPath(); x.moveTo(px - s * 20, ey - 36); x.quadraticCurveTo(px + s * 14, ey - 50, px + s * 42, ey - 36); x.stroke(); }
     }
-    if (f.brow) { x.strokeStyle = f.brow; x.lineWidth = f.browW || 12; const b = st === 'sad' ? -15 : (f.browTilt || 0), y = ey - 68; x.beginPath(); x.moveTo(px - 24, y + (s < 0 ? -b : b) * .5); x.quadraticCurveTo(px, y - 12, px + 24, y + (s < 0 ? b : -b) * .5); x.stroke(); }
+    if (st === 'angry') { x.strokeStyle = ink; x.lineWidth = 17; x.beginPath(); x.moveTo(px + s * 42, ey - 62); x.lineTo(px - s * 36, ey - 28); x.stroke(); }
+    else if (f.brow) { x.strokeStyle = f.brow; x.lineWidth = f.browW || 12; const b = st === 'sad' ? -15 : (f.browTilt || 0), y = ey - 68; x.beginPath(); x.moveTo(px - 24, y + (s < 0 ? -b : b) * .5); x.quadraticCurveTo(px, y - 12, px + 24, y + (s < 0 ? b : -b) * .5); x.stroke(); }
   }
   if (f.noMouth) return;
   x.strokeStyle = f.lip || '#8c4a42'; x.lineWidth = 9;
-  if (st === 'talk' || st === 'happy' || f.mouth === 'open' && st !== 'sad') {
+  if (st === 'shock') { x.fillStyle = '#a13f40'; x.beginPath(); x.ellipse(cx, my + 12, 17, 25, 0, 0, 7); x.fill(); x.stroke(); }
+  else if (st === 'angry') { x.fillStyle = '#a13f40'; x.beginPath(); x.moveTo(cx - 40, my + 32); x.quadraticCurveTo(cx, my - 34, cx + 40, my + 32); x.quadraticCurveTo(cx, my + 14, cx - 40, my + 32); x.closePath(); x.fill(); x.stroke(); }
+  else if (st === 'talk' || st === 'happy' || f.mouth === 'open' && st !== 'sad') {
     const d = st === 'talk' ? 34 : 42; x.beginPath(); x.moveTo(cx - 34, my - 8); x.quadraticCurveTo(cx, my, cx + 34, my - 8); x.quadraticCurveTo(cx + 28, my + d, cx, my + d); x.quadraticCurveTo(cx - 28, my + d, cx - 34, my - 8); x.closePath(); x.save(); x.fillStyle = '#a13f40'; x.fill(); x.clip(); x.fillStyle = '#ff9a93'; x.beginPath(); x.ellipse(cx, my + d - 3, 21, 14, 0, 0, 7); x.fill(); x.fillStyle = '#fff'; x.beginPath(); x.ellipse(cx, my - 8, 24, 9, 0, 0, 7); x.fill(); x.restore();
   } else if (st === 'sad') { x.beginPath(); x.arc(cx, my + 25, 24, Math.PI * 1.2, Math.PI * 1.8); x.stroke(); }
   else if (f.mouth === 'cat') { for (const s of [-1, 1]) { x.beginPath(); x.arc(cx + s * 14, my - 6, 14, .1, Math.PI - .1); x.stroke(); } }
@@ -347,11 +351,11 @@ G.pet = i => {
 
 /* ── 썸네일 ── 화면 밖 렌더러로 한 번 찍어 이미지로 재사용 */
 let shot; const shots = new Map();
-const booth = () => { if (!shot) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(); r.setPixelRatio(1); s.add(new THREE.HemisphereLight('#ffffff', '#ffe0c0', 2.1)); const d = new THREE.DirectionalLight('#fff3df', 2.2); d.position.set(2, 4, 5); s.add(d); shot = { r, s, c: new THREE.PerspectiveCamera(30, 1, .1, 60) }; } return shot; };
+const booth = G.booth = () => { if (!shot) { const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }), s = new THREE.Scene(); r.setPixelRatio(1); s.add(new THREE.HemisphereLight('#ffffff', '#ffe0c0', 2.1)); const d = new THREE.DirectionalLight('#fff3df', 2.2); d.position.set(2, 4, 5); s.add(d); shot = { r, s, c: new THREE.PerspectiveCamera(30, 1, .1, 60) }; } return shot; };
 G.snap = (key, make, { size = 220, y = 1.1, dist = 3.2, h = 1.5, yaw = .3, bg = null } = {}) => {
   if (shots.has(key)) return shots.get(key);
   booth();
-  const o = make(), root = o.root || o; o.update?.(.016, 0); root.rotation.y = yaw; shot.s.add(root); shot.r.setSize(size, size, false); shot.r.setClearColor(bg || '#000000', bg ? 1 : 0);
+  const o = make(), root = o.root || o; o.update?.(.016, 0); root.rotation.y = yaw; shot.s.add(root); shot.r.setSize(size, size, false); shot.c.far = 60; shot.r.setClearColor(bg || '#000000', bg ? 1 : 0);
   shot.c.position.set(0, h, dist); shot.c.lookAt(0, y, 0); shot.r.render(shot.s, shot.c); const u = shot.r.domElement.toDataURL('image/webp', .9); shot.s.remove(root); G.dispose(root); shots.set(key, u); return u;
 };
 G.faceShot = i => G.snap('f' + i, () => G.boss({ face: i, outfit: 5, hat: false }), { y: 1.42, h: 1.5, dist: 3.15 });

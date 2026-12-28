@@ -1,7 +1,7 @@
 /* 소리: audio/의 녹음 파일을 필요할 때 읽어 장면에 맞게 이어 튼다. 곡과 효과음을 만드는 코드는 audio/src에 있다. */
 'use strict';
 (() => {
-const VER = '3d-15', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
+const VER = '3d-16', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
 const S = G.audio = { ctx: null, music: .5, sfx: .7, now: {}, /** main.js가 채운다: { music, air, soft, fast, winter } */ scene: () => ({}) };
 S.pack = (k, meta, b64) => { packs[k] = { meta, b64 }; };
 const script = k => packs[k] || bufs[k] ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = `audio/${k}.js?v=${VER}`; e.onload = () => { e.remove(); ok(); }; e.onerror = () => { e.remove(); no(Error('소리 파일을 읽지 못함: ' + k)); }; document.head.append(e); });
@@ -28,7 +28,7 @@ async function turn(ch, k, out, s) {
   const cur = S.now[ch]; if ((cur?.k ?? null) === (k ?? null)) return; const me = S.now[ch] = { k }, live = cur?.src ? cur : cur?.old; if (!k) { if (live) fadeOut(live, s); return; } me.old = live;
   let b; try { b = await load(k); } catch { if (S.now[ch] === me) { S.now[ch] = me.old ?? {}; S.retry = performance.now() + 15000; } return; }
   if (S.now[ch] !== me) return; const c = S.ctx, t = c.currentTime, src = c.createBufferSource(), g = c.createGain(); src.buffer = b.data; src.loop = true; src.loopStart = .15; src.loopEnd = .15 + b.meta.sec; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + (me.old ? s : .12)); src.connect(g).connect(out); src.start(t, ch === 'air' ? Math.random() * b.meta.sec : .2); if (me.old) fadeOut(me.old, s); Object.assign(me, { src, g, old: null });
-  if (ch === 'music') { const i = used.indexOf(k); if (i >= 0) used.splice(i, 1); used.push(k); while (used.length > 2) { const o = used.shift(); delete bufs[o]; delete jobs[o]; } }
+  if (ch === 'music') { const i = used.indexOf(k); if (i >= 0) used.splice(i, 1); used.push(k); while (used.length > 3) { const o = used.shift(); delete bufs[o]; delete jobs[o]; } }
 }
 let soft = false, dip = 0;
 S.follow = () => {
