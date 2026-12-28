@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>즐겨찾기 관리 — JUBO TOOLS</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <h1>즐겨찾기 관리</h1>
+  <a href="../">사이트 보기</a>
+</header>
+
+<main id="login">
+  <form id="loginForm">
+    <p>GitHub 토큰으로 로그인한다. 토큰은 이 화면이 열려 있는 동안만 쓰고, 페이지에는 저장하지 않는다. 브라우저 비밀번호 관리자에 저장해 두면 다음부터 자동으로 채워진다.</p>
+    <input type="text" name="username" value="jubo-tools" autocomplete="username" hidden>
+    <label for="token">토큰</label>
+    <input id="token" type="password" name="password" autocomplete="current-password" required placeholder="github_pat_…">
+    <button class="primary" type="submit">로그인</button>
+    <p id="loginMsg" class="msg" role="alert"></p>
+    <details>
+      <summary>토큰이 없으면</summary>
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new?name=jubo-tools-admin&amp;description=Jubo+Tools+bookmarks&amp;contents=write" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 연다.</li>
+        <li>Repository access에서 <b>Only select repositories</b>를 고르고 <b>jubo-tools</b>만 선택한다.</li>
+        <li>Permissions에 <b>Contents: Read and write</b>가 있는지 확인한다. 다른 권한은 필요 없다.</li>
+        <li>Generate token을 누르고, 나온 값을 위 칸에 붙여넣는다.</li>
+      </ol>
+    </details>
+  </form>
+</main>
+
+<main id="editor" hidden>
+  <div class="tools">
+    <input id="q" type="search" placeholder="전체에서 검색" aria-label="전체에서 검색">
+    <button id="add" class="primary" type="button">링크 추가</button>
+  </div>
+  <nav id="tabs" aria-label="탭"></nav>
+  <div id="tabTools" class="tabtools">
+    <button type="button" data-tab="add">새 탭</button>
+    <button type="button" data-tab="rename">탭 이름 변경</button>
+    <button type="button" data-tab="left">탭 왼쪽으로</button>
+    <button type="button" data-tab="right">탭 오른쪽으로</button>
+    <button type="button" data-tab="delete">빈 탭 삭제</button>
+  </div>
+  <div id="list"></div>
+</main>
+
+<div id="bar" hidden>
+  <span id="status" role="status"></span>
+  <button id="undo" type="button">실행 취소</button>
+  <button id="save" class="primary" type="button">저장</button>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <form id="itemForm" method="dialog">
+    <h2 id="dlgTitle"></h2>
+    <label for="fUrl">주소</label>
+    <input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://">
+    <label for="fTitle">제목</label>
+    <input id="fTitle" autocomplete="off">
+    <label for="fTab">탭</label>
+    <select id="fTab"></select>
+    <label for="fCat">분류</label>
+    <input id="fCat" list="cats" autocomplete="off">
+    <datalist id="cats"></datalist>
+    <label for="fDesc">설명 (선택)</label>
+    <input id="fDesc" autocomplete="off">
+    <p id="itemMsg" class="msg" role="alert"></p>
+    <div class="row">
+      <button type="button" id="cancel">취소</button>
+      <button type="submit" class="primary">확인</button>
+    </div>
+  </form>
+</dialog>
+<script src="admin.js"></script>
+</body>
+</html>
