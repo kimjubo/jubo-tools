@@ -1,4 +1,4 @@
-/* 사장님 아바타(얼굴·옷·펫 각 8종), 직원 16명, 동물 이웃 11종. 모두 코드로 깎은 자체 모델이다.
+/* 사장님 아바타(얼굴·옷·펫 각 8종), 직원 96명(이름난 16명 + 옷과 색을 바꾼 동물 이웃 80명), 동물 이웃 11종. 모두 코드로 깎은 자체 모델이다.
    모양 원칙: 넓은 볼과 짧은 턱, 배가 볼록한 몸, 벙어리장갑 손. 머리카락·귀·꼬리는 끝이 뾰족한 덩어리로 깎아 멀리서도 윤곽이 읽힌다. */
 'use strict';
 (() => {
@@ -318,6 +318,7 @@ function robot() {
 const CREW = { 6: ['rabbit', { shirt: '#c98d6b', dress: true, bow: '#7a4632' }], 7: ['dog', { shirt: '#4f9fd6', pants: '#33507a', scale: .95 }], 8: ['bear', { shirt: '#e0803f', pants: '#4a5f7d', scale: 1.08 }], 9: ['cat', { coat: '#5b5f8f', shirt: '#ffcf45', pants: '#3d4163' }], 11: ['duck', { shirt: '#ffffff', pants: '#39507a', scale: .92 }], 12: ['sheep', { coat: '#8fcab8', shirt: '#ffffff', pants: '#6a8f86' }], 13: ['fox', { coat: '#2f5d8a', shirt: '#ff8f6b', pants: '#263f5e' }], 14: ['frog', { shirt: '#d9695a', pants: '#54627a', goggles: true }], 15: ['mouse', { coat: '#ffffff', shirt: '#7dbb9e', pants: '#7a86a0', goggles: true, scale: .95 }] };
 const dogCrew = () => { const p = G.pet(0), root = new THREE.Group(); p.root.scale.setScalar(1.75); root.add(p.root); return { root, height: 1.4, mood() {}, talk() {}, act() { p.joy(1.2); }, update: (dt, sp) => p.update(dt, sp) }; };
 G.staff = id => {
+  if (id >= 16) { const i = id - 16, W = ['#6fb6d9', '#f08a7a', '#ffcf5e', '#8dc48a', '#b79be0', '#ff9fbc', '#5fc0b5', '#e0803f'], P = ['#5b6b8a', '#7a5a48', '#4f7a68', '#54476e'], sp = G.SPECIES.filter(x => x !== 'panda'); return animal(sp[i % sp.length], { shirt: W[(i * 3 + Math.floor(i / 8)) % 8], pants: P[(i + Math.floor(i / 10)) % 4], coat: i % 3 === 1 ? W[(i * 5 + 2) % 8] : undefined, dress: i % 4 === 2, bow: i % 5 === 0 ? '#ff7f9f' : null, goggles: i % 7 === 3, scale: .94 + i % 4 * .04 }); }
   if (id === 10) return dogCrew(); if (CREW[id]) return animal(...CREW[id]);
   if (id === 2) return animal('panda', { coat: '#c3a8ec', shirt: '#6f9a72', pants: '#5a8a6c', goggles: true });
   if (id === 4) return robot();

@@ -221,12 +221,12 @@ D[10] = {
       down(p) { const o = g.ray(p, cells.map(c => c.o)); if (o) whack(o.userData.i); }, key(k) { if (/^[1-9]$/.test(k)) whack(+k - 1); }, perf: () => .3 + .7 * pts / 82 - chick * .04, status: () => `🔨 ${Math.floor(pts)}점`, detail: () => `박은 못 ${done}개 · 놓침 ${slip}개 · 병아리 ${chick}번`, bot() { const i = cells.findIndex(c => c.it && c.it.type !== 'chick' && c.it.life < 99); if (i >= 0) whack(i); } };
   }
 };
-G.GAMES.forEach((m, i) => { const d = D[m.base ?? i]; Object.assign(m, { how: d.how, keys: d.keys, tip: d.tip }); });
+G.GAMES.forEach((m, i) => { const d = G.LESSON[m.base] || D[m.base ?? i]; Object.assign(m, { how: d.how, keys: d.keys, tip: d.tip }); });
 
 /* ── 공통 틀 ── */
 G.playGame = (id, avatar, renderer, root) => new Promise(resolve => {
   G.scope = 'game';
-  const meta = G.GAMES[id], def = D[meta.base ?? id], scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 120), w0 = innerWidth, h0 = innerHeight;
+  const meta = G.GAMES[id], def = G.LESSON[meta.base] || D[meta.base ?? id], scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 120), w0 = innerWidth, h0 = innerHeight;
   root.innerHTML = `<div class="gtop"><button class="round" data-g="pause" aria-label="일시정지">Ⅱ</button><div class="gbar"><div class="gline"><span class="gstatus"></span><span class="gtime">${meta.time || '천천히'}</span></div><div class="gtrack"><i></i><b style="left:${.6 / 1.15 * 100}%">★</b><b style="left:${.8 / 1.15 * 100}%">★</b><b style="left:${1 / 1.15 * 100}%">★</b></div></div></div><div class="gsay" role="status"></div><div class="gfloat"></div><div class="gctl"></div><div class="gcount"></div><div class="gpause" hidden><div class="sheet small"><h2>잠깐 쉬는 중이에요</h2><p class="tipline">💡 ${def.tip}</p><button class="btn primary big" data-g="resume">이어서 하기</button><button class="btn" data-g="restart">처음부터 다시</button><button class="btn ghost" data-g="quit">다른 일 고르기</button><p class="fine">돌아가면 이번 분기는 진행되지 않아요.</p></div></div>`; root.hidden = false; root.className = 'on';
   const $ = s => root.querySelector(s), hemi = new THREE.HemisphereLight('#ffffff', '#ead3b0', 1.75), sun = new THREE.DirectionalLight('#fff2da', 2.1); sun.position.set(-6, 14, 10); sun.castShadow = true; sun.shadow.mapSize.set(1536, 1536); Object.assign(sun.shadow.camera, { left: -14, right: 14, top: 14, bottom: -14, near: 1, far: 50 }); sun.shadow.normalBias = .04; sun.shadow.bias = -.0006; scene.add(hemi, sun);
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(), v3 = new THREE.Vector3(); let state = 'count', cd = 3.2, last = -1, shake = 0, over = false, view = null, base = new THREE.Vector3();

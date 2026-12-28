@@ -1,7 +1,7 @@
 /* 소리: audio/의 녹음 파일을 필요할 때 읽어 장면에 맞게 이어 튼다. 곡과 효과음을 만드는 코드는 audio/src에 있다. */
 'use strict';
 (() => {
-const VER = '3d-16', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
+const VER = '3d-17', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
 const S = G.audio = { ctx: null, music: .5, sfx: .7, now: {}, /** main.js가 채운다: { music, air, soft, fast, winter } */ scene: () => ({}) };
 S.pack = (k, meta, b64) => { packs[k] = { meta, b64 }; };
 const script = k => packs[k] || bufs[k] ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = `audio/${k}.js?v=${VER}`; e.onload = () => { e.remove(); ok(); }; e.onerror = () => { e.remove(); no(Error('소리 파일을 읽지 못함: ' + k)); }; document.head.append(e); });
