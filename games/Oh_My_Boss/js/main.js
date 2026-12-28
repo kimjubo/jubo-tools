@@ -329,9 +329,12 @@ const JOB = ['rush', 'rush', 'rush', 'think', 'think', 'think', 'sneak', 'cafe',
 /* 건물마다 다른 곡. 간판을 눌러 들어가거나 영업할 가게를 고르면 바뀐다. */
 const SONG = { stores: 'estate', people: 'hire', office: 'office', finance: 'bank', stock: 'market', settings: 'info' }, SHOP_SONG = ['bakery', 'coffee', 'grocer', 'workshop', 'lab'];
 const placeSong = () => { const p = place === 'mate' ? mate?.from : place; return !W || G.game ? null : W.mode === 'work' ? SHOP_SONG[B.kindOf(jobShop)] : !p ? null : isShop(p) ? SHOP_SONG[B.kindOf(+p.slice(5))] : p === 'office' && tab.office === 'log' ? 'library' : SONG[p] || null; };
+/* 마을마다 다른 곡. 앞에서부터 번갈아 나온다. */
+const TOWN_SONG = [{ day: ['sunny'], night: ['night'] }, { day: ['harbor', 'palm'], night: ['waveNight', 'palm'] }, { day: ['leaf', 'orchard'], night: ['mapleNight', 'leaf'] }, { day: ['skyline', 'tram'], night: ['starNight', 'tram'] }];
+const townSong = (n, q) => { const l = TOWN_SONG[W.town][n ? 'night' : 'day']; return W.town ? l : [...l, ['spring', 'summer', 'autumn', 'winter'][q]]; };
 G.audio.scene = () => {
   const g = G.game; if (g) return { music: JOB[g.id] || { make: 'think', serve: 'rush', ad: 'cafe' }[G.GAMES[g.id].base], soft: g.state === 'pause', fast: g.state === 'play' && G.GAMES[g.id].time > 0 && g.g.left <= 10 }; if (ST) return { music: 'closet' }; const own = placeSong(); const n = W && W.night > .5, q = s.turn % 4;
-  return { music: !W || W.mode === 'title' ? 'title' : own || (n ? 'night' : ['spring', 'summer', 'autumn', 'winter'][q]), air: q === 3 ? 'airWinter' : n ? 'airNight' : q === 1 ? 'airSummer' : 'airDay', soft: (own ? ['#modal', '#dialog'] : ['#panel', '#modal', '#dialog']).some(e => !$(e).hidden), winter: q === 3 };
+  return { music: !W || W.mode === 'title' ? 'title' : own || townSong(n, q), air: q === 3 ? 'airWinter' : n ? 'airNight' : q === 1 ? 'airSummer' : 'airDay', soft: (own ? ['#modal', '#dialog'] : ['#panel', '#modal', '#dialog']).some(e => !$(e).hidden), winter: q === 3 };
 };
 let ratio = 1; function applyOpt() { G.audio.music = opt.music; G.audio.sfx = opt.sfx; G.audio.volume(); W.setNight(nightNow()); const low = opt.quality === 'low'; ratio = Math.min(devicePixelRatio || 1, low ? 1 : opt.quality === 'high' ? 2 : 1.6); renderer.shadowMap.enabled = !low; W.scene.traverse(o => { if (o.material) o.material.needsUpdate = true; }); resetView(); }
 function resetView() { renderer.setPixelRatio(ratio); renderer.setSize(innerWidth, innerHeight, false); W.resize(innerWidth, innerHeight); }

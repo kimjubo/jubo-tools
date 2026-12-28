@@ -82,7 +82,16 @@
 - `assets/characters.webp`, `stores.webp`, `neighborhood.webp`는 2D판 그림으로, 3D 모델의 원화다. `assets/comic/`의 만화 배경 다섯 장은 어도비 파이어플라이로 만들었다.
 
 ## 소리
-배경음악 23곡(타이틀, 사계절, 밤, 일터 4곡, 업무 건물 6곳, 경영 일지, 꾸밈방, 가게 5종), 환경음 4종, 효과음과 말소리 57개. 이 게임을 위해 새로 작곡했고 `audio/src`의 코드로 연주·녹음했다. 건물에 들어가거나 가게를 고르면 그곳의 곡으로 바뀐다(`audio/src/places.mjs`). 다시 만들기: `node render.mjs <폴더>` → `encode.ps1 <폴더>` → `node pack.mjs <폴더>`.
+배경음악 33곡(타이틀, 사계절, 밤, 마을별 10곡, 일터 4곡, 업무 건물 6곳, 경영 일지, 꾸밈방, 가게 5종), 환경음 4종, 효과음과 말소리 57개. 이 게임을 위해 새로 작곡했고 `audio/src`의 코드로 연주·녹음했다. 건물에 들어가거나 가게를 고르면 그곳의 곡으로 바뀐다(`audio/src/places.mjs`). 마을마다 곡이 다르다(`audio/src/towns.mjs`, 고르는 곳은 `js/main.js`의 `TOWN_SONG`). 한 곡이 두 번 돌거나 건물·미니게임에 다녀오면 그 마을의 다음 곡으로 넘어간다.
+
+| 마을 | 낮 | 밤 |
+|---|---|---|
+| 햇살 | `sunny` 장날 피아노 행진 ↔ 계절 곡 | `night` ↔ 계절 곡 |
+| 파도 | `harbor` 뱃노래 ↔ `palm` 섬 박자 | `waveNight` 자장가 ↔ `palm` |
+| 단풍 | `leaf` 굿거리풍 피리 ↔ `orchard` 시골 춤곡 | `mapleNight` 모닥불 기타 ↔ `leaf` |
+| 별빛 | `skyline` 도시 음악 ↔ `tram` 스윙 재즈 | `starNight` 전기 피아노 ↔ `tram` |
+
+다시 만들기: `node render.mjs <폴더>` → `encode.ps1 <폴더>` → `node pack.mjs <폴더>`.
 
 만화 배경을 뺀 모델·음악·효과음은 모두 코드로 만든 자체 제작물이다. 기존 작품의 캐릭터나 음악을 쓰지 않는다.
 

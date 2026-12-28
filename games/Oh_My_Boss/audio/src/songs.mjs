@@ -1,5 +1,5 @@
-// 이 게임을 위해 새로 쓴 곡들. 여기 10곡은 마을의 계절과 밤, 일터에 쓰고, 건물마다 다른 13곡은 places.mjs에 있다.
-import { Song } from './synth.mjs'; import { PLACES } from './places.mjs';
+// 이 게임을 위해 새로 쓴 곡들. 여기 10곡은 햇살 마을의 계절과 밤, 일터에 쓰고, 마을마다 다른 10곡은 towns.mjs, 건물마다 다른 13곡은 places.mjs에 있다.
+import { Song } from './synth.mjs'; import { PLACES } from './places.mjs'; import { TOWNS } from './towns.mjs';
 const P = Song.prog;
 
 export const SONGS = {
@@ -110,4 +110,4 @@ export const SONGS = {
   }
 };
 
-Object.assign(SONGS, PLACES);
+Object.assign(SONGS, TOWNS, PLACES);
