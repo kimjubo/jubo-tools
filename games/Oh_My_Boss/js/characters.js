@@ -246,7 +246,15 @@ function finish(p, hd, spec) {
   const face = new THREE.Mesh(faceGeo, faceMat(spec, 'open')); face.position.copy(hd.position); face.scale.copy(hd.scale); p.head.add(face);
   return animate(p, spec, face);
 }
-G.boss = a => { const c = human(G.FACES[a.face], G.OUTFITS[a.outfit], a.hat !== false); c.isBoss = true; return c; };
+/* 휴가지에서 산 기념품을 목에 두른다. id는 engine.js의 WEARS */
+G.wear = (c, id) => {
+  const b = c.parts?.body; if (!b || c.worn === id) return c; if (c.wornG) { b.remove(c.wornG); G.dispose(c.wornG); } c.worn = id; c.wornG = null; const g = new THREE.Group(), ring = (n, fn) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, f = Math.cos(a); fn(Math.sin(a) * .3, .36 - (f + 1) * .075, f * .3 + .04, i); } };
+  if (id === 3) ring(12, (x, y, z, i) => g.add(sph(.075, ['#ff8fb0', '#ffd45e', '#ffffff'][i % 3], x, y, z, 1, .8, 1), sph(.03, '#ffb02e', x * 1.18, y + .02, z * 1.18)));
+  else if (id === 8) { g.add(rot(tor(.235, .085, '#e4574d', 0, .4, .02), 1.4)); for (let i = 0; i < 3; i++) g.add(box(.17, .1, .06, i % 2 ? '#fff6ea' : '#e4574d', .13, .27 - i * .1, .34 + i * .015, .03)); }
+  else if (id === 13) { for (const s of [-1, 1]) g.add(sweep([[s * .2, .44, .05], [s * .15, .32, .28], [0, .16, .38]], .035, '#4f7fd8', { flat: .4, base: 1, end: 1 })); g.add(rot(cyl(.11, .11, .04, G.mat('#ffcf45', { metalness: .4, roughness: .35 }), 0, .1, .4, 18), 1.5), sph(.05, '#fff6cf', 0, .1, .43)); }
+  if (g.children.length) { bake(g); b.add(g); c.wornG = g; } return c;
+};
+G.boss = a => { const c = human(G.FACES[a.face], G.OUTFITS[a.outfit], a.hat !== false); c.isBoss = true; return a.wear >= 0 ? G.wear(c, a.wear) : c; };
 
 /* ── 동물 이웃 ── w·h는 머리 비율. 종마다 귀·볼·꼬리로 윤곽을 다르게 한다. */
 const SPEC = {
