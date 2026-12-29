@@ -1,7 +1,7 @@
 /* 소리: audio/의 녹음 파일을 필요할 때 읽어 장면에 맞게 이어 튼다. 곡과 효과음을 만드는 코드는 audio/src에 있다. */
 'use strict';
 (() => {
-const VER = '3d-34', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
+const VER = '3d-35', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
 const S = G.audio = { ctx: null, music: .5, sfx: .7, now: {}, /** main.js가 채운다: { music, air, soft, fast, winter } */ scene: () => ({}) };
 S.pack = (k, meta, b64) => { packs[k] = { meta, b64 }; };
 const script = k => packs[k] || bufs[k] ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = `audio/${k}.js?v=${VER}`; e.onload = () => { e.remove(); ok(); }; e.onerror = () => { e.remove(); no(Error('소리 파일을 읽지 못함: ' + k)); }; document.head.append(e); });
@@ -45,7 +45,7 @@ S.follow = () => {
 S.dip = s => { if (S.ctx) { dip = S.ctx.currentTime + s; S.follow(); } };
 
 /* ── 효과음 ── */
-const VARY = { step: ['step1', 'step2', 'step3', 'step4'], snow: ['snow1', 'snow2'] }, LOUD = { win: 3.2, lose: 2.6 };
+const VARY = { step: ['step1', 'step2', 'step3', 'step4', 'step5', 'step6'], snow: ['snow1', 'snow2', 'snow3', 'snow4'] }, LOUD = { win: 3.2, lose: 2.6 };
 const shot = (k, rate, vol) => { const b = bufs.sfx, m = b?.meta[k]; if (!m || S.ctx?.state !== 'running' || !S.sfx) return; const t = S.ctx.currentTime, src = S.ctx.createBufferSource(), g = S.ctx.createGain(); src.buffer = b.data; src.playbackRate.value = rate; g.gain.value = vol; src.connect(g).connect(S.sg); src.start(t, m[0] + b.lag, m[1] + .03); };
 G.sfx = (n, o = {}) => { const now = performance.now(); if (now - (last[n] || 0) < 35) return; last[n] = now; if (n === 'step' && S.scene().winter) n = 'snow'; const v = VARY[n], j = v ? .08 : n in LOUD || n === 'count' || n === 'go' ? 0 : .015; if (LOUD[n]) S.dip(LOUD[n]); shot(v ? G.pick(v) : n, (o.rate || 1) * (1 + (Math.random() - .5) * 2 * j), o.vol || 1); };
 /** 연속 성공은 음계를 따라 올라간다. */

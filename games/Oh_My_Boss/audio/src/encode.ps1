@@ -11,7 +11,7 @@ foreach ($f in Get-ChildItem $Dir -Filter *.wav | Where-Object { -not $Names -or
   $src = Wait-Op ([Windows.Storage.StorageFile]::GetFileFromPathAsync($f.FullName)) ([Windows.Storage.StorageFile])
   $dst = Wait-Op ($folder.CreateFileAsync($f.BaseName + '.mp3', [Windows.Storage.CreationCollisionOption]::ReplaceExisting)) ([Windows.Storage.StorageFile])
   $p = [Windows.Media.MediaProperties.MediaEncodingProfile]::CreateMp3([Windows.Media.MediaProperties.AudioEncodingQuality]::High); $p.Audio.SampleRate = 44100
-  if ($f.BaseName -eq 'sfx') { $p.Audio.ChannelCount = 1; $p.Audio.Bitrate = 128000 } elseif ($f.BaseName -like 'air*') { $p.Audio.ChannelCount = 2; $p.Audio.Bitrate = 96000 } else { $p.Audio.ChannelCount = 2; $p.Audio.Bitrate = 192000 }
+  if ($f.BaseName -eq 'sfx') { $p.Audio.ChannelCount = 2; $p.Audio.Bitrate = 256000 } elseif ($f.BaseName -like 'air*') { $p.Audio.ChannelCount = 2; $p.Audio.Bitrate = 192000 } else { $p.Audio.ChannelCount = 2; $p.Audio.Bitrate = 192000 }
   $job = Wait-Op ((New-Object Windows.Media.Transcoding.MediaTranscoder).PrepareFileTranscodeAsync($src, $dst, $p)) ([Windows.Media.Transcoding.PrepareTranscodeResult])
   if (-not $job.CanTranscode) { throw "$($f.Name): $($job.FailureReason)" }
   $act.MakeGenericMethod([double]).Invoke($null, @($job.TranscodeAsync())).Wait()
