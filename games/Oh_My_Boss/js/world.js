@@ -213,7 +213,7 @@ G.World = function (renderer, town = 0) {
     scooter: [.56, -.2, () => { const m = P.scooter(); m.scale.setScalar(1.75); m.rotation.y = -Math.PI / 2; m.position.y = .72; return group(m); }],
     car: [.42, -.3, () => group(box(1.7, .5, 2.9, '#ff8a68', 0, .58, 0, .18), box(1.3, .12, 1.2, '#6b4a3e', 0, .84, -.35, .05), box(1.4, .5, .22, '#fff3da', 0, 1.02, -1.02, .1), rot(box(1.4, .5, .06, G.mat('#dff4ff', { transparent: true, opacity: .55 }), 0, 1.06, .5, .02), -.3), box(1.5, .14, .12, '#fff3da', 0, .46, 1.46, .05), ...[-.55, .55].map(x => sph(.16, '#fff0b8', x, .66, 1.42)), ...[-1, 1].flatMap(x => [-.9, .92].map(z => put3(wheel(.36), x * .82, .36, z))))] };
   let ride = null; W.setRide = (kind, pace) => { me.pace = pace; if ((ride?.kind || null) === kind) return; if (ride) { scene.remove(ride.g); G.dispose(ride.g); } ride = null; if (kind) { const [y, back, make] = RIDES[kind]; ride = { kind, y, back, g: make() }; scene.add(ride.g); } };
-  W.sync = (state, celebrate) => { W.setRide(state.goods.includes(17) ? 'car' : state.goods.includes(3) ? 'scooter' : state.goods.includes(0) ? 'bike' : null, Boss.gear(state, 'walk'));
+  W.sync = (state, celebrate) => { W.setRide(Boss.worn(state).includes(17) ? 'car' : Boss.worn(state).includes(3) ? 'scooter' : Boss.worn(state).includes(0) ? 'bike' : null, Boss.gear(state, 'walk'));
     G.shopSigns = state.signs || {};
     W.home = town ? Math.max(0, SHOPS.findIndex((_, i) => state.stores.some(b => b.id === town * 5 + i))) : state.home || 0;
     syncDecor(state, celebrate);
@@ -282,7 +282,7 @@ G.World = function (renderer, town = 0) {
   W.arrive = id => { me.goal = null; me.a = Math.PI; W.onEnter?.(id); };
   W.input = { x: 0, z: 0 };
   /* 이웃과 직원 */
-  const spots = ROADS.slice(0, 10).flatMap(r => r.pts.filter((_, i) => i % 7 === 3)).filter(([x, z]) => free(x, z, .6)), lines = ['오늘 바람이 참 좋죠? 이런 날엔 빵 냄새가 더 멀리 간대요.', '서비스 연구를 하면 저 같은 단골이 늘어날 거예요!', '분수대 앞 벤치, 제가 제일 좋아하는 자리예요.', '나무를 톡 건드려 보세요. 가끔 열매가 떨어지거든요.', '친환경 가게로 바꾸면 관리비가 줄어든대요. 멋지죠?', '현금은 조금 남겨 두는 게 좋아요. 급여 날이 금방 오니까요.', '평판이 높으면 손님이 더 많이 찾아와요. 저도 소문내고 있어요!', '일하고 별 세 개를 받으면 성장의 별도 준대요.', '사장님 펫, 정말 귀여워요! 이름이 뭐예요?', '가게가 늘면 직원도 더 뽑을 수 있대요. 가게마다 세 명씩이요.'];
+  const spots = ROADS.slice(0, 10).flatMap(r => r.pts.filter((_, i) => i % 7 === 3)).filter(([x, z]) => free(x, z, .6)), lines = ['오늘 바람이 참 좋죠? 이런 날엔 빵 냄새가 더 멀리 간대요.', '서비스 연구를 하면 저 같은 단골이 늘어날 거예요!', '분수대 앞 벤치, 제가 제일 좋아하는 자리예요.', '나무를 톡 건드려 보세요. 가끔 열매가 떨어지거든요.', '친환경 가게로 바꾸면 관리비가 줄어든대요. 멋지죠?', '현금은 조금 남겨 두는 게 좋아요. 급여 날이 금방 오니까요.', '평판(❤️)이 높으면 손님이 더 많이 찾아와요. 저도 소문내고 있어요!', '일하고 별 세 개를 받으면 성장의 별도 준대요.', '사장님 펫, 정말 귀여워요! 이름이 뭐예요?', '가게가 늘면 직원도 더 뽑을 수 있대요. 가게마다 세 명씩이요.'];
   const addNpc = (char, x, z, o) => { const n = { char, x, z, a: Math.random() * 6, path: [], wait: Math.random() * 4, ...o }; scene.add(char.root); W.npcs.push(n); return n; };
   /* 이웃: 직원으로 뽑으면 가게 앞으로 옮겨 가고, 다른 이웃이 이사 온다. 겉모습은 뽑은 뒤와 같다. */
   W.residentSync = state => { const now = Boss.residents(state, town); W.npcs = W.npcs.filter(n => { if (n.resident === undefined || now.includes(n.resident)) return true; scene.remove(n.char.root); G.dispose(n.char.root); return false; });
