@@ -4,9 +4,11 @@ const G = {};
 (() => {
 /* 통나무처럼 둥글게 말리는 마을. 마을 카메라(near ≥ 0.4)에서만 휘고 스튜디오·미니게임·그림자에서는 평평하다. */
 const BEND = 0.0042, BEND_FROM = 15;
-G.bendAt = depth => { const d = Math.max(0, depth - BEND_FROM); return d * d * BEND; };
+/* 마을 보기는 near를 2까지 올려 덜 휘게 한다. 셰이더와 같은 식을 쓴다. */
+G.near = .5; const flat = near => 1 - .8 * Math.min(1, Math.max(0, (near - .55) / 1.4));
+G.bendAt = depth => { const d = Math.max(0, depth - BEND_FROM); return d * d * BEND * flat(G.near); };
 const bendGLSL = `
-if (projectionMatrix[2][3] < -0.5 && projectionMatrix[3][2] < -0.7) { float bd = max(0.0, -mvPosition.z - ${BEND_FROM.toFixed(1)}); mvPosition.y -= bd * bd * ${BEND}; }
+if (projectionMatrix[2][3] < -0.5 && projectionMatrix[3][2] < -0.7) { float bd = max(0.0, -mvPosition.z - ${BEND_FROM.toFixed(1)}); mvPosition.y -= bd * bd * ${BEND} * (1.0 - 0.8 * clamp((-projectionMatrix[3][2] * 0.5 - 0.55) / 1.4, 0.0, 1.0)); }
 gl_Position = projectionMatrix * mvPosition;`;
 THREE.ShaderChunk.project_vertex = THREE.ShaderChunk.project_vertex.replace('gl_Position = projectionMatrix * mvPosition;', bendGLSL);
 
