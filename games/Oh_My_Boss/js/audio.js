@@ -1,7 +1,7 @@
 /* 소리: audio/의 녹음 파일을 필요할 때 읽어 장면에 맞게 이어 튼다. 곡과 효과음을 만드는 코드는 audio/src에 있다. */
 'use strict';
 (() => {
-const VER = '3d-35', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
+const VER = '3d-36', LAG = .1, packs = {}, bufs = {}, jobs = {}, last = {}, used = [];
 const S = G.audio = { ctx: null, music: .5, sfx: .7, now: {}, /** main.js가 채운다: { music, air, soft, fast, winter } */ scene: () => ({}) };
 S.pack = (k, meta, b64) => { packs[k] = { meta, b64 }; };
 const script = k => packs[k] || bufs[k] ? Promise.resolve() : new Promise((ok, no) => { const e = document.createElement('script'); e.src = `audio/${k}.js?v=${VER}`; e.onload = () => { e.remove(); ok(); }; e.onerror = () => { e.remove(); no(Error('소리 파일을 읽지 못함: ' + k)); }; document.head.append(e); });
@@ -52,7 +52,7 @@ G.sfx = (n, o = {}) => { const now = performance.now(); if (now - (last[n] || 0)
 G.combo = n => G.sfx(n > 2 ? 'great' : 'good', { rate: 2 ** ([0, 2, 4, 5, 7, 9, 11, 12][Math.min(7, Math.max(0, n - 1))] / 12) });
 /** 말소리: 글자의 첫소리와 모음에 맞는 짧은 소리를 낸다. */
 const MED = 'aeaeveveoaeeouveiuxxi', INI = 'kknkknnkkss ssskkks';
-G.voice = (ch, pitch = 1) => { const c = ch.charCodeAt(0) - 44032; let k; if (c >= 0 && c < 11172) { const i = INI[Math.floor(c / 588)]; k = 'v' + MED[Math.floor(c % 588 / 28)] + (i === ' ' ? '' : i); } else if (/[a-z0-9]/i.test(ch)) k = 'v' + 'aeiou'[ch.charCodeAt(0) % 5]; else return; shot(k, pitch * (.94 + Math.random() * .14), .62); };
+G.voice = (ch, pitch = 1) => { const c = ch.charCodeAt(0) - 44032; let k; if (c >= 0 && c < 11172) { const i = INI[Math.floor(c / 588)]; k = 'v' + MED[Math.floor(c % 588 / 28)] + (i === ' ' ? '' : i); } else if (/[\p{L}\d]/u.test(ch)) { const c = ch.charCodeAt(0); k = 'v' + 'aeiou'[c % 5] + ['', 'k', 'n', 's'][(c >> 2) % 4]; } else return; shot(k, pitch * (.94 + Math.random() * .14), .62); };
 document.addEventListener('visibilitychange', () => { if (S.ctx) document.hidden ? S.ctx.suspend() : S.ctx.resume(); });
 /** 첫 곡과 효과음은 미리 받아 둔다. */
 S.warm = () => { for (const k of ['sfx', 'title']) script(k).catch(() => {}); };

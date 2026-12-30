@@ -88,9 +88,9 @@ G.bake = root => {
   return root;
 };
 /* 능력치 막대: 숫자 대신 길이로 보여 준다. 100이면 가득 차고, 화면 읽기 프로그램에는 값을 읽어 준다. */
-const ABILITY = [['🎁', '제품'], ['💗', '서비스'], ['📣', '홍보']];
+const ABILITY = [['🎁', $t('제품')], ['💗', $t('서비스')], ['📣', $t('홍보')]];
 G.gauge = (v, i, name = ABILITY[i][1]) => `<span class="gauge g${i} ${v >= 100 ? 'full' : ''}" role="img" aria-label="${name} ${v}"><i style="width:${v > 0 ? G.clamp(v, 3, 100) : 0}%"></i></span>`;
-G.statBars = (list, on = -1, hid = -1) => `<span class="nums">${list.map((v, i) => `<span class="nrow ${i === on ? 'on' : ''}"><small>${ABILITY[i][0]}<em> ${ABILITY[i][1]}</em></small>${i === hid ? '<span class="secret">? 가려져 있어요</span>' : G.gauge(v, i)}</span>`).join('')}</span>`;
+G.statBars = (list, on = -1, hid = -1) => `<span class="nums">${list.map((v, i) => `<span class="nrow ${i === on ? 'on' : ''}"><small>${ABILITY[i][0]}<em> ${ABILITY[i][1]}</em></small>${i === hid ? `<span class="secret">${$t('? 가려져 있어요')}</span>` : G.gauge(v, i)}</span>`).join('')}</span>`;
 /* 고르기 목록에는 그림을 넣을 수 없어서 높이가 다른 글자 막대를 쓴다. */
 G.statMini = list => list.map((v, i) => ABILITY[i][0] + '▁▂▃▄▅▆▇█'[G.clamp(Math.floor(v / 12.5), 0, 7)]).join(' ');
 G.dispose = root => root.traverse(o => {
@@ -103,7 +103,7 @@ G.canvas = (w, h, draw) => {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.userData = { redraw: () => { x.clearRect(0, 0, w, h); draw(x, w, h); t.needsUpdate = true; } };
   return t;
 };
-G.FONT = '"Jua","Malgun Gothic","Apple SD Gothic Neo",sans-serif';
+G.FONT = $t.font[0];
 const signTextures = [], signMats = new Set(); let glow = .12;
 G.signGlow = v => { glow = v; signMats.forEach(m => m.emissiveIntensity = v); };
 G.redrawText = () => signTextures.forEach(t => t.userData.redraw());
@@ -130,9 +130,9 @@ G.sign = (text, { w = 4.6, h = 1.15, bg = '#fff4d8', fg = '#5b4030', frame = '#9
 
 /* 사장님이 꾸민 간판. 저장 모양은 engine.js의 safeSign과 같다:
    { bg, fg, frame: 색 번호, pic: 그림 번호(-1은 없음), px·py·ps: 그림 자리(0~1)와 크기(1~3), tx·ty·ts: 글자 자리와 크기, sub: 덧붙인 말 번호(0은 없음) } */
-G.SIGN_COLORS = [['크림', '#fff4d8'], ['흰색', '#ffffff'], ['노랑', '#ffd451'], ['주황', '#ff9a4d'], ['빨강', '#d9453c'], ['분홍', '#ffa9c0'], ['하늘', '#8fd3f0'], ['남색', '#2f4a86'], ['초록', '#2f8f62'], ['연두', '#b9dc7a'], ['보라', '#7d5fc4'], ['밤색', '#5b4030']];
+G.SIGN_COLORS = [[$t('크림'), '#fff4d8'], [$t('흰색'), '#ffffff'], [$t('노랑'), '#ffd451'], [$t('주황'), '#ff9a4d'], [$t('빨강'), '#d9453c'], [$t('분홍'), '#ffa9c0'], [$t('하늘'), '#8fd3f0'], [$t('남색'), '#2f4a86'], [$t('초록'), '#2f8f62'], [$t('연두'), '#b9dc7a'], [$t('보라'), '#7d5fc4'], [$t('밤색'), '#5b4030']];
 G.SIGN_PICS = [['bread', 'loaf', 'cake', 'pie', 'starcake', 'star'], ['coffee', 'juice', 'ade', 'coldbrew', 'cake', 'star'], ['cabbage', 'apple', 'carrot', 'milk', 'applebox', 'star'], ['hammer', 'chair', 'table', 'frame', 'crate', 'star'], ['robot', 'speaker', 'torch', 'gear', 'camera', 'star']];
-G.SIGN_SUBS = [['', '갓 구운 빵', '매일 아침 굽는 빵', '동네 1등 맛집을 꿈꾸는 곳'], ['', '커피와 쉼', '잠깐 쉬어 가세요', '향이 좋은 커피 한 잔'], ['', '신선한 장보기', '오늘 들어온 채소', '없는 것 빼고 다 있어요'], ['', '고치고 만들고', '튼튼한 나무 가구', '무엇이든 뚝딱 고쳐요'], ['', '쉬운 전자제품', '써 보고 고르세요', '똑똑한 물건이 가득']];
+G.SIGN_SUBS = [['', $t('갓 구운 빵'), $t('매일 아침 굽는 빵'), $t('동네 1등 맛집을 꿈꾸는 곳')], ['', $t('커피와 쉼'), $t('잠깐 쉬어 가세요'), $t('향이 좋은 커피 한 잔')], ['', $t('신선한 장보기'), $t('오늘 들어온 채소'), $t('없는 것 빼고 다 있어요')], ['', $t('고치고 만들고'), $t('튼튼한 나무 가구'), $t('무엇이든 뚝딱 고쳐요')], ['', $t('쉬운 전자제품'), $t('써 보고 고르세요'), $t('똑똑한 물건이 가득')]];
 G.signLum = i => { const c = new THREE.Color(G.SIGN_COLORS[i][1]), f = v => v; return .2126 * f(c.r) + .7152 * f(c.g) + .0722 * f(c.b); };
 /* 글자와 바탕의 밝기 차이: 1(똑같음)~21. 4.5를 넘으면 잘 읽힌다. */
 G.signContrast = d => { const a = G.signLum(d.bg), b = G.signLum(d.fg); return (Math.max(a, b) + .05) / (Math.min(a, b) + .05); };

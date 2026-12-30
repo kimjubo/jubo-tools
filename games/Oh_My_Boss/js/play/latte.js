@@ -4,7 +4,7 @@
 'use strict';
 (() => {
 const { box, sph, cyl, tor, lathe } = G.lp, { rot, group, at, prop, pick, lerp, clamp } = G, TAU = Math.PI * 2;
-const won = n => Math.round(n / 100) * 100, money = n => won(n).toLocaleString('ko-KR') + '원';
+const won = n => Math.round(n / 100) * 100, money = n => $t.small(won(n));
 
 /* ── 밑그림 ── 잔 반지름이 1인 좌표(위가 +y)에서 한 번에 이어 그리는 선이다. 처음 쓸 때 계산한다. */
 const smooth = (pts, closed = false) => new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], 0)), closed, 'centripetal').getPoints(pts.length * 14).map(p => [p.x, p.y]);
@@ -12,14 +12,14 @@ const curve = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
 /* 거울처럼 양쪽이 같은 잎: 오른쪽 점만 적으면 왼쪽을 뒤집어 잇는다. */
 const twin = right => [...right, ...right.slice(0, -1).reverse().map(([x, y]) => [-x, y])];
 const SHAPES = {
-  heart: { name: '하트', fill: true, pts: () => curve(120, t => { const a = t * TAU; return [16 * Math.sin(a) ** 3 / 25, (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 25 + .07]; }) },
-  wave: { name: '파도', sea: true, pts: () => smooth([[-.74, -.22], [-.48, -.18], [-.24, .06], [-.04, .4], [.26, .56], [.55, .42], [.66, .12], [.5, -.12], [.24, -.12], [.12, .06], [.24, .21]]) },
-  shell: { name: '조개', fill: true, ribs: true, pts: () => { const p = [[-.1, -.6], [-.36, -.32], [-.6, .02]]; for (let i = 0; i < 5; i++) { const a = Math.PI * (.93 - i * .172), b = a - Math.PI * .086; p.push([Math.cos(a) * .58, .06 + Math.sin(a) * .5], [Math.cos(b) * .74, .06 + Math.sin(b) * .66]); } p.push([Math.cos(.07 * Math.PI) * .58, .06 + Math.sin(.07 * Math.PI) * .5], [.6, .02], [.36, -.32], [.1, -.6]); return [...smooth(p), [-.1, -.6]]; } },
-  fish: { name: '물고기', fill: true, eye: [-.42, .08], pts: () => curve(140, t => { const a = t * TAU + Math.PI * .5; return [-.68 * (Math.cos(a) - Math.sin(a) ** 2 / 1.41) - .2, .98 * Math.cos(a) * Math.sin(a)]; }) },
-  leaf: { name: '나뭇잎', fill: true, vein: true, pts: () => [...smooth(twin([[0, -.68], [.3, -.44], [.46, -.1], [.36, .3], [0, .7]]).slice(0, 9)), [0, -.68]] },
-  ginkgo: { name: '은행잎', fill: true, ribs: true, pts: () => [...smooth([[-.04, -.66], [-.08, -.3], [-.42, -.06], [-.7, .22], [-.46, .5], [-.2, .56], [0, .24], [.2, .56], [.46, .5], [.7, .22], [.42, -.06], [.08, -.3], [.04, -.66]]), [-.04, -.66]] },
-  rosetta: { name: '물결 나뭇잎', stem: true, thin: .76, pts: () => smooth([[-.44, -.36], [.5, -.28], [-.52, -.02], [.46, .06], [-.4, .28], [.3, .34], [-.17, .52], [0, .68], [0, .3], [0, -.2], [0, -.7]]) },
-  maple: { name: '단풍잎', fill: true, vein: true, pts: () => twin([[0, -.72], [.05, -.36], [.42, -.46], [.38, -.24], [.74, -.02], [.54, .08], [.62, .42], [.34, .3], [.24, .36], [.2, .56], [0, .78]]) }
+  heart: { name: $t('하트'), fill: true, pts: () => curve(120, t => { const a = t * TAU; return [16 * Math.sin(a) ** 3 / 25, (13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) / 25 + .07]; }) },
+  wave: { name: $t('파도'), sea: true, pts: () => smooth([[-.74, -.22], [-.48, -.18], [-.24, .06], [-.04, .4], [.26, .56], [.55, .42], [.66, .12], [.5, -.12], [.24, -.12], [.12, .06], [.24, .21]]) },
+  shell: { name: $t('조개'), fill: true, ribs: true, pts: () => { const p = [[-.1, -.6], [-.36, -.32], [-.6, .02]]; for (let i = 0; i < 5; i++) { const a = Math.PI * (.93 - i * .172), b = a - Math.PI * .086; p.push([Math.cos(a) * .58, .06 + Math.sin(a) * .5], [Math.cos(b) * .74, .06 + Math.sin(b) * .66]); } p.push([Math.cos(.07 * Math.PI) * .58, .06 + Math.sin(.07 * Math.PI) * .5], [.6, .02], [.36, -.32], [.1, -.6]); return [...smooth(p), [-.1, -.6]]; } },
+  fish: { name: $t('물고기'), fill: true, eye: [-.42, .08], pts: () => curve(140, t => { const a = t * TAU + Math.PI * .5; return [-.68 * (Math.cos(a) - Math.sin(a) ** 2 / 1.41) - .2, .98 * Math.cos(a) * Math.sin(a)]; }) },
+  leaf: { name: $t('나뭇잎'), fill: true, vein: true, pts: () => [...smooth(twin([[0, -.68], [.3, -.44], [.46, -.1], [.36, .3], [0, .7]]).slice(0, 9)), [0, -.68]] },
+  ginkgo: { name: $t('은행잎'), fill: true, ribs: true, pts: () => [...smooth([[-.04, -.66], [-.08, -.3], [-.42, -.06], [-.7, .22], [-.46, .5], [-.2, .56], [0, .24], [.2, .56], [.46, .5], [.7, .22], [.42, -.06], [.08, -.3], [.04, -.66]]), [-.04, -.66]] },
+  rosetta: { name: $t('물결 나뭇잎'), stem: true, thin: .76, pts: () => smooth([[-.44, -.36], [.5, -.28], [-.52, -.02], [.46, .06], [-.4, .28], [.3, .34], [-.17, .52], [0, .68], [0, .3], [0, -.2], [0, -.7]]) },
+  maple: { name: $t('단풍잎'), fill: true, vein: true, pts: () => twin([[0, -.72], [.05, -.36], [.42, -.46], [.38, -.24], [.74, -.02], [.54, .08], [.62, .42], [.34, .3], [.24, .36], [.2, .56], [0, .78]]) }
 };
 /* 고른 간격으로 다시 나눈다. */
 const even = pts => { const out = [], D = [0]; for (let i = 1; i < pts.length; i++) D.push(D[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); const L = D[D.length - 1], n = Math.round(L / .03); for (let i = 0, k = 0; i <= n; i++) { const d = L * i / n; while (k < D.length - 2 && D[k + 1] < d) k++; const q = clamp((d - D[k]) / (D[k + 1] - D[k] || 1), 0, 1); out.push([lerp(pts[k][0], pts[k + 1][0], q), lerp(pts[k][1], pts[k + 1][1], q)]); } return { p: out, L, n: n + 1 }; };
@@ -59,9 +59,9 @@ const css = () => { if (document.querySelector('#latte-css')) return; const e = 
 @media(max-height:520px) and (min-aspect-ratio:1/1){.latte-pad{padding:5px 8px 5px 14px;flex-direction:column;gap:5px}.latte-meter{width:210px}.latte-pad .btn{min-height:42px;padding:4px 18px}.gctl.latte{left:auto;right:12px;padding:0;bottom:16px}}`; document.head.append(e); };
 
 G.PLAY.latte = {
-  how: [['⭐', '별에서 시작해 점선을 따라 우유를 부어요'], ['🥛', '반짝이는 점과 비슷한 빠르기로 움직여요. 서두르면 흐려져요'], ['💰', '그림이 또렷할수록 손님이 기꺼이 값을 더 내요']], keys: '끌어서 붓기 · 스페이스 저절로 붓기 + 화살표로 흔들림 잡기', tip: '빠르기 막대가 초록일 때가 딱 좋아요. 손을 떼면 우유가 멈춰요. 이어서 부어도 괜찮아요.',
+  how: [['⭐', $t('별에서 시작해 점선을 따라 우유를 부어요')], ['🥛', $t('반짝이는 점과 비슷한 빠르기로 움직여요. 서두르면 흐려져요')], ['💰', $t('그림이 또렷할수록 손님이 기꺼이 값을 더 내요')]], keys: $t('끌어서 붓기 · 스페이스 저절로 붓기 + 화살표로 흔들림 잡기'), tip: $t('빠르기 막대가 초록일 때가 딱 좋아요. 손을 떼면 우유가 멈춰요. 이어서 부어도 괜찮아요.'),
   time: 45,
-  learn: [['정성', '작은 일도 마음을 담아 하는 거예요. 손님은 그 차이를 알아봐요.'], ['부가 가치', '재료에 솜씨를 더해 새로 만들어 낸 값어치예요. 같은 커피와 우유도 예쁜 그림을 그리면 더 비싸게 팔 수 있어요.'], ['차별화', '다른 가게에는 없는 특별함을 만드는 일이에요. 우리만의 단풍 라테가 있으면 값을 낮추지 않아도 손님이 찾아와요.'], ['품질 관리', '만들 때마다 똑같이 좋은 물건이 나오게 살피는 일이에요. 한 잔만 잘 만들기보다 모든 잔이 고르게 좋아야 믿음이 생겨요.']],
+  learn: [[$t('정성'), $t('작은 일도 마음을 담아 하는 거예요. 손님은 그 차이를 알아봐요.')], [$t('부가 가치'), $t('재료에 솜씨를 더해 새로 만들어 낸 값어치예요. 같은 커피와 우유도 예쁜 그림을 그리면 더 비싸게 팔 수 있어요.')], [$t('차별화'), $t('다른 가게에는 없는 특별함을 만드는 일이에요. 우리만의 단풍 라테가 있으면 값을 낮추지 않아도 손님이 찾아와요.')], [$t('품질 관리'), $t('만들 때마다 똑같이 좋은 물건이 나오게 살피는 일이에요. 한 잔만 잘 만들기보다 모든 잔이 고르게 좋아야 믿음이 생겨요.')]],
   setup(g) {
     css(); const T = g.meta.town ?? 1, low = G.lowWide(), order = ORDER[T], tol = [.15, .135, .105, .1][T], fast = [1.6, 1.45, 1.22, 1.2][T], slow = .3, IDEAL = [.8, .85, .85, .88][T], BASE = [3000, 3500, 4000, 4500][T], SKILL = [2000, 2500, 3500, 4000][T], R = 1.9, H = .98, goal = [4.8, 5, 4.4, 4.4][T];
     G.playRoom(g, '#d9a873'); const sx = low ? 3.25 : 0; g.portrait ? g.view(0, 9.2, 4.6, 0, .3, -1.05, 4.9) : low ? g.view(sx, 6.7, 3.1, sx, .2, -.85, 6) : g.view(0, 8.5, 5, 0, .2, -.2, 6);
@@ -83,7 +83,7 @@ G.PLAY.latte = {
     const gx = g.portrait ? 1.4 : low ? 5.1 : 3.9, gz = g.portrait ? -2.95 : low ? -.35 : -2.1; let guest = null, leaving = [];
     const call = () => { if (guest) { const o = guest; leaving.push(o); G.tween(.5, k => o.root.position.x = gx + 6 * k, 'lin', () => { g.scene.remove(o.root); G.dispose(o.root); leaving = leaving.filter(x => x !== o); }); } const c = guest = G.randomGuest(); c.root.scale.setScalar(g.portrait ? 1 : .98); c.root.rotation.y = -.35; g.scene.add(c.root); G.tween(.5, k => c.root.position.set(lerp(gx + 5, gx, k), 0, gz)); };
 
-    const ui = g.controls(`<div class="latte-pad"><div class="latte-meter"><b aria-live="polite">별에서 시작해요</b><div class="latte-track" aria-hidden="true"><i></i></div></div><button class="btn">☕ 이대로 내기</button></div>`, 'latte'), word = ui.querySelector('b'), needle = ui.querySelector('i'); ui.querySelector('button').onclick = () => { if (state !== 'pour') return; if (prog < L.n * .3) return g.float('그림이 아직 모자라요', 0, 1.6, 0); serve(); };
+    const ui = g.controls(`<div class="latte-pad"><div class="latte-meter"><b aria-live="polite">${$t('별에서 시작해요')}</b><div class="latte-track" aria-hidden="true"><i></i></div></div><button class="btn">${$t('☕ 이대로 내기')}</button></div>`, 'latte'), word = ui.querySelector('b'), needle = ui.querySelector('i'); ui.querySelector('button').onclick = () => { if (state !== 'pour') return; if (prog < L.n * .3) return g.float($t('그림이 아직 모자라요'), 0, 1.6, 0); serve(); };
     const say = t => { if (word.textContent !== t) word.textContent = t; };
     /* 캔버스 합치기: 커피 → 점선 → 거품 → 안내 점 */
     function paint(x) {
@@ -103,8 +103,8 @@ G.PLAY.latte = {
 
     const fresh = () => {
       const pool = order.filter(k => k !== key); key = cups < order.length ? order[cups] : pick(T < 2 ? pool : pool.filter(k => k !== 'leaf')); L = line(key); prog = -1; q = new Float32Array(L.n); off = blob = still = sTime = 0; drawn = []; pen = null; down = auto = false; want = null; ox = oy = dx = dy = 0; begun = false; reveal = 0; state = 'pour'; fx.clearRect(0, 0, S, S); dirty = true; next = null;
-      spin = T > 1 && cups > 1 ? (cups % 2 ? 1 : -1) * Math.min(.22, .13 + cups * .015) : T === 1 && cups > 3 ? .1 * (cups % 2 ? 1 : -1) : 0; cup.rotation.y = 0; call(); say('별에서 시작해요');
-      g.say(`<b>${SHAPES[key].name}</b> 라테 주세요!${spin ? '<br>잔이 살살 돌아요. 점선을 놓치지 마세요' : cups ? '' : '<br>⭐에서 시작해 점선을 따라 끌어요'}`); };
+      spin = T > 1 && cups > 1 ? (cups % 2 ? 1 : -1) * Math.min(.22, .13 + cups * .015) : T === 1 && cups > 3 ? .1 * (cups % 2 ? 1 : -1) : 0; cup.rotation.y = 0; call(); say($t('별에서 시작해요'));
+      g.say($t`<b>${SHAPES[key].name}</b> 라테 주세요!${spin ? `<br>${$t('잔이 살살 돌아요. 점선을 놓치지 마세요')}` : cups ? '' : `<br>${$t('⭐에서 시작해 점선을 따라 끌어요')}`}`); };
     /* 화면 좌표 → 도는 잔 위의 좌표 */
     const local = p => { const uv = g.hitUV(p, sheet); if (!uv) return null; const x = (uv.x - .5) * 16 / R, y = (uv.y - .5) * 16 / R, a = -cup.rotation.y; return { wx: x, wy: y, x: x * Math.cos(a) - y * Math.sin(a), y: x * Math.sin(a) + y * Math.cos(a) }; };
     const world = (x, y) => { const a = cup.rotation.y; return [(x * Math.cos(a) - y * Math.sin(a)) * R, -(x * Math.sin(a) + y * Math.cos(a)) * R]; };
@@ -118,9 +118,9 @@ G.PLAY.latte = {
       if (state !== 'pour') return; const s = quality(), pct = Math.round(s * 100), extra = SKILL * s ** 1.4, price = won(BASE + (s < .3 ? 0 : extra)); state = 'show'; down = auto = false; pen = null; cups++; sum += s * s; earn += s < .3 ? BASE : price; log.push({ s, name: SHAPES[key].name, off, blob, price }); dirty = true;
       G.tween(.45, k => { reveal = k; dirty = true; }, 'out'); const good = s >= .72, great = s >= .88, mid2 = s >= .45; tips = great ? tips + 1 : tips;
       guest.act(good ? 'cheer' : mid2 ? 'wave' : 'think', 1.2); guest.mood(good ? 'happy' : mid2 ? 'talk' : 'sad', 1.4); if (good) boss.act('cheer', 1);
-      const why = off > blob && off > .25 ? '선 밖으로 번졌어요' : blob > .8 ? '거품이 뭉쳤어요' : prog < L.n * .85 ? '그림이 덜 됐어요' : '조금 흐려졌어요';
-      if (mid2) { g.hit(great ? '최고의 솜씨!' : good ? '또렷해요!' : '귀여워요', 0, 1.9, -.6); g.fx.burst(0, 1.4, 0, ['#ffcf45', '#fff', '#ff9fb0'], great ? 34 : good ? 20 : 8, 4); G.sfx('register'); } else g.miss(why, 0, 1.9, -.6);
-      g.say(`점선과 <b>${pct}%</b> 닮음 · ${great ? '“작품이네요!”' : good ? '“정말 예뻐요!”' : mid2 ? '“마음이 느껴져요”' : `“${why}…”`}<br>${G.chips([['커피', money(BASE)], ['솜씨 값', '+' + money(price - BASE)]])}`); say(great ? '완벽한 솜씨!' : good ? '좋은 솜씨!' : why); next = .95; };
+      const why = off > blob && off > .25 ? $t('선 밖으로 번졌어요') : blob > .8 ? $t('거품이 뭉쳤어요') : prog < L.n * .85 ? $t('그림이 덜 됐어요') : $t('조금 흐려졌어요');
+      if (mid2) { g.hit(great ? $t('최고의 솜씨!') : good ? $t('또렷해요!') : $t('귀여워요'), 0, 1.9, -.6); g.fx.burst(0, 1.4, 0, ['#ffcf45', '#fff', '#ff9fb0'], great ? 34 : good ? 20 : 8, 4); G.sfx('register'); } else g.miss(why, 0, 1.9, -.6);
+      g.say($t`점선과 <b>${pct}%</b> 닮음 · ${great ? $t('“작품이네요!”') : good ? $t('“정말 예뻐요!”') : mid2 ? $t('“마음이 느껴져요”') : `“${why}…”`}<br>${G.chips([[$t('커피'), money(BASE)], [$t('솜씨 값'), '+' + money(price - BASE)]])}`); say(great ? $t('완벽한 솜씨!') : good ? $t('좋은 솜씨!') : why); next = .95; };
     fresh();
     return {
       update(dt) {
@@ -129,16 +129,16 @@ G.PLAY.latte = {
         else if (state === 'pour') {
           cup.rotation.y += spin * dt;
           if (auto) { /* 저절로 붓기: 선을 따라 나아가되 손이 떨린다. 화살표로 떨림을 잡는다. */
-            if ((turnT -= dt) <= 0) { turnT = G.rand(.9, 1.6); const a = Math.random() * TAU, z = [.06, .085, .1, .11][T]; dx = Math.cos(a) * z; dy = Math.sin(a) * z; } ox += dx * dt; oy += dy * dt; sTime += dt * IDEAL / .03; const i = Math.min(L.n - 1, sTime), a = L.p[Math.floor(i)], b = L.p[Math.min(L.n - 1, Math.floor(i) + 1)], f = i % 1; if (Math.hypot(ox, oy) > tol * 2.6 || sTime > L.n + 25) { auto = false; pen = null; ox = oy = 0; off += .4; g.miss('우유가 빗나갔어요', 0, 1.9, -.6); } want = { x: lerp(a[0], b[0], f) + ox, y: lerp(a[1], b[1], f) + oy }; }
+            if ((turnT -= dt) <= 0) { turnT = G.rand(.9, 1.6); const a = Math.random() * TAU, z = [.06, .085, .1, .11][T]; dx = Math.cos(a) * z; dy = Math.sin(a) * z; } ox += dx * dt; oy += dy * dt; sTime += dt * IDEAL / .03; const i = Math.min(L.n - 1, sTime), a = L.p[Math.floor(i)], b = L.p[Math.min(L.n - 1, Math.floor(i) + 1)], f = i % 1; if (Math.hypot(ox, oy) > tol * 2.6 || sTime > L.n + 25) { auto = false; pen = null; ox = oy = 0; off += .4; g.miss($t('우유가 빗나갔어요'), 0, 1.9, -.6); } want = { x: lerp(a[0], b[0], f) + ox, y: lerp(a[1], b[1], f) + oy }; }
           else if (down && down !== true) want = local(down);
           const on = (down || auto) && want; if (on) {
             if (!pen) { pen = { x: want.x, y: want.y }; speed = IDEAL; }
             const tx = auto ? want.x : G.damp(pen.x, want.x, 26, dt), ty = auto ? want.y : G.damp(pen.y, want.y, 26, dt), l = Math.hypot(tx - pen.x, ty - pen.y); speed = G.damp(speed, l / Math.max(dt, .004), 9, dt);
             if (!begun && near(tx, ty)[0] < tol * 2.1 && near(tx, ty)[1] < 12) { begun = true; G.sfx('pop'); }
-            if (begun) { const n = Math.max(1, Math.ceil(l / .02)); for (let i = 1; i <= n; i++) pour(lerp(pen.x, tx, i / n), lerp(pen.y, ty, i / n), speed, l / n); if (speed < slow) { still += dt; if (still > .3) { blob += dt; cause.slow += dt; } } else still = 0; } else if (Math.hypot(tx, ty) < 1) say('⭐ 별에서 시작해요');
-            pen.x = tx; pen.y = ty; if (begun) say(near(tx, ty)[0] > tol * 1.7 ? '⭐ 쪽으로 돌아가요' : speed > fast ? '너무 빨라요! 흐려져요' : speed < slow ? '조금 더 움직여요' : '딱 좋아요!');
+            if (begun) { const n = Math.max(1, Math.ceil(l / .02)); for (let i = 1; i <= n; i++) pour(lerp(pen.x, tx, i / n), lerp(pen.y, ty, i / n), speed, l / n); if (speed < slow) { still += dt; if (still > .3) { blob += dt; cause.slow += dt; } } else still = 0; } else if (Math.hypot(tx, ty) < 1) say($t('⭐ 별에서 시작해요'));
+            pen.x = tx; pen.y = ty; if (begun) say(near(tx, ty)[0] > tol * 1.7 ? $t('⭐ 쪽으로 돌아가요') : speed > fast ? $t('너무 빨라요! 흐려져요') : speed < slow ? $t('조금 더 움직여요') : $t('딱 좋아요!'));
             needle.style.left = clamp(speed / (fast * 1.45), 0, 1) * 100 + '%'; if (prog >= L.n - 3) serve();
-          } else { pen = null; still = 0; if (begun && state === 'pour') say('이어서 부어요'); }
+          } else { pen = null; still = 0; if (begun && state === 'pour') say($t('이어서 부어요')); }
           dirty = true; }
         /* 주전자와 우유 줄기 */
         const flow = state === 'pour' && (down || auto) && pen && begun, h = flow ? .75 : 1.5, p = pen ? world(pen.x, pen.y) : L && prog >= 0 && state === 'pour' ? world(...L.p[prog]) : state === 'pour' ? world(...L.p[0]) : [3.5, 1.7]; hold.position.set(G.damp(hold.position.x, p[0], pen ? 40 : 11, dt), G.damp(hold.position.y, H + h, 12, dt), G.damp(hold.position.z, p[1], pen ? 40 : 11, dt)); tilt.rotation.x = 0; pot.rotation.x = 0; tilt.rotation.z = 0; tiltT = G.damp(tiltT, flow ? .95 : .25, 10, dt); tilt.rotation.order = 'YXZ'; tilt.rotation.x = tiltT;
@@ -149,13 +149,13 @@ G.PLAY.latte = {
       key(k) {
         if (state !== 'pour') return; if (k === ' ' || k === 'Enter') { auto = !auto; down = false; pen = null; if (auto) { sTime = Math.max(0, prog); G.sfx('tap'); } return; }
         const n = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[k]; if (n && auto) { const a = -cup.rotation.y, c = Math.cos(a), s = Math.sin(a); ox += (n[0] * c - n[1] * s) * .035; oy += (n[0] * s + n[1] * c) * .035; } },
-      perf: () => .2 + .85 * sum / goal, status: () => `☕ ${cups}잔　💰 ${earn.toLocaleString('ko-KR')}원`, detail: () => `라테 ${cups}잔 · 평균 ${cups ? Math.round(log.reduce((a, l) => a + l.s, 0) / cups * 100) : 0}% 닮음 · ${earn.toLocaleString('ko-KR')}원`,
+      perf: () => .2 + .85 * sum / goal, status: () => $t`☕ ${cups}잔　💰 ${earn.toLocaleString($t.loc)}원`, detail: () => $t`라테 ${cups}잔 · 평균 ${cups ? Math.round(log.reduce((a, l) => a + l.s, 0) / cups * 100) : 0}% 닮음 · ${earn.toLocaleString($t.loc)}원`,
       notes() {
-        const out = []; if (!log.length) return [{ ok: false, t: '완성한 라테가 없어요', y: '별에서 시작해 점선 끝까지 천천히 따라가 봐요.' }]; const best = log.reduce((a, l) => l.s > a.s ? l : a), low2 = log.reduce((a, l) => l.s < a.s ? l : a), made = log.reduce((a, l) => a + l.price - BASE, 0);
-        out.push({ ok: made > cups * SKILL * .45, t: `커피 값 ${money(BASE)}에 솜씨 값을 모두 <b>${made.toLocaleString('ko-KR')}원</b> 더 받았어요`, y: '재료는 똑같아요. 더 받은 돈은 솜씨가 만든 값어치예요.' });
-        out.push({ ok: best.s >= .72, t: `가장 잘 그린 잔은 <b>${best.name}</b> (${Math.round(best.s * 100)}%)`, y: best.s >= .72 ? `이 잔은 ${money(best.price)}에 팔렸어요. 예쁜 잔은 사진으로 퍼져 새 손님도 데려와요.` : '빠르기 막대를 초록에 맞추면 그림이 훨씬 또렷해져요.' });
-        const w = Object.entries(cause).sort((a, b) => b[1] - a[1])[0]; if (low2.s < .72) out.push({ ok: false, t: `<b>${low2.name}</b> 라테는 ${Math.round(low2.s * 100)}%만 닮았어요`, y: { fast: '너무 빨리 부으면 우유가 얇게 퍼져 흐려져요. 서두르면 한 잔은 빨라도 값은 떨어져요.', slow: '한곳에 오래 부으면 거품이 뭉쳐요. 멈추지 말고 고르게 움직여요.', off: '선 밖으로 나가면 그림이 번져요. 반짝이는 별을 눈으로 먼저 따라가요.' }[w[0]] });
-        if (T > 1) out.push({ ok: tips > 1, t: `아주 잘 그린 잔이 <b>${tips}잔</b>이에요`, y: '다른 가게에 없는 그림이라면 손님은 값보다 특별함을 보고 찾아와요.' }); return out; },
+        const out = []; if (!log.length) return [{ ok: false, t: $t('완성한 라테가 없어요'), y: $t('별에서 시작해 점선 끝까지 천천히 따라가 봐요.') }]; const best = log.reduce((a, l) => l.s > a.s ? l : a), low2 = log.reduce((a, l) => l.s < a.s ? l : a), made = log.reduce((a, l) => a + l.price - BASE, 0);
+        out.push({ ok: made > cups * SKILL * .45, t: $t`커피 값 ${money(BASE)}에 솜씨 값을 모두 <b>${made.toLocaleString($t.loc)}원</b> 더 받았어요`, y: $t('재료는 똑같아요. 더 받은 돈은 솜씨가 만든 값어치예요.') });
+        out.push({ ok: best.s >= .72, t: $t`가장 잘 그린 잔은 <b>${best.name}</b> (${Math.round(best.s * 100)}%)`, y: best.s >= .72 ? $t`이 잔은 ${money(best.price)}에 팔렸어요. 예쁜 잔은 사진으로 퍼져 새 손님도 데려와요.` : $t('빠르기 막대를 초록에 맞추면 그림이 훨씬 또렷해져요.') });
+        const w = Object.entries(cause).sort((a, b) => b[1] - a[1])[0]; if (low2.s < .72) out.push({ ok: false, t: $t`<b>${low2.name}</b> 라테는 ${Math.round(low2.s * 100)}%만 닮았어요`, y: { fast: $t('너무 빨리 부으면 우유가 얇게 퍼져 흐려져요. 서두르면 한 잔은 빨라도 값은 떨어져요.'), slow: $t('한곳에 오래 부으면 거품이 뭉쳐요. 멈추지 말고 고르게 움직여요.'), off: $t('선 밖으로 나가면 그림이 번져요. 반짝이는 별을 눈으로 먼저 따라가요.') }[w[0]] });
+        if (T > 1) out.push({ ok: tips > 1, t: $t`아주 잘 그린 잔이 <b>${tips}잔</b>이에요`, y: $t('다른 가게에 없는 그림이라면 손님은 값보다 특별함을 보고 찾아와요.') }); return out; },
       bot() { if (state !== 'pour') return; if (!auto) return this.key(' '); const a = cup.rotation.y, c = Math.cos(a), s = Math.sin(a), x = ox * c - oy * s, y = ox * s + oy * c; if (Math.abs(x) > .02) this.key(x > 0 ? 'ArrowLeft' : 'ArrowRight'); if (Math.abs(y) > .02) this.key(y > 0 ? 'ArrowDown' : 'ArrowUp'); },
       now: () => ({ state, L, prog, cup, R, H, world, q: L && quality(), key })
     };

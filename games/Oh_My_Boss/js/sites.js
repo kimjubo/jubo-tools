@@ -67,7 +67,7 @@ const lot = (form, area) => {
   if (form === 'truck') { g.add(box(5.8, .07, 3, '#c9c3b8', 0, .03, 0, .02)); both(s => g.add(box(.14, .09, 2.8, '#fffaf0', s * 2.75, .05, 0, .01))); g.add(box(5.6, .09, .14, '#fffaf0', 0, .05, -1.35, .01), at(P.cone(), -2.2, .1, -.8), at(P.cone(), 2.2, .1, -.8)); z = 0; }
   if (form === 'kiosk') { for (let i = 0; i < 6; i++) g.add(box(4.3, .14, .62, i % 2 ? '#d9a468' : '#c98d56', 0, .22, (i - 2.5) * .64, .03)); g.add(legs(3.8, 3.2, 1, '#a8693f')); z = .6; }
   if (form !== 'upper' && form !== 'stall') both(s => g.add(box(.14, y, .14, '#a8693f', s * 1.3, y / 2, z - .08, .03)));
-  bake(g); g.add(at(sign('빈자리', { w: 3.2, h: 1.05, sub: `${area} · ${F.name}`, bg: '#fffaf0', frame: '#6fae7a' }), 0, y + .2, z)); g.userData = { iy: y + .3 }; return g;
+  bake(g); g.add(at(sign($t('빈자리'), { w: 3.2, h: 1.05, sub: `${area} · ${F.name}`, bg: '#fffaf0', frame: '#6fae7a' }), 0, y + .2, z)); g.userData = { iy: y + .3 }; return g;
 };
 
 /* 네 동네의 풍경. add(모형, x, z, 크기)로 부딪히는 자리까지 함께 놓는다. */
@@ -98,7 +98,7 @@ const festStage = () => {
   both(s => { g.add(cyl(.09, .1, 3.5, '#fffaf0', s * 2.6, 1.9, -1.4, 10), cyl(.09, .1, 3.1, '#fffaf0', s * 2.6, 1.7, 1.2, 10), box(.7, .8, .6, '#4a4552', s * 1.95, .7, -.9, .08), rot(cyl(.22, .22, .08, '#8f97a8', s * 1.95, .72, -.58, 16), 1.57)); [['#ff8fae', 0, 2.75], ['#ffcf45', .34, 2.4], ['#7fd1e0', -.3, 2.3]].forEach(([c, x, y]) => g.add(sph(.32, c, s * 3.1 + x, y, .9, 1, 1.15, 1), cyl(.012, .012, y - .6, '#fffaf0', s * 3.1 + x * .5, y / 2 + .1, .9, 4))); g.add(box(.3, .3, .3, '#ff8f6b', s * 3.1, .15, .9, .04)); });
   g.add(G.awning(0, 3.5, -.2, 5.6, '#ff8f6b', '#fff9ee', 1.6));
   g.add(box(.95, .85, .75, '#ff8f6b', 0, .72, .5, .1), box(1.05, .14, .85, '#fffaf0', 0, 1.2, .5, .05), box(.5, .04, .1, '#5b4030', 0, 1.28, .5, .01), rot(box(.34, .42, .03, '#ffffff', .06, 1.42, .5, .01), 0, 0, .15), box(.5, .34, .04, '#fffaf0', 0, .72, .89, .03), rot(G.lp.starry(.13, '#ffcf45', 0, .72, .93), 0));
-  bake(g); g.add(at(sign('마을 축제', { w: 4, h: 1.1, bg: '#fff4d8', frame: '#e2704f' }), 0, 4.15, 1.05)); g.userData = { iy: 5 }; return g;
+  bake(g); g.add(at(sign($t('마을 축제'), { w: 4, h: 1.1, bg: '#fff4d8', frame: '#e2704f' }), 0, 4.15, 1.05)); g.userData = { iy: 5 }; return g;
 };
 const festRing = () => {
   const g = group(), R = 6.9, N = 8, pt = i => { const a = (i + .5) / N * Math.PI * 2; return [Math.cos(a) * R, Math.sin(a) * R]; };

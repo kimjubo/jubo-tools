@@ -3,7 +3,7 @@
 'use strict';
 (() => {
 const { box, sph, cyl, cone, tor } = G.lp, { rot, group, at, clamp, lerp } = G;
-const COL = G.SIGN_COLORS, SIZES = ['작게', '보통', '크게'], RATIO = .245, KIND = ['빵집', '카페', '마켓', '공방', '전자 가게'];
+const COL = G.SIGN_COLORS, SIZES = [$t('작게'), $t('보통'), $t('크게')], RATIO = .245, KIND = [$t('빵집'), $t('카페'), $t('마켓'), $t('공방'), $t('전자 가게')];
 
 /* ── 간판 재기 ── 너비 1, 높이 .245인 판에서 글자와 그림이 차지하는 네모. G.signBoard의 셈과 같아야 한다. */
 let pen; /* 처음 잴 때 만든다. test.cjs는 화면 없이 이 파일을 읽는다. */
@@ -40,16 +40,16 @@ G.signJudge = (name, kind, d, town, near = []) => {
 };
 /* 항목마다: 이름, 잘했을 때 손님 말, 아쉬울 때 손님 말, 고치는 법, 왜 그런지 */
 const ASK = [null,
-  ['멀리 배에서 보기', '바다 위 배에서도 한눈에 찾았어요!', '배에서 보니 간판이 콩알만 해요', '글자는 ‘크게’, 그림은 ‘보통’ 이상으로!', '멀리서 볼 간판일수록 글자와 그림이 커야 해요.'],
-  ['숲에서 눈에 띄기', '숲 사이에서도 금방 보여요!', '나무 색과 비슷해서 지나칠 뻔했어요', '바탕을 초록·연두·밤색이 아닌 밝은 색으로 바꿔 봐요', '둘레와 다른 색을 쓰면 눈이 먼저 그쪽으로 가요.'],
-  ['불빛 거리에서 돋보이기', '번쩍이는 거리에서도 여기만 딱 보여요!', '옆 간판이랑 비슷해서 헷갈려요', '', '간판이 많은 곳에서는 남과 다른 색과 짧은 말이 더 잘 기억돼요.']];
+  [$t('멀리 배에서 보기'), $t('바다 위 배에서도 한눈에 찾았어요!'), $t('배에서 보니 간판이 콩알만 해요'), $t('글자는 ‘크게’, 그림은 ‘보통’ 이상으로!'), $t('멀리서 볼 간판일수록 글자와 그림이 커야 해요.')],
+  [$t('숲에서 눈에 띄기'), $t('숲 사이에서도 금방 보여요!'), $t('나무 색과 비슷해서 지나칠 뻔했어요'), $t('바탕을 초록·연두·밤색이 아닌 밝은 색으로 바꿔 봐요'), $t('둘레와 다른 색을 쓰면 눈이 먼저 그쪽으로 가요.')],
+  [$t('불빛 거리에서 돋보이기'), $t('번쩍이는 거리에서도 여기만 딱 보여요!'), $t('옆 간판이랑 비슷해서 헷갈려요'), '', $t('간판이 많은 곳에서는 남과 다른 색과 짧은 말이 더 잘 기억돼요.')]];
 const says = (k, r, d, kind, town, near) => {
-  if (k === 'bright') return ['글자 색', '글자가 또렷해서 바로 읽었어요!', '글자랑 바탕이 비슷해서 눈이 아파요', G.signLum(d.bg) > .35 ? '바탕이 밝으니 글자는 남색·밤색처럼 어두운 색이 좋아요' : '바탕이 어두우니 글자는 흰색·크림처럼 밝은 색이 좋아요', '바탕과 글자의 밝기가 많이 다를수록 멀리서도 읽혀요.'];
-  if (k === 'size') return ['글자 크기', '멀리서도 이름이 보여요!', '저기 뭐라고 쓰여 있는 거예요?', d.ts < 3 ? `글자를 ‘${SIZES[d.ts]}’로 키워 봐요` : '글자 색을 바꾸면 더 커 보여요', '손님은 걸으면서 보니까 이름이 가장 커야 해요.'];
-  if (k === 'pic') return ['가게 그림', `그림만 봐도 ${KIND[kind]}인 걸 알겠어요!`, d.pic < 0 ? '무엇을 파는 곳인지 모르겠어요' : '별 가게인가요? 별을 파나요?', '가게에서 파는 물건 그림을 골라 봐요', '글을 못 읽는 아이나 외국인도 그림은 바로 알아봐요.'];
-  if (k === 'lay') return ['그림과 글자 자리', '그림과 글자가 깔끔하게 놓였네요!', d.pic < 0 ? '글자만 있으니 조금 심심해요' : r.out > .08 ? '그림이 간판 밖으로 나갔어요' : '그림이 글자를 가렸어요', d.pic < 0 ? '그림을 하나 골라 글자 옆에 놓아 봐요' : r.out > .08 ? '그림을 판 안쪽으로 끌어 오거나 줄여 봐요' : '그림을 옆으로 끌어 글자와 떼어 봐요', '겹치지 않아야 그림도 이름도 다 보여요.'];
-  if (k === 'bal') return ['균형', '보기에 참 편안한 간판이에요!', r.full > .9 ? '너무 꽉 차서 답답해요' : '한쪽으로 쏠린 것 같아요', r.full > .9 ? '한마디를 빼거나 크기를 조금 줄여 봐요' : '그림과 글자를 합친 모습이 가운데 오게 옮겨 봐요', '둘레에 빈 자리가 조금 있어야 이름이 돋보여요.'];
-  const a = [...ASK[town]]; if (town === 3) { a[3] = r.same ? '옆 가게들과 다른 바탕색으로 바꿔 봐요' : '한마디를 짧게 하거나 빼 봐요'; if (!r.same) a[2] = '글이 많아서 다 읽기 전에 지나쳤어요'; } return a;
+  if (k === 'bright') return [$t('글자 색'), $t('글자가 또렷해서 바로 읽었어요!'), $t('글자랑 바탕이 비슷해서 눈이 아파요'), G.signLum(d.bg) > .35 ? $t('바탕이 밝으니 글자는 남색·밤색처럼 어두운 색이 좋아요') : $t('바탕이 어두우니 글자는 흰색·크림처럼 밝은 색이 좋아요'), $t('바탕과 글자의 밝기가 많이 다를수록 멀리서도 읽혀요.')];
+  if (k === 'size') return [$t('글자 크기'), $t('멀리서도 이름이 보여요!'), $t('저기 뭐라고 쓰여 있는 거예요?'), d.ts < 3 ? $t`글자를 ‘${SIZES[d.ts]}’로 키워 봐요` : $t('글자 색을 바꾸면 더 커 보여요'), $t('손님은 걸으면서 보니까 이름이 가장 커야 해요.')];
+  if (k === 'pic') return [$t('가게 그림'), $t`그림만 봐도 ${KIND[kind]}인 걸 알겠어요!`, d.pic < 0 ? $t('무엇을 파는 곳인지 모르겠어요') : $t('별 가게인가요? 별을 파나요?'), $t('가게에서 파는 물건 그림을 골라 봐요'), $t('글을 못 읽는 아이나 외국인도 그림은 바로 알아봐요.')];
+  if (k === 'lay') return [$t('그림과 글자 자리'), $t('그림과 글자가 깔끔하게 놓였네요!'), d.pic < 0 ? $t('글자만 있으니 조금 심심해요') : r.out > .08 ? $t('그림이 간판 밖으로 나갔어요') : $t('그림이 글자를 가렸어요'), d.pic < 0 ? $t('그림을 하나 골라 글자 옆에 놓아 봐요') : r.out > .08 ? $t('그림을 판 안쪽으로 끌어 오거나 줄여 봐요') : $t('그림을 옆으로 끌어 글자와 떼어 봐요'), $t('겹치지 않아야 그림도 이름도 다 보여요.')];
+  if (k === 'bal') return [$t('균형'), $t('보기에 참 편안한 간판이에요!'), r.full > .9 ? $t('너무 꽉 차서 답답해요') : $t('한쪽으로 쏠린 것 같아요'), r.full > .9 ? $t('한마디를 빼거나 크기를 조금 줄여 봐요') : $t('그림과 글자를 합친 모습이 가운데 오게 옮겨 봐요'), $t('둘레에 빈 자리가 조금 있어야 이름이 돋보여요.')];
+  const a = [...ASK[town]]; if (town === 3) { a[3] = r.same ? $t('옆 가게들과 다른 바탕색으로 바꿔 봐요') : $t('한마디를 짧게 하거나 빼 봐요'); if (!r.same) a[2] = $t('글이 많아서 다 읽기 전에 지나쳤어요'); } return a;
 };
 
 /* ── 거리 풍경 ── 가게는 가운데에 하나. 앞(+z)이 길이고, 손님은 옆에서 걸어온다. */
@@ -72,7 +72,7 @@ const TOWNS = {
     [-1, 1].forEach((q, i) => [0, 1].forEach(j => { const x = q * (6.9 + j * 6.6), c = ['#ff9fc0', '#8fb8ee', '#ffcf8a', '#a9e0c8'][i * 2 + j]; s.add(box(5.6, 5.6, 4, c, x, 2.8, -.3, .15), box(5.9, .4, 4.3, '#5a5296', x, 5.7, -.3, .08), box(3.4, 1.7, .14, G.windowMat, x, 1.3, 1.74, .06), rot(box(4.6, .14, 1, '#fffaf0', x, 2.4, 2.1, .04), .3)); }));
     for (const x of [-4.1, 4.1]) s.add(cyl(.07, .1, 3.6, '#4a4f7f', x, 1.8, 4), sph(.3, G.mat('#fff0b8', { emissive: '#ffd45e', emissiveIntensity: .9 }), x, 3.7, 4)); G.bake(s); g.scene.add(s);
     /* 옆 가게 간판 네 개가 번갈아 반짝인다. 색은 이번 판에 정해진다. */
-    const names = ['노래방', '분식집', '책방', '꽃집'], bulbs = []; [-1, 1].forEach((q, i) => [0, 1].forEach(j => { const n = near[(i + j) % near.length], dark = G.signLum(n) < .35, o = G.sign(names[i * 2 + j], { w: 4.2, h: 1.05, bg: COL[n][1], fg: dark ? '#ffffff' : '#3a3350', frame: '#4a4f7f' }); o.position.set(q * (6.9 + j * 6.6), 3.7, 2); g.scene.add(o); o.traverse(m => { if (m.material?.emissiveMap) bulbs.push(m.material); }); }));
+    const names = [$t('노래방'), $t('분식집'), $t('책방'), $t('꽃집')], bulbs = []; [-1, 1].forEach((q, i) => [0, 1].forEach(j => { const n = near[(i + j) % near.length], dark = G.signLum(n) < .35, o = G.sign(names[i * 2 + j], { w: 4.2, h: 1.05, bg: COL[n][1], fg: dark ? '#ffffff' : '#3a3350', frame: '#4a4f7f' }); o.position.set(q * (6.9 + j * 6.6), 3.7, 2); g.scene.add(o); o.traverse(m => { if (m.material?.emissiveMap) bulbs.push(m.material); }); }));
     return () => bulbs.forEach((m, i) => m.emissiveIntensity = .32 + Math.max(0, Math.sin(g.t * 3 + i * 1.6)) * .3);
   }
 };
@@ -92,10 +92,10 @@ const dress = () => { if (document.getElementById('signcss')) return; const e = 
 G.P.job_sign = arg => { const p = G.P[arg && G.P[arg] ? arg : 'star'](); p.scale.multiplyScalar(.5); p.position.set(-.18, .1, .16); return group(box(1.04, .62, .12, '#d9793f', 0, .08, 0, .06), box(.9, .48, .06, '#fff4d8', 0, .08, .05, .04), box(.3, .07, .04, '#5b4030', .23, .16, .09, .02), box(.22, .07, .04, '#5b4030', .19, .03, .09, .02), ...[-1, 1].map(s => cyl(.022, .022, .16, '#8a6a4a', s * .34, .46, 0)), box(.86, .06, .1, '#a8693f', 0, .53, 0, .03), at(rot(group(cyl(.045, .055, .5, '#ffcf45', 0, 0, 0), cyl(.07, .07, .1, '#c3cad6', 0, .28, 0), cone(.08, .2, '#ff6f7f', 0, .42, 0)), .1, 0, .75), .36, -.18, .22), p); };
 
 G.PLAY.sign = {
-  how: [['🎨', '색과 그림, 한마디를 골라요'], ['👆', '간판 위 그림과 글자를 끌어서 옮겨요'], ['🚶', '간판을 걸고 손님 말을 들은 뒤 고쳐요']],
-  keys: '끌기 · 숫자 1~5 탭 · 방향키로 옮기기 · 스페이스 그림↔글자 · 엔터 걸기', tip: '바탕이 밝으면 글자는 어둡게, 바탕이 어두우면 글자는 밝게 하면 잘 읽혀요.',
+  how: [['🎨', $t('색과 그림, 한마디를 골라요')], ['👆', $t('간판 위 그림과 글자를 끌어서 옮겨요')], ['🚶', $t('간판을 걸고 손님 말을 들은 뒤 고쳐요')]],
+  keys: $t('끌기 · 숫자 1~5 탭 · 방향키로 옮기기 · 스페이스 그림↔글자 · 엔터 걸기'), tip: $t('바탕이 밝으면 글자는 어둡게, 바탕이 어두우면 글자는 밝게 하면 잘 읽혀요.'),
   time: 0,
-  learn: [['가독성', '글을 쉽게 읽을 수 있는 정도예요.'], ['가독성', '멀리서도 글을 쉽게 읽을 수 있는 정도예요. 글자가 크고 바탕과 밝기가 다를수록 좋아져요.'], ['첫인상', '손님이 가게를 처음 보고 드는 느낌이에요. 몇 초 만에 정해지고 오래 남아서, 간판이 큰 몫을 해요.'], ['브랜드', '이름·색·그림처럼 손님이 우리 가게를 떠올리게 하는 모습이에요. 늘 같은 모습을 지켜야 오래 기억돼요.']],
+  learn: [[$t('가독성'), $t('글을 쉽게 읽을 수 있는 정도예요.')], [$t('가독성'), $t('멀리서도 글을 쉽게 읽을 수 있는 정도예요. 글자가 크고 바탕과 밝기가 다를수록 좋아져요.')], [$t('첫인상'), $t('손님이 가게를 처음 보고 드는 느낌이에요. 몇 초 만에 정해지고 오래 남아서, 간판이 큰 몫을 해요.')], [$t('브랜드'), $t('이름·색·그림처럼 손님이 우리 가게를 떠올리게 하는 모습이에요. 늘 같은 모습을 지켜야 오래 기억돼요.')]],
   setup(g) {
     dress(); const T = clamp(g.meta.town || 1, 1, 3), own = (g.ctx?.shops || []).filter(b => b && Number.isInteger(b.id)), jobId = g.ctx?.shop ?? g.meta.shop, list = own.length ? [...own].sort((a, b) => (b.id === jobId) - (a.id === jobId)) : [{ id: jobId, name: Boss.stores[jobId].name, kind: g.meta.kind, sign: null }];
     /* 옆 가게 색: 처음 간판의 바탕과 비슷한 색을 하나 넣어, 별빛 마을에서는 꼭 색을 생각하게 한다. */
@@ -121,12 +121,12 @@ G.PLAY.sign = {
     const look = (name, dur = .7) => { const to = aim(name), from = pose; view = name; const set = k => { pose = { p: to.p.map((v, i) => lerp(from ? from.p[i] : v, v, k)), l: to.l.map((v, i) => lerp(from ? from.l[i] : v, v, k)) }; g.view(...pose.p, ...pose.l, .01); }; const id = ++moved; if (!from || !dur) return set(1); G.tween(dur, k => { if (id === moved) set(k); }, 'inout'); };
 
     /* ── 조작 판 ── */
-    const TABS = ['바탕', '글자', '그림', '한마디', '테두리'], swatch = k => `<div class="signcol" role="group">${COL.map(([n, c], i) => `<button style="background:${c}" class="${d[k] === i ? 'on' : ''}" data-set="${k}" data-v="${i}" aria-label="${TABS[tab]} ${n}" aria-pressed="${d[k] === i}"></button>`).join('')}</div>`;
+    const TABS = [$t('바탕'), $t('글자'), $t('그림'), $t('한마디'), $t('테두리')], swatch = k => `<div class="signcol" role="group">${COL.map(([n, c], i) => `<button style="background:${c}" class="${d[k] === i ? 'on' : ''}" data-set="${k}" data-v="${i}" aria-label="${TABS[tab]} ${n}" aria-pressed="${d[k] === i}"></button>`).join('')}</div>`;
     const thumb = i => G.snap('signpic' + G.SIGN_PICS[shop.kind][i], () => { const p = G.prop(G.SIGN_PICS[shop.kind][i]); p.position.y = 1; return group(p); }, { y: 1, h: 1.05, dist: 2.5, yaw: 0, size: 120 }), sizes = (k, name) => `<div class="signrow"><span>${name}</span>${SIZES.map((s, i) => `<button class="btn ${d[k] === i + 1 ? 'on' : ''}" data-set="${k}" data-v="${i + 1}" aria-pressed="${d[k] === i + 1}">${s}</button>`).join('')}</div>`;
     let part = 'fg'; /* 글자·그림 탭은 ‘색/모양’과 ‘크기’를 번갈아 보여 준다 */
     const panel = () => {
-      const body = tab === 0 ? swatch('bg') : tab === 4 ? swatch('frame') : tab === 1 ? part === 'size' ? sizes('ts', '크기') : swatch('fg') : tab === 2 ? part === 'size' ? sizes('ps', '크기') : `<div class="signpics">${G.SIGN_PICS[shop.kind].map((n, i) => `<button class="${d.pic === i ? 'on' : ''}" data-set="pic" data-v="${i}" aria-label="그림 ${i + 1}" aria-pressed="${d.pic === i}"><img src="${thumb(i)}" alt=""></button>`).join('')}<button class="${d.pic < 0 ? 'on' : ''}" data-set="pic" data-v="-1">없음</button></div>` : `<div class="signsub">${G.SIGN_SUBS[shop.kind].map((t, i) => `<button class="btn ${d.sub === i ? 'on' : ''}" data-set="sub" data-v="${i}" aria-pressed="${d.sub === i}">${t || '쓰지 않기'}</button>`).join('')}</div>`;
-      const el = g.controls(`<div class="lpanel signp"><div class="signtabs">${TABS.map((t, i) => `<button class="btn ${tab === i ? 'on' : ''}" data-tab="${i}" aria-pressed="${tab === i}">${t}</button>`).join('')}</div><div class="signbox">${body}</div><div class="signgo">${tab === 1 || tab === 2 ? `<button class="btn" data-do="size">${part === 'size' ? tab === 1 ? '🎨 글자색' : '🖼️ 모양' : '↔️ 크기'}</button>` : ''}<button class="btn primary" data-do="hang">🔨 간판 걸기</button></div></div>`, 'choices lside');
+      const body = tab === 0 ? swatch('bg') : tab === 4 ? swatch('frame') : tab === 1 ? part === 'size' ? sizes('ts', $t('크기')) : swatch('fg') : tab === 2 ? part === 'size' ? sizes('ps', $t('크기')) : `<div class="signpics">${G.SIGN_PICS[shop.kind].map((n, i) => `<button class="${d.pic === i ? 'on' : ''}" data-set="pic" data-v="${i}" aria-label="${$t`그림 ${i + 1}`}" aria-pressed="${d.pic === i}"><img src="${thumb(i)}" alt=""></button>`).join('')}<button class="${d.pic < 0 ? 'on' : ''}" data-set="pic" data-v="-1">${$t('없음')}</button></div>` : `<div class="signsub">${G.SIGN_SUBS[shop.kind].map((t, i) => `<button class="btn ${d.sub === i ? 'on' : ''}" data-set="sub" data-v="${i}" aria-pressed="${d.sub === i}">${t || $t('쓰지 않기')}</button>`).join('')}</div>`;
+      const el = g.controls(`<div class="lpanel signp"><div class="signtabs">${TABS.map((t, i) => `<button class="btn ${tab === i ? 'on' : ''}" data-tab="${i}" aria-pressed="${tab === i}">${t}</button>`).join('')}</div><div class="signbox">${body}</div><div class="signgo">${tab === 1 || tab === 2 ? `<button class="btn" data-do="size">${part === 'size' ? tab === 1 ? $t('🎨 글자색') : $t('🖼️ 모양') : $t('↔️ 크기')}</button>` : ''}<button class="btn primary" data-do="hang">${$t('🔨 간판 걸기')}</button></div></div>`, 'choices lside');
       el.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => setTab(+b.dataset.tab)); el.querySelectorAll('[data-set]').forEach(b => b.onclick = () => set(b.dataset.set, +b.dataset.v)); el.querySelectorAll('[data-do]').forEach(b => b.onclick = () => b.dataset.do === 'hang' ? hang() : size());
     };
     const size = () => { if (state !== 'edit') return; part = part === 'size' ? 'fg' : 'size'; G.sfx('tap'); panel(); };
@@ -134,11 +134,11 @@ G.PLAY.sign = {
     /* 그림을 처음 고르면 글자와 겹치지 않는 왼쪽에 놓고 글자를 조금 비켜 준다. */
     const set = (k, v) => { if (state !== 'edit' || d[k] === v) return; const was = d.pic; d[k] = v; if (k === 'pic') { hold = v < 0 ? 'text' : 'pic'; if (was < 0 && v >= 0) nest(); } G.sfx(k === 'pic' || k === 'sub' ? 'stamp' : 'tap'); paint(); G.tween(.22, q => board.scale.setScalar(1 + Math.sin(q * 3.14) * .035), 'lin'); panel(); };
     const nest = () => { const e = picSize(shop.kind, d.pic), s = [.62, .85, 1.12][d.ps - 1] * RATIO, w = (e[1] - e[0]) * s; d.px = .02 - e[0] * s; d.py = .5; const L = G.signLayout(shop.name, shop.kind, d), x0 = Math.min(...L.text.map(t => t[0])); if (x0 < w + .04) place('text', L.x + w + .04 - x0, L.y); };
-    const REQ = [null, '⛵ “바다 위 <b>배에서도</b> 보였으면 해요!”', '🌲 “<b>숲속에서도</b> 눈에 확 띄면 좋겠어요!”', `🌃 “옆집과 <b>다른 색</b>, <b>짧은 말</b>이 좋아요!”`];
-    const edit = () => { state = 'edit'; clear(); panel(); g.say(`${REQ[T]}<br>그림과 글자를 끌어 옮겨요`); frame(); look('edit'); };
+    const REQ = [null, $t('⛵ “바다 위 <b>배에서도</b> 보였으면 해요!”'), $t('🌲 “<b>숲속에서도</b> 눈에 확 띄면 좋겠어요!”'), $t('🌃 “옆집과 <b>다른 색</b>, <b>짧은 말</b>이 좋아요!”')];
+    const edit = () => { state = 'edit'; clear(); panel(); g.say($t`${REQ[T]}<br>그림과 글자를 끌어 옮겨요`); frame(); look('edit'); };
 
     /* ── 가게 고르기 ── */
-    const choose = () => { state = 'shop'; const el = g.controls(`<div class="lpanel signp"><div class="signshops">${list.map((b, i) => `<button class="btn ${b === shop ? 'on' : ''}" data-shop="${i}" aria-pressed="${b === shop}">${b.name}</button>`).join('')}</div><div class="signgo"><button class="btn primary" data-do="ok">이 가게 꾸미기</button></div></div>`, 'choices lside'); el.querySelectorAll('[data-shop]').forEach(b => b.onclick = () => pickShop(+b.dataset.shop)); el.querySelector('[data-do]').onclick = () => { if (state !== 'shop') return; G.sfx('open'); edit(); }; g.say('어느 가게의 간판을 꾸밀까요?<br>다 꾸미면 <b>진짜 간판</b>이 바뀌어요'); };
+    const choose = () => { state = 'shop'; const el = g.controls(`<div class="lpanel signp"><div class="signshops">${list.map((b, i) => `<button class="btn ${b === shop ? 'on' : ''}" data-shop="${i}" aria-pressed="${b === shop}">${b.name}</button>`).join('')}</div><div class="signgo"><button class="btn primary" data-do="ok">${$t('이 가게 꾸미기')}</button></div></div>`, 'choices lside'); el.querySelectorAll('[data-shop]').forEach(b => b.onclick = () => pickShop(+b.dataset.shop)); el.querySelector('[data-do]').onclick = () => { if (state !== 'shop') return; G.sfx('open'); edit(); }; g.say($t('어느 가게의 간판을 꾸밀까요?<br>다 꾸미면 <b>진짜 간판</b>이 바뀌어요')); };
     const pickShop = i => { if (state !== 'shop' || !list[i] || list[i] === shop) return; take(list[i]); G.sfx('tap'); build(); choose(); };
 
     /* ── 걸고 반응 보기 ── */
@@ -147,7 +147,7 @@ G.PLAY.sign = {
     const judge = () => ({ ...G.signJudge(shop.name, shop.kind, d, T, near), old: JSON.stringify(d) === start }), point = r => { const p = .2 + .9 * r.total ** 2.6; return r.old ? Math.min(p, .5) : p; };
     const hang = () => {
       if (state !== 'edit') return; drag = null; tries++; judged = judge(); state = 'walk'; frame(); clear(); order = ['ask', 'size', 'bright', 'pic', judged.lay <= judged.bal ? 'lay' : 'bal']; at_ = -1; wait = 1; fast = false; G.sfx('thud'); g.shake(.05); G.tween(.5, k => spot.rotation.z = (1 - k) * .06 * Math.sin(k * 22), 'lin', () => spot.rotation.z = 0);
-      g.controls('<div class="signgo" style="width:auto"><button class="btn" data-do="skip" style="flex:none;padding:5px 22px">⏩ 바로 결과 보기</button></div>', 'choices').querySelector('button').onclick = () => { if (state === 'walk') result(); }; g.say('간판을 걸었어요!<br>먼 곳에서부터 손님이 걸어와요'); look('far', .9);
+      g.controls(`<div class="signgo" style="width:auto"><button class="btn" data-do="skip" style="flex:none;padding:5px 22px">${$t('⏩ 바로 결과 보기')}</button></div>`, 'choices').querySelector('button').onclick = () => { if (state === 'walk') result(); }; g.say($t('간판을 걸었어요!<br>먼 곳에서부터 손님이 걸어와요')); look('far', .9);
       const room = g.portrait ? 1.15 : 1.55; order.forEach((k, i) => { const c = G.randomGuest(); c.root.scale.setScalar(.8); c.root.position.set(13 + i * 1.3, 0, LANE); c.root.rotation.y = -1.57; c.x = (i - 2) * room; c.go = false; g.scene.add(c.root); guests.push(c); });
     };
     const react = () => {
@@ -156,17 +156,17 @@ G.PLAY.sign = {
     const result = () => {
       state = 'result'; const p = point(judged), prev = best; seen = { d: { ...d }, p, r: judged }; if (!best || p > best.p) best = seen; const [k, loss] = weak(judged), t = says(k, judged, d, shop.kind, T, near), left = MAXTRY - tries;
       guests.forEach((c, i) => { c.go = true; c.root.position.x = c.x; c.root.rotation.y = 0; c.act(p >= .8 ? 'cheer' : 'think', 1.6); }); g.boss.act(p >= .8 ? 'cheer' : 'think', 2); if (p >= .8) { G.sfx('great'); g.fx.burst(0, 4.6, 3.6, ['#ffcf45', '#ff8f7a', '#7fd1c0', '#fff'], 34, 4.5); }
-      g.say(judged.old ? '🤔 “늘 보던 간판이네요.”<br>💡 색이나 그림을 하나라도 바꿔 봐요' : loss > .025 ? `💡 <b>${t[3]}</b>` : '🌟 <b>누구나 한눈에 알아보는 간판이에요!</b>');
-      const el = g.controls(`<div class="lpanel signp"><div class="signmarks">${KEYS.map(k => { const r = judged[k]; return `<span class="${r >= .7 ? 'ok' : 'no'}">${r >= .7 ? '💗' : r >= .4 ? '🔺' : '💧'} ${k === 'ask' ? '손님 부탁' : says(k, judged, d, shop.kind, T, near)[0].replace('그림과 글자 자리', '자리 잡기')}</span>`; }).join('')}</div><div class="signgo">${left > 0 ? `<button class="btn" data-do="more">✏️ 고치기 (${left}번)</button>` : best.p > p + .01 ? '<button class="btn" data-do="back">↩️ 더 좋던 간판</button>' : ''}<button class="btn primary" data-do="fix">이 간판으로 정하기</button></div>${left > 0 && best.p > p + .01 ? '<div class="signgo"><button class="btn" data-do="back">↩️ 더 좋던 간판으로 되돌리기</button></div>' : ''}</div>`, 'choices lside');
+      g.say(judged.old ? $t('🤔 “늘 보던 간판이네요.”<br>💡 색이나 그림을 하나라도 바꿔 봐요') : loss > .025 ? `💡 <b>${t[3]}</b>` : $t('🌟 <b>누구나 한눈에 알아보는 간판이에요!</b>'));
+      const el = g.controls(`<div class="lpanel signp"><div class="signmarks">${KEYS.map(k => { const r = judged[k]; return `<span class="${r >= .7 ? 'ok' : 'no'}">${r >= .7 ? '💗' : r >= .4 ? '🔺' : '💧'} ${k === 'ask' ? $t('손님 부탁') : says(k, judged, d, shop.kind, T, near)[0].replace($t('그림과 글자 자리'), $t('자리 잡기'))}</span>`; }).join('')}</div><div class="signgo">${left > 0 ? `<button class="btn" data-do="more">${$t`✏️ 고치기 (${left}번)`}</button>` : best.p > p + .01 ? `<button class="btn" data-do="back">${$t('↩️ 더 좋던 간판')}</button>` : ''}<button class="btn primary" data-do="fix">${$t('이 간판으로 정하기')}</button></div>${left > 0 && best.p > p + .01 ? `<div class="signgo"><button class="btn" data-do="back">${$t('↩️ 더 좋던 간판으로 되돌리기')}</button></div>` : ''}</div>`, 'choices lside');
       el.querySelectorAll('[data-do]').forEach(b => b.onclick = () => ACT[b.dataset.do]()); look('shop');
-      if (prev && prev !== seen && Math.abs(p - prev.p) > .01) g.float(p > prev.p ? '지난번보다 좋아졌어요!' : '지난번이 더 잘 보였어요', 0, 2.2, 4, p > prev.p ? 'good' : 'bad');
+      if (prev && prev !== seen && Math.abs(p - prev.p) > .01) g.float(p > prev.p ? $t('지난번보다 좋아졌어요!') : $t('지난번이 더 잘 보였어요'), 0, 2.2, 4, p > prev.p ? 'good' : 'bad');
     };
     const ACT = {
       more() { if (state !== 'result' || tries >= MAXTRY) return; G.sfx('open'); edit(); },
       back() { if (state !== 'result') return; d = { ...best.d }; judged = best.r; seen = best; G.sfx('paper'); paint(); result2(); },
-      fix() { if (state !== 'result') return; state = 'end'; g.boss.act('cheer', 2); G.sfx('stamp'); g.say(`🎉 <b>${shop.name}</b>의 새 간판이에요!<br>마을에 가면 이 간판이 걸려 있어요`); g.fx.burst(0, 4.6, 3.6, ['#ffcf45', '#ff8f7a', '#7fd1c0', '#fff'], 40, 5); g.finish(); }
+      fix() { if (state !== 'result') return; state = 'end'; g.boss.act('cheer', 2); G.sfx('stamp'); g.say($t`🎉 <b>${shop.name}</b>의 새 간판이에요!<br>마을에 가면 이 간판이 걸려 있어요`); g.fx.burst(0, 4.6, 3.6, ['#ffcf45', '#ff8f7a', '#7fd1c0', '#fff'], 40, 5); g.finish(); }
     };
-    const result2 = () => { const n = tries; result(); tries = n; g.say('더 좋았던 간판을 다시 걸었어요'); };
+    const result2 = () => { const n = tries; result(); tries = n; g.say($t('더 좋았던 간판을 다시 걸었어요')); };
 
     /* ── 끌기 ── 간판을 품은 넓은 판에서 자리를 재므로 손가락이 밖으로 나가도 따라온다. 가운데에서는 살짝 붙는다. */
     const spotOf = p => { const uv = g.hitUV(p, pad); return uv ? [(uv.x - .5) * 40 / W + .5, .5 - (uv.y - .5) * 24 / (W * RATIO)] : null; }, snap = v => Math.abs(v - .5) < .022 ? .5 : v, inside = (b, q, m) => b && q[0] > b[0] - m && q[0] < b[1] + m && q[1] > b[2] - m * 4 && q[1] < b[3] + m * 4;
@@ -186,8 +186,8 @@ G.PLAY.sign = {
         if (k === 'Enter') return state === 'shop' ? (G.sfx('open'), edit()) : state === 'edit' ? hang() : state === 'walk' ? result() : ACT.fix(); if (state === 'shop') { const n = list.length, i = list.indexOf(shop); if (k === 'ArrowLeft') pickShop((i + n - 1) % n); if (k === 'ArrowRight') pickShop((i + 1) % n); return; } if (state === 'result') { if (k === 'Backspace') ACT.more(); return; }
         if (state !== 'edit') return; if (/^[1-5]$/.test(k)) return setTab(+k - 1); if (k === ' ') { hold = hold === 'pic' || d.pic < 0 ? 'text' : 'pic'; G.sfx('tap'); return frame(); } const m = { ArrowLeft: [-.02, 0], ArrowRight: [.02, 0], ArrowUp: [0, -.06], ArrowDown: [0, .06] }[k]; if (m) { const L = G.signLayout(shop.name, shop.kind, d); hold === 'pic' ? place('pic', d.px + m[0] * 1.2, d.py + m[1]) : place('text', L.x + m[0] * 1.2, L.y + m[1]); }
       },
-      perf: () => seen ? seen.p : .22, status: () => state === 'shop' ? '🏠 가게 고르기' : `🪧 ${shop.name}`, detail: () => `${shop.name} 새 간판 · 손님 칭찬 ${seen ? KEYS.filter(k => seen.r[k] >= .7).length : 0}/6`,
-      notes: () => { if (!seen) return []; const r = seen.r, use = seen.d, row = k => { const t = says(k, r, use, shop.kind, T, near), ok = r[k] >= .7; return { ok, t: `<b>${t[0]}</b> · “${ok ? t[1] : t[2]}”`, y: ok ? t[4] : `${t[4]} 다음에는: ${t[3]}.` }; }, rank = KEYS.filter(k => k !== 'ask').sort((a, b) => (1 - r[b]) * WEIGHT[b] - (1 - r[a]) * WEIGHT[a]); const good = rank.filter(k => r[k] >= .7).slice(0, 2), sad = rank.filter(k => r[k] < .7).slice(0, 2); return [row('ask'), ...sad.map(row), ...good.map(row)].slice(0, 4); },
+      perf: () => seen ? seen.p : .22, status: () => state === 'shop' ? $t('🏠 가게 고르기') : `🪧 ${shop.name}`, detail: () => $t`${shop.name} 새 간판 · 손님 칭찬 ${seen ? KEYS.filter(k => seen.r[k] >= .7).length : 0}/6`,
+      notes: () => { if (!seen) return []; const r = seen.r, use = seen.d, row = k => { const t = says(k, r, use, shop.kind, T, near), ok = r[k] >= .7; return { ok, t: `<b>${t[0]}</b> · “${ok ? t[1] : t[2]}”`, y: ok ? t[4] : $t`${t[4]} 다음에는: ${t[3]}.` }; }, rank = KEYS.filter(k => k !== 'ask').sort((a, b) => (1 - r[b]) * WEIGHT[b] - (1 - r[a]) * WEIGHT[a]); const good = rank.filter(k => r[k] >= .7).slice(0, 2), sad = rank.filter(k => r[k] < .7).slice(0, 2); return [row('ask'), ...sad.map(row), ...good.map(row)].slice(0, 4); },
       result: () => ({ sign: { shop: shop.id, design: { ...d } } }),
       bot() {
         if (state === 'shop') return edit(); if (state === 'result') return ACT.fix(); if (state !== 'edit' || dirty) return;

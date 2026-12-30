@@ -12,7 +12,7 @@ const TOWN = [null,
   { w: 7, h: 5, n: [6, 7, 7, 8, 8], goal: 1.9, extra: 1, zone: 3 }];
 const ONE = 3000; /* 꽉 채웠을 때 한 칸에 드는 배송비(원). 트럭 한 대 값 = 칸 수 × ONE */
 const FULL = 3; /* 꽉 찬 트럭을 이만큼 보내거나 위 막대가 끝까지 차면 시간이 남아도 끝난다 */
-const won = n => Math.round(n).toLocaleString('ko-KR') + '원';
+const won = n => $t.small(Math.round(n));
 /* 트럭 한 대는 몇 칸을 실어도 같은 돈이 든다. 반만 채우면 남는 것이 없고, 100%가 확실히 가장 좋다. */
 const worth = f => f >= 1 ? 1 : Math.max(0, f - .5) * 1.1;
 
@@ -94,9 +94,9 @@ const css = () => { if (document.getElementById('truck-style')) return; const s 
 @media(max-height:520px) and (min-aspect-ratio:1/1){.truck-load{display:inline-flex}.truck-load b{font-size:24px;min-width:62px}.truck-load i{width:110px;height:12px}.truck-load+small{margin-left:10px}}.truck-load+small{font-size:16px}`; document.head.append(s); };
 
 G.PLAY.truck = {
-  how: [['📦', '상자를 끌어다 트럭 칸에 넣어요. 톡 누르면 돌아가요'], ['💯', '빈틈없이 100%를 채우면 트럭이 바로 출발해요'], ['🏁', `꽉 찬 트럭 ${FULL}대를 보내면 시간이 남아도 바로 끝나요`]],
-  keys: '끌어서 넣기 · 톡 눌러 돌리기 · 키보드는 ← → 고르기, 스페이스 들기·놓기, R 돌리기', tip: '큰 상자를 구석부터 넣고 작은 상자로 틈을 메워 봐요. 정 안 맞으면 ‘출고하기’로 먼저 보내도 돼요.', time: 45,
-  learn: [null, ['적재율', '트럭 짐칸 가운데 물건이 찬 만큼을 말해요. 적재율이 높으면 같은 기름값으로 더 많이 보낼 수 있어요.'], ['물류비', '물건을 옮기고 보관하는 데 드는 돈이에요. 꽉 찬 트럭 한 대가 반만 찬 트럭 두 대보다 훨씬 싸요.'], ['규모의 경제', '한 번에 많이 만들거나 옮길수록 하나에 드는 돈이 줄어드는 거예요. 트럭 값은 같으니 가득 실을수록 한 칸 값이 내려가요.']],
+  how: [['📦', $t('상자를 끌어다 트럭 칸에 넣어요. 톡 누르면 돌아가요')], ['💯', $t('빈틈없이 100%를 채우면 트럭이 바로 출발해요')], ['🏁', $t`꽉 찬 트럭 ${FULL}대를 보내면 시간이 남아도 바로 끝나요`]],
+  keys: $t('끌어서 넣기 · 톡 눌러 돌리기 · 키보드는 ← → 고르기, 스페이스 들기·놓기, R 돌리기'), tip: $t('큰 상자를 구석부터 넣고 작은 상자로 틈을 메워 봐요. 정 안 맞으면 ‘출고하기’로 먼저 보내도 돼요.'), time: 45,
+  learn: [null, [$t('적재율'), $t('트럭 짐칸 가운데 물건이 찬 만큼을 말해요. 적재율이 높으면 같은 기름값으로 더 많이 보낼 수 있어요.')], [$t('물류비'), $t('물건을 옮기고 보관하는 데 드는 돈이에요. 꽉 찬 트럭 한 대가 반만 찬 트럭 두 대보다 훨씬 싸요.')], [$t('규모의 경제'), $t('한 번에 많이 만들거나 옮길수록 하나에 드는 돈이 줄어드는 거예요. 트럭 값은 같으니 가득 실을수록 한 칸 값이 내려가요.')]],
   setup(g) {
     css(); const T = clamp(g.meta.town || 1, 1, 3), o = TOWN[T], { w: W, h: H } = o, all = W * H, touch = matchMedia('(pointer: coarse)').matches, trips = [];
     let rig = null, pieces = [], held = null, press = null, sel = null, kb = null, phase = 'come', no = 0, bx = 0, bz = 0, tray = null, size = '', scale = 1, fingers = 0, msg = '', shown = '', wait = 0, spins = 0, wrongs = 0, heavyWrong = 0, cheer = 0, left = 0;
@@ -139,14 +139,14 @@ G.PLAY.truck = {
 
     const filled = () => pieces.reduce((a, p) => a + (p.on ? p.w * p.h : 0), 0), rate = () => filled() / all;
     /* 그 자리에 놓을 수 있으면 '', 아니면 까닭 */
-    const clash = (p, c, r, w = p.w, h = p.h) => { if (c < 0 || r < 0 || c + w > W || r + h > H) return '짐칸 밖이에요'; if (pieces.some(q => q !== p && q.on && c < q.on.c + q.w && q.on.c < c + w && r < q.on.r + q.h && q.on.r < r + h)) return '다른 상자와 겹쳐요'; return p.heavy && c + w > o.zone ? '무거운 상자는 앞쪽 빨간 칸에!' : ''; };
+    const clash = (p, c, r, w = p.w, h = p.h) => { if (c < 0 || r < 0 || c + w > W || r + h > H) return $t('짐칸 밖이에요'); if (pieces.some(q => q !== p && q.on && c < q.on.c + q.w && q.on.c < c + w && r < q.on.r + q.h && q.on.r < r + h)) return $t('다른 상자와 겹쳐요'); return p.heavy && c + w > o.zone ? $t('무거운 상자는 앞쪽 빨간 칸에!') : ''; };
     /* 든 상자에서 가장 가까운 칸을 찾는다. 조금 비껴도 들어갈 자리가 있으면 붙여 준다. */
     const snap = p => { const cf = p.x - bx + W / 2 - p.w / 2, rf = p.z - bz + H / 2 - p.h / 2; if (cf < -1.1 || rf < -1.1 || cf + p.w > W + 1.1 || rf + p.h > H + 1.1) return null; let best = null;
       for (let c = Math.floor(cf) - 1; c <= cf + 2; c++) for (let r = Math.floor(rf) - 1; r <= rf + 2; r++) { const d = Math.hypot(c - cf, r - rf); if (d < 1.05 && (!best || d < best.d) && !clash(p, c, r)) best = { c, r, d, why: '' }; } if (best) return best;
       const c = clamp(Math.round(cf), 0, W - p.w), r = clamp(Math.round(rf), 0, H - p.h); return p.w > W || p.h > H ? null : { c, r, why: clash(p, c, r) }; };
 
-    const say = () => { const f = Math.round(rate() * 100), left = all - filled(), t = msg || (no === 1 && !filled() ? T === 1 ? '상자를 끌어 트럭 칸을 채워요. 톡 누르면 돌아가요' : T === 2 ? '상자가 하나 남아요. 꼭 맞는 것만 골라 실어요' : '빨간 상자는 무거워요. 앞쪽 빨간 칸에 실어요' : left ? `빈칸 ${left}개를 더 채워요` : '꽉 찼어요!'), html = `<span class="truck-load"><b class="${f >= 100 ? 'full' : ''}">${f}%</b><i><u style="width:${f}%"></u></i></span><small>${t}</small>`; if (html !== shown) g.say(shown = html); };
-    const live = () => G.game?.state === 'play', ctl = () => { const e = g.controls('<button class="btn" data-r>🔄 돌리기</button><button class="btn primary" data-go>🚚 출고하기</button>', 'truck-ctl' + (G.lowWide() ? ' low' : ''));
+    const say = () => { const f = Math.round(rate() * 100), left = all - filled(), t = msg || (no === 1 && !filled() ? T === 1 ? $t('상자를 끌어 트럭 칸을 채워요. 톡 누르면 돌아가요') : T === 2 ? $t('상자가 하나 남아요. 꼭 맞는 것만 골라 실어요') : $t('빨간 상자는 무거워요. 앞쪽 빨간 칸에 실어요') : left ? $t`빈칸 ${left}개를 더 채워요` : $t('꽉 찼어요!')), html = `<span class="truck-load"><b class="${f >= 100 ? 'full' : ''}">${f}%</b><i><u style="width:${f}%"></u></i></span><small>${t}</small>`; if (html !== shown) g.say(shown = html); };
+    const live = () => G.game?.state === 'play', ctl = () => { const e = g.controls(`<button class="btn" data-r>${$t('🔄 돌리기')}</button><button class="btn primary" data-go>${$t('🚚 출고하기')}</button>`, 'truck-ctl' + (G.lowWide() ? ' low' : ''));
       /* 한 손가락으로 상자를 든 채 다른 손가락으로도 돌릴 수 있게 누르는 순간 돈다 */
       let by = 0; e.querySelector('[data-r]').onpointerdown = () => { if (live()) { by = g.t; spin(); } }; e.querySelector('[data-r]').onclick = () => { if (g.t - by > .6) spin(); by = -9; }; e.querySelector('[data-go]').onclick = () => send(); };
 
@@ -160,20 +160,20 @@ G.PLAY.truck = {
       let top = 0, order = pieces; for (let i = 0; i < 80; i++) { pieces = i ? G.shuffle(pieces) : [...pieces].sort((a, b) => b.h - a.h); pack(); if (scale > top + .001) { top = scale; order = pieces; } } pieces = order; pack(); pieces.forEach(p => { p.x = p.hx; p.z = p.hz; p.root.position.set(p.x, 0, p.z); p.root.scale.setScalar(.01); }); sel = held = press = kb = null; };
     /* 출고: 꽉 차면 저절로, 아니면 단추로 */
     const sent = () => .2 + .8 * trips.reduce((a, t) => a + worth(t.f), 0) / o.goal, fulls = () => trips.filter(t => t.f >= 1).length, done = () => fulls() >= FULL || sent() >= 1.15;
-    const send = () => { if (phase !== 'load' || held) return; const f = rate(), n = filled(); if (!n) { G.sfx('bad'); return g.float('빈 트럭은 보낼 수 없어요', bx, .5, bz, 'bad'); }
+    const send = () => { if (phase !== 'load' || held) return; const f = rate(), n = filled(); if (!n) { G.sfx('bad'); return g.float($t('빈 트럭은 보낼 수 없어요'), bx, .5, bz, 'bad'); }
       phase = 'go'; const cost = all * ONE, full = n === all, r0 = rig, old = pieces; trips.push({ f, n, boxes: old.filter(p => p.on).length, cost: cost / n, heavy: old.some(p => p.on && p.heavy) }); sel = null; press = null;
-      msg = `트럭 값 ${won(cost)} ÷ ${n}칸 = 한 칸에 ${won(cost / n)}`; wait = 2.4;
-      if (full) { g.hit('100% 가득!', bx, .8, bz); G.sfx('great'); for (const x of [-W / 3, 0, W / 3]) g.fx.burst(bx + x, .8, bz, ['#ffcf45', '#fff', '#ff8f7a', '#6fc3a5'], 16, 4.5); g.boss.act('cheer', 1.6); g.boss.mood('happy', 2); } else { g.combo = 0; G.sfx('door'); g.float(`${Math.round(f * 100)}%로 출발`, bx, .8, bz, f >= .85 ? '' : 'bad'); g.boss.act(f >= .85 ? 'wave' : 'think', 1.4); }
+      msg = $t`트럭 값 ${won(cost)} ÷ ${n}칸 = 한 칸에 ${won(cost / n)}`; wait = 2.4;
+      if (full) { g.hit($t('100% 가득!'), bx, .8, bz); G.sfx('great'); for (const x of [-W / 3, 0, W / 3]) g.fx.burst(bx + x, .8, bz, ['#ffcf45', '#fff', '#ff8f7a', '#6fc3a5'], 16, 4.5); g.boss.act('cheer', 1.6); g.boss.mood('happy', 2); } else { g.combo = 0; G.sfx('door'); g.float($t`${Math.round(f * 100)}%로 출발`, bx, .8, bz, f >= .85 ? '' : 'bad'); g.boss.act(f >= .85 ? 'wave' : 'think', 1.4); }
       old.forEach(p => { if (p.on) { p.gone = true; r0.attach(p.root); p.root.position.y = 0; p.root.scale.setScalar(1); p.root.rotation.y = p.turn * Math.PI / 2; } else G.tween(.25, k => p.root.scale.setScalar(Math.max(.001, scale * (1 - k))), 'out', () => { g.scene.remove(p.root); G.dispose(p.root); }); }); pieces = []; const doors = r0.userData.doors; G.tween(.2, k => doors.forEach(d => d.rotation.y = d.userData.s * -4.71 * (1 - k)), 'out');
-      G.tween(full ? .32 : .15, k => { if (full) r0.position.y = Math.sin(k * Math.PI * 2) * .12; }, 'lin', () => { G.tween(.55, k => r0.position.x = bx - 26 * k * k, 'lin', () => { g.scene.remove(r0); G.dispose(r0); }); if (done()) { left = Math.ceil(g.left); msg = '목표를 모두 채웠어요!'; wait = 9; G.tween(.45, () => 0, 'lin', () => g.finish()); } else G.tween(.22, () => 0, 'lin', come); }); };
+      G.tween(full ? .32 : .15, k => { if (full) r0.position.y = Math.sin(k * Math.PI * 2) * .12; }, 'lin', () => { G.tween(.55, k => r0.position.x = bx - 26 * k * k, 'lin', () => { g.scene.remove(r0); G.dispose(r0); }); if (done()) { left = Math.ceil(g.left); msg = $t('목표를 모두 채웠어요!'); wait = 9; G.tween(.45, () => 0, 'lin', () => g.finish()); } else G.tween(.22, () => 0, 'lin', come); }); };
 
     const lift = p => { if (phase !== 'load' && phase !== 'come') return false; p.from = p.on ? { ...p.on, w: p.w, h: p.h, turn: p.turn } : null; p.on = null; held = sel = p; G.sfx('tap'); return true; };
     const home = p => { p.on = null; pack(); p.x = p.hx; p.z = p.hz; };
     const drop = () => { const p = held; if (!p) return; const s = phase === 'load' ? snap(p) : null; held = null; if (!kb) sel = null; kb = null;
       if (s && !s.why) { p.on = { c: s.c, r: s.r }; spot(p); G.sfx('thud', { rate: 1.25 - p.w * p.h * .05 }); g.fx.burst(p.x, .3, p.z, ['#ffffff', '#ffe27a'], 7, 1.8, .7); p.bump = 1; if (filled() === all) send(); return; }
-      if (s) { wrongs++; if (s.why[0] === '무') heavyWrong++; G.sfx('bad', { vol: .6 }); g.float(s.why, p.x, .6, p.z, 'bad'); const f = p.from; if (f) { if ((f.w !== p.w)) { p.w = f.w; p.h = f.h; p.turn = f.turn; } p.on = { c: f.c, r: f.r }; return spot(p); } } else G.sfx('tap'); home(p); };
-    const spin = (p = held || sel) => { if (phase !== 'load' && phase !== 'come') return; if (!p) return g.float('돌릴 상자를 먼저 눌러요', bx, .6, bz); const w = p.h, h = p.w;
-      if (p.on) { let ok = null; for (let c = p.on.c - w + 1; c <= p.on.c + p.w - 1; c++) for (let r = p.on.r - h + 1; r <= p.on.r + p.h - 1; r++) { const d = Math.abs(c - p.on.c) + Math.abs(r - p.on.r); if ((!ok || d < ok.d) && !clash(p, c, r, w, h)) ok = { c, r, d }; } if (!ok) { p.shake = .35; G.sfx('bad', { vol: .5 }); return g.float('돌릴 자리가 없어요. 꺼내서 돌려요', p.x, .6, p.z, 'bad'); } p.on = { c: ok.c, r: ok.r }; }
+      if (s) { wrongs++; if (s.why === $t('무거운 상자는 앞쪽 빨간 칸에!')) heavyWrong++; G.sfx('bad', { vol: .6 }); g.float(s.why, p.x, .6, p.z, 'bad'); const f = p.from; if (f) { if ((f.w !== p.w)) { p.w = f.w; p.h = f.h; p.turn = f.turn; } p.on = { c: f.c, r: f.r }; return spot(p); } } else G.sfx('tap'); home(p); };
+    const spin = (p = held || sel) => { if (phase !== 'load' && phase !== 'come') return; if (!p) return g.float($t('돌릴 상자를 먼저 눌러요'), bx, .6, bz); const w = p.h, h = p.w;
+      if (p.on) { let ok = null; for (let c = p.on.c - w + 1; c <= p.on.c + p.w - 1; c++) for (let r = p.on.r - h + 1; r <= p.on.r + p.h - 1; r++) { const d = Math.abs(c - p.on.c) + Math.abs(r - p.on.r); if ((!ok || d < ok.d) && !clash(p, c, r, w, h)) ok = { c, r, d }; } if (!ok) { p.shake = .35; G.sfx('bad', { vol: .5 }); return g.float($t('돌릴 자리가 없어요. 꺼내서 돌려요'), p.x, .6, p.z, 'bad'); } p.on = { c: ok.c, r: ok.r }; }
       p.w = w; p.h = h; p.turn++; spins++; G.sfx('hop', { vol: .7 }); if (p.on) spot(p); else if (p !== held) { pack(); } else if (kb) keep(); };
     const keep = () => { kb.c = clamp(kb.c, 0, W - held.w); kb.r = clamp(kb.r, 0, H - held.h); held.x = bx - W / 2 + kb.c + held.w / 2; held.z = bz - H / 2 + kb.r + held.h / 2; };
     const near = q => { let b = null, m = .55; pieces.forEach(p => { const s = p.on ? 1 : scale, x = p.on ? p.x : p.hx, z = p.on ? p.z : p.hz, d = Math.hypot(Math.max(0, Math.abs(q.x - x) - p.w * s / 2), Math.max(0, Math.abs(q.z - z) - p.h * s / 2)); if (d < m) { m = d; b = p; } }); return b; };
@@ -201,17 +201,17 @@ G.PLAY.truck = {
         if (['r', 'R', 'ㄱ'].includes(k)) spin(); if (k === 'Backspace') { const p = kb ? held : sel; if (p) { held = kb = null; home(p); G.sfx('tap'); } } if (k === 'Enter') send(); },
       /* 싣는 중인 상자만으로는 막대가 끝까지 차지 않는다. 보내야 목표를 채운다. */
       perf: () => Math.max(sent(), phase === 'load' ? Math.min(1.14, sent() + .8 * worth(Math.min(rate(), .999)) / o.goal) : 0),
-      status: () => { const n = trips.length; return `🚚 가득 ${fulls()}/${FULL}대${n > fulls() ? `　평균 ${Math.round(trips.reduce((a, t) => a + t.f, 0) / n * 100)}%` : ''}`; },
-      detail: () => { const n = trips.length; return n ? `보낸 트럭 ${n}대 · 평균 적재율 ${Math.round(trips.reduce((a, t) => a + t.f, 0) / n * 100)}%${left ? ` · ${left}초 남기고 끝` : ''}` : `출발한 트럭이 없어요 · 싣던 트럭 ${Math.round(rate() * 100)}%`; },
+      status: () => { const n = trips.length; return $t`🚚 가득 ${fulls()}/${FULL}대${n > fulls() ? `　${$t`평균 ${Math.round(trips.reduce((a, t) => a + t.f, 0) / n * 100)}%`}` : ''}`; },
+      detail: () => { const n = trips.length; return n ? $t`보낸 트럭 ${n}대 · 평균 적재율 ${Math.round(trips.reduce((a, t) => a + t.f, 0) / n * 100)}%${left ? ` ${$t`· ${left}초 남기고 끝`}` : ''}` : $t`출발한 트럭이 없어요 · 싣던 트럭 ${Math.round(rate() * 100)}%`; },
       notes: () => { const a = [], full = trips.filter(t => t.f >= 1), part = trips.filter(t => t.f < 1).sort((p, q) => p.f - q.f), left = rate(), P = t => Math.round(t.f * 100);
-        if (full.length) a.push({ ok: true, t: `트럭 <b>${full.length}대</b>를 100%로 채웠어요`, y: `트럭 값 ${won(all * ONE)}을 ${all}칸이 나눠 내서, 한 칸에 ${won(ONE)}밖에 들지 않았어요.` });
-        if (part.length) a.push({ ok: part[0].f >= .85, t: `가장 덜 찬 트럭은 <b>${P(part[0])}%</b>로 출발했어요`, y: `덜 채워도 트럭 값은 그대로예요. 그래서 한 칸에 ${won(part[0].cost)}, 꽉 채웠을 때보다 ${won(part[0].cost - ONE)} 더 들었어요.` });
-        if (left > 0 && left < 1) a.push({ ok: left >= .8, t: `마지막 트럭은 <b>${Math.round(left * 100)}%</b>까지 실었어요`, y: '큰 상자를 구석부터 넣으면 작은 틈이 덜 생겨서 더 빨리 채울 수 있어요.' });
-        if (!trips.length && !left) a.push({ ok: false, t: '트럭에 상자를 싣지 못했어요', y: '상자를 끌어다 짐칸 위에 놓아 봐요. 초록 칸이 보이면 들어갈 수 있어요.' });
-        if (o.zone && (heavyWrong || trips.some(t => t.heavy))) a.push(heavyWrong ? { ok: false, t: `무거운 상자를 뒤쪽에 놓으려 한 적이 <b>${heavyWrong}번</b> 있어요`, y: '무거운 짐이 뒤에 쏠리면 앞바퀴가 들려 위험해요. 앞쪽 자리부터 비워 둬요.' } : { ok: true, t: '무거운 가구를 모두 앞쪽에 잘 실었어요', y: '무게가 앞쪽에 있으면 트럭이 흔들리지 않고 안전하게 달려요.' });
-        else if (o.extra && full.length) a.push({ ok: true, t: '꼭 맞는 상자만 골라 실었어요', y: '다 실을 수 없을 때는 빈틈이 가장 적은 짝을 고르고, 남은 상자는 다음 차로 보내요.' });
-        else if (spins > 2 && a.length < 4) a.push({ ok: true, t: `상자를 <b>${spins}번</b> 돌려 가며 자리를 찾았어요`, y: '같은 상자도 방향을 바꾸면 꼭 맞는 자리가 생겨요. 창고에서도 이렇게 짐을 쌓아요.' });
-        if (a.length < 2) a.push({ ok: wrongs < 4, t: `놓지 못한 자리는 <b>${wrongs}번</b>이었어요`, y: '놓기 전에 초록 칸인지 빨간 칸인지 보면 다시 옮기는 시간을 아낄 수 있어요.' }); return a.slice(0, 5); },
+        if (full.length) a.push({ ok: true, t: $t`트럭 <b>${full.length}대</b>를 100%로 채웠어요`, y: $t`트럭 값 ${won(all * ONE)}을 ${all}칸이 나눠 내서, 한 칸에 ${won(ONE)}밖에 들지 않았어요.` });
+        if (part.length) a.push({ ok: part[0].f >= .85, t: $t`가장 덜 찬 트럭은 <b>${P(part[0])}%</b>로 출발했어요`, y: $t`덜 채워도 트럭 값은 그대로예요. 그래서 한 칸에 ${won(part[0].cost)}, 꽉 채웠을 때보다 ${won(part[0].cost - ONE)} 더 들었어요.` });
+        if (left > 0 && left < 1) a.push({ ok: left >= .8, t: $t`마지막 트럭은 <b>${Math.round(left * 100)}%</b>까지 실었어요`, y: $t('큰 상자를 구석부터 넣으면 작은 틈이 덜 생겨서 더 빨리 채울 수 있어요.') });
+        if (!trips.length && !left) a.push({ ok: false, t: $t('트럭에 상자를 싣지 못했어요'), y: $t('상자를 끌어다 짐칸 위에 놓아 봐요. 초록 칸이 보이면 들어갈 수 있어요.') });
+        if (o.zone && (heavyWrong || trips.some(t => t.heavy))) a.push(heavyWrong ? { ok: false, t: $t`무거운 상자를 뒤쪽에 놓으려 한 적이 <b>${heavyWrong}번</b> 있어요`, y: $t('무거운 짐이 뒤에 쏠리면 앞바퀴가 들려 위험해요. 앞쪽 자리부터 비워 둬요.') } : { ok: true, t: $t('무거운 가구를 모두 앞쪽에 잘 실었어요'), y: $t('무게가 앞쪽에 있으면 트럭이 흔들리지 않고 안전하게 달려요.') });
+        else if (o.extra && full.length) a.push({ ok: true, t: $t('꼭 맞는 상자만 골라 실었어요'), y: $t('다 실을 수 없을 때는 빈틈이 가장 적은 짝을 고르고, 남은 상자는 다음 차로 보내요.') });
+        else if (spins > 2 && a.length < 4) a.push({ ok: true, t: $t`상자를 <b>${spins}번</b> 돌려 가며 자리를 찾았어요`, y: $t('같은 상자도 방향을 바꾸면 꼭 맞는 자리가 생겨요. 창고에서도 이렇게 짐을 쌓아요.') });
+        if (a.length < 2) a.push({ ok: wrongs < 4, t: $t`놓지 못한 자리는 <b>${wrongs}번</b>이었어요`, y: $t('놓기 전에 초록 칸인지 빨간 칸인지 보면 다시 옮기는 시간을 아낄 수 있어요.') }); return a.slice(0, 5); },
       /* 시험용: 상자와 놓을 자리의 화면 위치 */
       look: () => { const P = (x, z) => { const q = new THREE.Vector3(x, 0, z).project(g.cam); return [(q.x + 1) / 2 * innerWidth, (1 - q.y) / 2 * innerHeight]; }; return { phase, touch, held: !!held, no, list: pieces.map(p => ({ on: !!p.on, turn: !!p.sol && p.w !== p.sol.w, extra: !p.sol, a: P(p.hx, p.hz), b: p.sol && P(bx - W / 2 + p.sol.c + p.sol.w / 2, bz - H / 2 + p.sol.r + p.sol.h / 2 + (touch ? p.sol.h / 2 + .95 : 0)) })) }; },
       /* 답을 아는 로봇: 사람처럼 상자 하나에 2초쯤 쓴다 */

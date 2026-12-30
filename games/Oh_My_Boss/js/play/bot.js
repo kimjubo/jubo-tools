@@ -58,45 +58,45 @@ MAPS.town1 = MAPS.beach;
 const both = f => [-1, 1].flatMap(f);
 const THEME = {
   beach: {
-    ic: '🏖️', tile: ['#ffe9bd', '#ffdf9f'], edge: '#e3bd7a', goalName: '재활용통', goalIc: '♻️', thing: '쓰레기', reps: [],
+    ic: '🏖️', tile: ['#ffe9bd', '#ffdf9f'], edge: '#e3bd7a', goalName: $t('재활용통'), goalIc: '♻️', thing: $t('쓰레기'), reps: [],
     items: [
-      ['빈 병', () => group(lathe([[0, -.34], [.15, -.34], [.17, -.28], [.17, .04], [.07, .18], [.07, .32], [0, .32]], G.mat('#7fd3a0', { roughness: .25 }), 0, 0, 0), cyl(.085, .085, .09, '#ff8f6b', 0, .35, 0), cyl(.176, .176, .16, '#fffdf4', 0, -.12, 0, 14))],
-      ['빈 캔', () => rot(group(cyl(.19, .19, .5, '#ff7f73', 0, 0, 0, 16), cyl(.165, .19, .06, '#e3e9f0', 0, .27, 0, 16), cyl(.19, .165, .06, '#e3e9f0', 0, -.27, 0, 16), tor(.05, .018, '#aab4c4', 0, .31, 0), box(.2, .16, .04, '#fff8e8', 0, .02, .18, .02)), .2, 0, .5)],
-      ['과자 봉지', () => rot(group(puffy([[-.25, -.34], [.25, -.34], [.29, -.1], [.29, .1], [.25, .34], [-.25, .34], [-.29, .1], [-.29, -.1]], .12, '#6f9fe8', 0, 0, 0, .05), box(.54, .08, .08, '#ffcf45', 0, .34, 0, .02), box(.54, .08, .08, '#ffcf45', 0, -.34, 0, .02), sph(.15, '#fffdf4', 0, .02, .1, 1.1, 1, .35), sph(.08, '#ff8f6b', .02, .02, .15, 1.2, 1, .4)), -.8)]
+      [$t('빈 병'), () => group(lathe([[0, -.34], [.15, -.34], [.17, -.28], [.17, .04], [.07, .18], [.07, .32], [0, .32]], G.mat('#7fd3a0', { roughness: .25 }), 0, 0, 0), cyl(.085, .085, .09, '#ff8f6b', 0, .35, 0), cyl(.176, .176, .16, '#fffdf4', 0, -.12, 0, 14))],
+      [$t('빈 캔'), () => rot(group(cyl(.19, .19, .5, '#ff7f73', 0, 0, 0, 16), cyl(.165, .19, .06, '#e3e9f0', 0, .27, 0, 16), cyl(.19, .165, .06, '#e3e9f0', 0, -.27, 0, 16), tor(.05, .018, '#aab4c4', 0, .31, 0), box(.2, .16, .04, '#fff8e8', 0, .02, .18, .02)), .2, 0, .5)],
+      [$t('과자 봉지'), () => rot(group(puffy([[-.25, -.34], [.25, -.34], [.29, -.1], [.29, .1], [.25, .34], [-.25, .34], [-.29, .1], [-.29, -.1]], .12, '#6f9fe8', 0, 0, 0, .05), box(.54, .08, .08, '#ffcf45', 0, .34, 0, .02), box(.54, .08, .08, '#ffcf45', 0, -.34, 0, .02), sph(.15, '#fffdf4', 0, .02, .1, 1.1, 1, .35), sph(.08, '#ff8f6b', .02, .02, .15, 1.2, 1, .4)), -.8)]
     ],
     blocks: [
-      ['바위', () => group(sph(.46, '#b7a996', 0, .28, 0, 1.15, .85, 1), sph(.28, '#cbbfae', .3, .2, .3, 1, .8, 1), sph(.13, '#9fce8a', -.2, .62, .1, 1.5, .5, 1))],
-      ['모래성', () => group(box(.95, .4, .95, '#f0c67e', 0, .2, 0, .08), cyl(.26, .3, .5, '#f6d391', 0, .62, 0), cone(.32, .34, '#ff8f7a', 0, 1.03, 0), ...both(s => both(q => [cyl(.13, .15, .42, '#f6d391', s * .36, .42, q * .36), cone(.17, .2, '#6fc3e0', s * .36, .72, q * .36)])), box(.2, .26, .06, '#a8693f', 0, .14, .47, .04))],
-      ['파라솔', () => group(cyl(.05, .05, 1.2, '#fffdf4', 0, .6, 0), ...Array.from({ length: 8 }, (_, i) => { const q = group(rot(puffy([[-.05, 0], [.05, 0], [.27, .66], [0, .72], [-.27, .66]], .03, i % 2 ? '#fffdf4' : '#ff8f7a', 0, 0, 0, .05), 1.95)); q.position.y = 1.32; q.rotation.y = i * Math.PI / 4; return q; }), sph(.08, '#ffcf45', 0, 1.36, 0), cyl(.4, .46, .12, '#e9c886', 0, .06, 0))]
+      [$t('바위'), () => group(sph(.46, '#b7a996', 0, .28, 0, 1.15, .85, 1), sph(.28, '#cbbfae', .3, .2, .3, 1, .8, 1), sph(.13, '#9fce8a', -.2, .62, .1, 1.5, .5, 1))],
+      [$t('모래성'), () => group(box(.95, .4, .95, '#f0c67e', 0, .2, 0, .08), cyl(.26, .3, .5, '#f6d391', 0, .62, 0), cone(.32, .34, '#ff8f7a', 0, 1.03, 0), ...both(s => both(q => [cyl(.13, .15, .42, '#f6d391', s * .36, .42, q * .36), cone(.17, .2, '#6fc3e0', s * .36, .72, q * .36)])), box(.2, .26, .06, '#a8693f', 0, .14, .47, .04))],
+      [$t('파라솔'), () => group(cyl(.05, .05, 1.2, '#fffdf4', 0, .6, 0), ...Array.from({ length: 8 }, (_, i) => { const q = group(rot(puffy([[-.05, 0], [.05, 0], [.27, .66], [0, .72], [-.27, .66]], .03, i % 2 ? '#fffdf4' : '#ff8f7a', 0, 0, 0, .05), 1.95)); q.position.y = 1.32; q.rotation.y = i * Math.PI / 4; return q; }), sph(.08, '#ffcf45', 0, 1.36, 0), cyl(.4, .46, .12, '#e9c886', 0, .06, 0))]
     ],
     goal: () => group(box(1, .74, .5, '#4fa9d9', 0, .4, 0, .09), box(1.08, .14, .58, '#3b8bbd', 0, .82, 0, .05), box(.44, .05, .2, '#23516e', 0, .9, 0, .02), tor(.17, .045, '#fffdf4', 0, .42, .27), ...[0, 1, 2].map(i => rot(cone(.085, .13, '#fffdf4', Math.cos(i * 2.09 + .5) * .17, .42 + Math.sin(i * 2.09 + .5) * .17, .27, 4), 0, 0, i * 2.09 + .5)))
   },
   wood: {
-    ic: '🪚', tile: ['#f3d6a8', '#e9c48d'], edge: '#b98a58', goalName: '조립대', goalIc: '🛠️', thing: '재료', reps: ['2', '3'],
+    ic: '🪚', tile: ['#f3d6a8', '#e9c48d'], edge: '#b98a58', goalName: $t('조립대'), goalIc: '🛠️', thing: $t('재료'), reps: ['2', '3'],
     items: [
-      ['나무판', () => rot(group(...[0, 1, 2].map(i => group(box(.72, .09, .3, ['#e2a86a', '#d2935a', '#ecbd84'][i], (i - 1) * .04, i * .1 - .1, 0, .02), box(.5, .012, .02, '#b87a4b', (i - 1) * .04, i * .1 - .05, .06, .005)))), .35, .4)],
-      ['나무 기둥', () => rot(group(...[[-.13, -.08], [.13, -.08], [0, .13]].map(([x, y]) => group(rot(cyl(.12, .12, .66, '#c98d56', x, y, 0), 1.57), rot(cyl(.085, .085, .68, '#f3d6a8', x, y, 0), 1.57)))), .2, .6)],
-      ['나사 상자', () => group(box(.5, .32, .42, '#6fa6d9', 0, -.1, 0, .05), box(.4, .06, .32, '#3f5f80', 0, .06, 0, .02), ...[[-.1, .05], [.1, -.05], [.02, .1]].map(([x, z]) => group(cyl(.03, .03, .2, '#c3cad6', x, .12, z), cyl(.075, .075, .05, '#e3e9f0', x, .23, z, 6))))]
+      [$t('나무판'), () => rot(group(...[0, 1, 2].map(i => group(box(.72, .09, .3, ['#e2a86a', '#d2935a', '#ecbd84'][i], (i - 1) * .04, i * .1 - .1, 0, .02), box(.5, .012, .02, '#b87a4b', (i - 1) * .04, i * .1 - .05, .06, .005)))), .35, .4)],
+      [$t('나무 기둥'), () => rot(group(...[[-.13, -.08], [.13, -.08], [0, .13]].map(([x, y]) => group(rot(cyl(.12, .12, .66, '#c98d56', x, y, 0), 1.57), rot(cyl(.085, .085, .68, '#f3d6a8', x, y, 0), 1.57)))), .2, .6)],
+      [$t('나사 상자'), () => group(box(.5, .32, .42, '#6fa6d9', 0, -.1, 0, .05), box(.4, .06, .32, '#3f5f80', 0, .06, 0, .02), ...[[-.1, .05], [.1, -.05], [.02, .1]].map(([x, z]) => group(cyl(.03, .03, .2, '#c3cad6', x, .12, z), cyl(.075, .075, .05, '#e3e9f0', x, .23, z, 6))))]
     ],
     blocks: [
-      ['나무 상자', () => at(G.P.crate(), 0, .44, 0)],
-      ['통나무', () => group(...[[-.3, .24, 0], [.3, .24, 0], [0, .68, 0]].map(([x, y, z]) => group(rot(cyl(.25, .25, .95, '#a8693f', x, y, z), 1.57), rot(cyl(.19, .19, .98, '#f3d6a8', x, y, z), 1.57), rot(tor(.09, .015, '#c98d56', x, y, .5), 0))))],
-      ['톱밥 통', () => group(cyl(.42, .34, .72, '#6fa6d9', 0, .36, 0, 16), tor(.42, .05, '#4f86b8', 0, .72, 0).rotateX(1.57), sph(.38, '#f0cf94', 0, .7, 0, 1, .55, 1), rot(cyl(.03, .03, .8, '#a8693f', .15, 1, 0), 0, 0, -.4))]
+      [$t('나무 상자'), () => at(G.P.crate(), 0, .44, 0)],
+      [$t('통나무'), () => group(...[[-.3, .24, 0], [.3, .24, 0], [0, .68, 0]].map(([x, y, z]) => group(rot(cyl(.25, .25, .95, '#a8693f', x, y, z), 1.57), rot(cyl(.19, .19, .98, '#f3d6a8', x, y, z), 1.57), rot(tor(.09, .015, '#c98d56', x, y, .5), 0))))],
+      [$t('톱밥 통'), () => group(cyl(.42, .34, .72, '#6fa6d9', 0, .36, 0, 16), tor(.42, .05, '#4f86b8', 0, .72, 0).rotateX(1.57), sph(.38, '#f0cf94', 0, .7, 0, 1, .55, 1), rot(cyl(.03, .03, .8, '#a8693f', .15, 1, 0), 0, 0, -.4))]
     ],
     goal: () => group(box(1.24, .13, .56, '#c98d56', 0, .62, 0, .04), ...both(s => [box(.13, .58, .46, '#a8693f', s * .5, .3, 0, .03)]), box(.9, .08, .4, '#b87a4b', 0, .2, 0, .02), box(.2, .16, .24, '#7d8798', .5, .76, 0, .03), rot(cyl(.03, .03, .3, '#ff8f6b', .5, .78, .16), 0, 0, 1.57)),
     make: ['chair', 'table', 'frame', 'house']
   },
   home: {
-    ic: '🏠', tile: ['#f7f0ff', '#e6dcfa'], edge: '#b9a8df', goalName: '정리 바구니', goalIc: '🧺', thing: '집안 물건', reps: ['1', '2'],
+    ic: '🏠', tile: ['#f7f0ff', '#e6dcfa'], edge: '#b9a8df', goalName: $t('정리 바구니'), goalIc: '🧺', thing: $t('집안 물건'), reps: ['1', '2'],
     items: [
-      ['양말', () => rot(group(puffy([[-.13, .34], [.13, .34], [.14, -.06], [.36, -.16], [.36, -.32], [-.06, -.34], [-.14, -.2]], .1, '#ff9fbc', 0, 0, 0, .07), box(.3, .1, .2, '#fffdf4', 0, .32, 0, .04), sph(.05, '#fffdf4', 0, .08, .11), sph(.05, '#fffdf4', .1, -.16, .11)), -.4)],
-      ['컵', () => group(lathe([[0, -.24], [.17, -.24], [.23, -.16], [.25, .2], [.21, .2], [.19, -.1], [0, -.12]], '#7fd1c0', 0, 0, 0), rot(tor(.12, .035, '#7fd1c0', .27, 0, 0), 0), sph(.06, '#fffdf4', 0, .02, .24, 1, 1, .4))],
-      ['장난감 블록', () => group(box(.3, .3, .3, '#ffcf5e', -.17, -.12, .05, .05), box(.3, .3, .3, '#8fb8ee', .17, -.12, -.05, .05), rot(box(.3, .3, .3, '#ff8f7a', 0, .18, 0, .05), 0, .5))]
+      [$t('양말'), () => rot(group(puffy([[-.13, .34], [.13, .34], [.14, -.06], [.36, -.16], [.36, -.32], [-.06, -.34], [-.14, -.2]], .1, '#ff9fbc', 0, 0, 0, .07), box(.3, .1, .2, '#fffdf4', 0, .32, 0, .04), sph(.05, '#fffdf4', 0, .08, .11), sph(.05, '#fffdf4', .1, -.16, .11)), -.4)],
+      [$t('컵'), () => group(lathe([[0, -.24], [.17, -.24], [.23, -.16], [.25, .2], [.21, .2], [.19, -.1], [0, -.12]], '#7fd1c0', 0, 0, 0), rot(tor(.12, .035, '#7fd1c0', .27, 0, 0), 0), sph(.06, '#fffdf4', 0, .02, .24, 1, 1, .4))],
+      [$t('장난감 블록'), () => group(box(.3, .3, .3, '#ffcf5e', -.17, -.12, .05, .05), box(.3, .3, .3, '#8fb8ee', .17, -.12, -.05, .05), rot(box(.3, .3, .3, '#ff8f7a', 0, .18, 0, .05), 0, .5))]
     ],
     blocks: [
-      ['화분', () => group(lathe([[0, 0], [.27, 0], [.36, .4], [.42, .4], [.42, .52], [0, .5]], '#ff9d7a', 0, 0, 0), ...Array.from({ length: 6 }, (_, i) => rot(sph(.24, i % 2 ? '#7cc26a' : '#5fae5c', Math.cos(i * 1.05) * .22, .82, Math.sin(i * 1.05) * .22, .55, 1.4, .3), 0, -i * 1.05, .4)), sph(.16, '#ffb3c6', 0, 1.18, 0))],
-      ['푹신한 의자', () => group(box(.98, .36, .9, '#7dbfe0', 0, .22, 0, .12), box(.98, .6, .26, '#68aed2', 0, .62, -.34, .12), ...both(s => [box(.2, .5, .84, '#68aed2', s * .42, .38, .02, .09)]), box(.5, .16, .5, '#ffe3a0', 0, .44, .08, .07))],
-      ['책 더미', () => group(...['#ff8f7a', '#ffcf5e', '#7fc79a', '#8fa8ee'].map((c, i) => rot(group(box(.82, .18, .6, c, 0, .1 + i * .19, 0, .03), box(.76, .12, .58, '#fffdf4', .05, .1 + i * .19, 0, .02)), 0, [.1, -.25, .2, -.1][i])))]
+      [$t('화분'), () => group(lathe([[0, 0], [.27, 0], [.36, .4], [.42, .4], [.42, .52], [0, .5]], '#ff9d7a', 0, 0, 0), ...Array.from({ length: 6 }, (_, i) => rot(sph(.24, i % 2 ? '#7cc26a' : '#5fae5c', Math.cos(i * 1.05) * .22, .82, Math.sin(i * 1.05) * .22, .55, 1.4, .3), 0, -i * 1.05, .4)), sph(.16, '#ffb3c6', 0, 1.18, 0))],
+      [$t('푹신한 의자'), () => group(box(.98, .36, .9, '#7dbfe0', 0, .22, 0, .12), box(.98, .6, .26, '#68aed2', 0, .62, -.34, .12), ...both(s => [box(.2, .5, .84, '#68aed2', s * .42, .38, .02, .09)]), box(.5, .16, .5, '#ffe3a0', 0, .44, .08, .07))],
+      [$t('책 더미'), () => group(...['#ff8f7a', '#ffcf5e', '#7fc79a', '#8fa8ee'].map((c, i) => rot(group(box(.82, .18, .6, c, 0, .1 + i * .19, 0, .03), box(.76, .12, .58, '#fffdf4', .05, .1 + i * .19, 0, .02)), 0, [.1, -.25, .2, -.1][i])))]
     ],
     goal: () => group(lathe([[0, 0], [.42, 0], [.52, .5], [.57, .5], [.57, .6], [.47, .6], [.4, .1], [0, .08]], '#e0b07a', 0, 0, 0, 20), tor(.505, .035, '#c08a55', 0, .34, 0).rotateX(1.57), tor(.46, .035, '#c08a55', 0, .17, 0).rotateX(1.57), ...both(s => [rot(tor(.14, .04, '#c08a55', s * .56, .6, 0), 0, 1.57)]))
   }
@@ -127,7 +127,7 @@ const SCENE = {
 
 /* ── 카드 그림 ── */
 const svg = d => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const CARD = { F: [svg('<path d="M12 20V5M5.5 11 12 4.5 18.5 11"/>'), '앞으로'], L: [svg('<path d="M18 20v-6a6 6 0 0 0-6-6H5M9.5 3.5 5 8l4.5 4.5"/>'), '왼쪽 돌기'], R: [svg('<path d="M6 20v-6a6 6 0 0 1 6-6h7M14.5 3.5 19 8l-4.5 4.5"/>'), '오른쪽 돌기'], P: ['<span class="bothand">✋</span>', '집기'], '?': ['?', '빈칸'] };
+const CARD = { F: [svg('<path d="M12 20V5M5.5 11 12 4.5 18.5 11"/>'), $t('앞으로')], L: [svg('<path d="M18 20v-6a6 6 0 0 0-6-6H5M9.5 3.5 5 8l4.5 4.5"/>'), $t('왼쪽 돌기')], R: [svg('<path d="M6 20v-6a6 6 0 0 1 6-6h7M14.5 3.5 19 8l-4.5 4.5"/>'), $t('오른쪽 돌기')], P: ['<span class="bothand">✋</span>', $t('집기')], '?': ['?', $t('빈칸')] };
 const css = `
 .botp{padding:8px 10px;gap:6px}.botrow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;width:100%;border-radius:16px;padding:5px;background:#f3e8cc;box-shadow:0 0 0 2px transparent inset}.botrow.on{box-shadow:0 0 0 3px var(--sun) inset;background:#fff6d8}
 .botrow .botname{min-height:40px;padding:0 6px;font-size:14px;background:none;line-height:1.15;border-radius:12px;width:52px}
@@ -148,14 +148,14 @@ G.P.job_bot = arg => {
   const r = G.P.robot(); r.scale.setScalar(.72); r.position.set(-.16, .1, -.06); g.add(r); const t = G.P[arg && arg !== 'robot' && G.P[arg] ? arg : 'star'](); t.scale.multiplyScalar(.34); t.position.set(.36, -.13, -.04); g.add(t); return g;
 };
 /* 별빛 마을의 두 일은 놀이가 달라서 배울 말도 다르게 붙인다. */
-const LEARN3 = { 3: ['자동화', '되풀이되는 일을 기계에 맡기는 거예요. 사람은 새 물건을 생각하는 데 시간을 더 쓸 수 있어요.'], 4: ['업무 효율', '같은 결과를 더 적은 힘과 시간으로 내는 거예요. 잘 만든 순서는 저장해 두고 다시 써요.'] };
+const LEARN3 = { 3: [$t('자동화'), $t('되풀이되는 일을 기계에 맡기는 거예요. 사람은 새 물건을 생각하는 데 시간을 더 쓸 수 있어요.')], 4: [$t('업무 효율'), $t('같은 결과를 더 적은 힘과 시간으로 내는 거예요. 잘 만든 순서는 저장해 두고 다시 써요.')] };
 G.GAMES.forEach(m => { if (m.base === 'bot' && m.town === 3) m.learn = LEARN3[m.kind]; });
 
 G.PLAY.bot = {
-  how: [['🃏', '카드를 눌러 로봇이 할 일을 차례로 놓아요'], ['▶️', '‘실행’을 누르면 로봇이 카드대로 움직여요'], ['🔧', '틀린 카드를 알려 주면 그 카드만 바꿔서 다시 해요']],
-  keys: '↑ 앞으로 · ← → 돌기 · 스페이스 집기 · 엔터 실행 · 백스페이스 지우기', tip: '왼쪽과 오른쪽은 로봇이 바라보는 쪽에서 생각해요. 로봇 발 앞의 화살표를 보세요.',
+  how: [['🃏', $t('카드를 눌러 로봇이 할 일을 차례로 놓아요')], ['▶️', $t('‘실행’을 누르면 로봇이 카드대로 움직여요')], ['🔧', $t('틀린 카드를 알려 주면 그 카드만 바꿔서 다시 해요')]],
+  keys: $t('↑ 앞으로 · ← → 돌기 · 스페이스 집기 · 엔터 실행 · 백스페이스 지우기'), tip: $t('왼쪽과 오른쪽은 로봇이 바라보는 쪽에서 생각해요. 로봇 발 앞의 화살표를 보세요.'),
   time: 0,
-  learn: [['순서', '일을 차례대로 하는 거예요.'], ['알고리즘', '일을 끝내는 순서를 하나하나 정해 놓은 거예요. 틀린 곳을 찾아 고치는 일은 ‘디버깅’이라고 해요.'], ['디버깅', '틀린 곳을 찾아 고치는 일이에요.'], null],
+  learn: [[$t('순서'), $t('일을 차례대로 하는 거예요.')], [$t('알고리즘'), $t('일을 끝내는 순서를 하나하나 정해 놓은 거예요. 틀린 곳을 찾아 고치는 일은 ‘디버깅’이라고 해요.')], [$t('디버깅'), $t('틀린 곳을 찾아 고치는 일이에요.')], null],
   setup(g) {
     dress(); const T = g.meta.town || 0, key = T < 3 ? 'beach' : g.meta.kind === 3 ? 'wood' : 'home', Q = THEME[key], reps = Q.reps, live = SCENE[key](g);
     const maps = MAPS[key].map(l => { const r = pick(l); return read(g.portrait && r.length === 1 ? upright(r[0]) : Math.random() < .5 ? flip(r) : r); }), n = maps.length, notes = [], qs = [];
@@ -193,51 +193,51 @@ G.PLAY.bot = {
       g.scene.add(board); g.boss.root.position.set(-(m.W / 2 + .75) * S, -.2, -m.H / 2 * S + .6); g.boss.root.rotation.y = .7;
       main = []; body = []; row = 'main'; sel = null; bad = null; fails = 0; hints = 0; fixed = ''; top = 0; state = 'edit'; home(); G.pop(bot.root, BIG); brief(); draw(); aim();
     };
-    const brief = () => g.say(k === 0 && reps.length ? `되풀이할 카드는 <b>묶음</b>에 한 번만 넣어요.<br>위 줄에는 <b>${key === 'wood' ? '반복' : '묶음'} 카드</b>를 놓아요.` : `<b>${k + 1}/${n}</b> ${Q.thing} ${m.items.length}개를 집고<br>${Q.goalIc} <b>${Q.goalName}</b>까지 보내 주세요`);
+    const brief = () => g.say(k === 0 && reps.length ? $t`되풀이할 카드는 <b>묶음</b>에 한 번만 넣어요.<br>위 줄에는 <b>${key === 'wood' ? $t('반복') : $t('묶음')} 카드</b>를 놓아요.` : $t`<b>${k + 1}/${n}</b> ${Q.thing} ${m.items.length}개를 집고<br>${Q.goalIc} <b>${Q.goalName}</b>까지 보내 주세요`);
 
     /* ── 카드 놓기 ── */
-    const repName = c => key === 'wood' ? `${c}번 반복` : c === '1' ? '묶음' : `묶음 ×${c}`, name = c => CARD[c]?.[1] || repName(c), face = c => CARD[c]?.[0] || `×${c}`;
-    const chip = (c, i, r) => `<button class="botc bot${c === '?' ? 'q' : c} ${sel && sel[0] === r && sel[1] === i ? 'sel' : ''} ${bad && (r === 'body' ? bad.b : bad.a) === i ? 'bad' : ''}" data-chip="${r}${i}" aria-label="${r === 'body' ? '묶음 ' : ''}${i + 1}번 ${name(c)}">${face(c)}<s>${i + 1}</s></button>`;
-    const line = (r, max, label) => `<div class="botrow ${reps.length && row === r && state === 'edit' ? 'on' : ''}" data-row="${r}">${label ? `<button class="botname" data-line="${r}">${label}</button>` : ''}${list(r).map((c, i) => chip(c, i, r)).join('')}${Array.from({ length: Math.max(0, max - list(r).length) }, () => `<button class="botslot" data-line="${r}" aria-label="빈칸" tabindex="-1"></button>`).join('')}</div>`;
+    const repName = c => key === 'wood' ? $t`${c}번 반복` : c === '1' ? $t('묶음') : $t`묶음 ×${c}`, name = c => CARD[c]?.[1] || repName(c), face = c => CARD[c]?.[0] || `×${c}`;
+    const chip = (c, i, r) => `<button class="botc bot${c === '?' ? 'q' : c} ${sel && sel[0] === r && sel[1] === i ? 'sel' : ''} ${bad && (r === 'body' ? bad.b : bad.a) === i ? 'bad' : ''}" data-chip="${r}${i}" aria-label="${$t`${r === 'body' ? `${$t('묶음')} ` : ''}${i + 1}번 ${name(c)}`}">${face(c)}<s>${i + 1}</s></button>`;
+    const line = (r, max, label) => `<div class="botrow ${reps.length && row === r && state === 'edit' ? 'on' : ''}" data-row="${r}">${label ? `<button class="botname" data-line="${r}">${label}</button>` : ''}${list(r).map((c, i) => chip(c, i, r)).join('')}${Array.from({ length: Math.max(0, max - list(r).length) }, () => `<button class="botslot" data-line="${r}" aria-label="${$t('빈칸')}" tabindex="-1"></button>`).join('')}</div>`;
     const draw = () => {
-      const pal = ['F', 'L', 'R', 'P', ...reps].map(c => `<button class="btn bot${c}" data-card="${c}">${CARD[c] ? CARD[c][0] : `<span class="big3">×${c}</span>`}<span>${CARD[c] ? reps.length ? CARD[c][1].replace(' 돌기', '') : CARD[c][1] : key === 'wood' ? '반복' : '묶음'}</span></button>`).join('');
-      const tools = state === 'run' ? `<button class="btn" data-do="stop">■ 멈추기</button><button class="btn ${fast ? 'on' : ''}" data-do="fast">⏩ ${fast ? '천천히' : '빨리'}</button>`
-        : state === 'win' ? `${count() > best.cost ? '<button class="btn" data-do="again">✂️ 더 짧게</button>' : ''}<button class="btn primary" data-do="next">${k < n - 1 ? '다음 길로' : '일 마치기'}</button>`
-        : sel ? '<button class="btn" data-do="left" aria-label="앞 차례로 옮기기">◀</button><button class="btn" data-do="right" aria-label="뒤 차례로 옮기기">▶</button><button class="btn" data-do="gap">➕ 끼우기</button><button class="btn" data-do="cut">🗑️ 빼기</button>'
-        : `${fails > 3 ? '<button class="btn" data-do="skip">건너뛰기</button>' : count() ? '<button class="btn" data-do="clear" aria-label="카드 모두 지우기">↺ 비우기</button>' : ''}${fails > 1 && !hints ? '<button class="btn" data-do="hint">💡 힌트</button>' : ''}<button class="btn primary" data-do="run" ${count() ? '' : 'disabled'}>▶ 실행</button>`;
-      const el = g.controls(`<div class="lpanel botp">${line('main', cap, reps.length ? '차례' : '')}${reps.length ? line('body', BODY_MAX, '📦 묶음') : ''}${state === 'edit' ? `<div class="botpal">${pal}</div>` : ''}<div class="botrun">${tools}</div></div>`, 'choices lside');
+      const pal = ['F', 'L', 'R', 'P', ...reps].map(c => `<button class="btn bot${c}" data-card="${c}">${CARD[c] ? CARD[c][0] : `<span class="big3">×${c}</span>`}<span>${CARD[c] ? reps.length ? CARD[c][1].replace(` ${$t('돌기')}`, '') : CARD[c][1] : key === 'wood' ? $t('반복') : $t('묶음')}</span></button>`).join('');
+      const tools = state === 'run' ? `<button class="btn" data-do="stop">${$t('■ 멈추기')}</button><button class="btn ${fast ? 'on' : ''}" data-do="fast">⏩ ${fast ? $t('천천히') : $t('빨리')}</button>`
+        : state === 'win' ? `${count() > best.cost ? `<button class="btn" data-do="again">${$t('✂️ 더 짧게')}</button>` : ''}<button class="btn primary" data-do="next">${k < n - 1 ? $t('다음 길로') : $t('일 마치기')}</button>`
+        : sel ? `<button class="btn" data-do="left" aria-label="${$t('앞 차례로 옮기기')}">◀</button><button class="btn" data-do="right" aria-label="${$t('뒤 차례로 옮기기')}">▶</button><button class="btn" data-do="gap">${$t('➕ 끼우기')}</button><button class="btn" data-do="cut">${$t('🗑️ 빼기')}</button>`
+        : `${fails > 3 ? `<button class="btn" data-do="skip">${$t('건너뛰기')}</button>` : count() ? `<button class="btn" data-do="clear" aria-label="${$t('카드 모두 지우기')}">${$t('↺ 비우기')}</button>` : ''}${fails > 1 && !hints ? `<button class="btn" data-do="hint">${$t('💡 힌트')}</button>` : ''}<button class="btn primary" data-do="run" ${count() ? '' : 'disabled'}>${$t('▶ 실행')}</button>`;
+      const el = g.controls(`<div class="lpanel botp">${line('main', cap, reps.length ? $t('차례') : '')}${reps.length ? line('body', BODY_MAX, $t('📦 묶음')) : ''}${state === 'edit' ? `<div class="botpal">${pal}</div>` : ''}<div class="botrun">${tools}</div></div>`, 'choices lside');
       el.querySelectorAll('[data-chip]').forEach(b => b.onclick = () => choose(b.dataset.chip.slice(0, 4), +b.dataset.chip.slice(4))); el.querySelectorAll('[data-line]').forEach(b => b.onclick = () => setRow(b.dataset.line)); el.querySelectorAll('[data-card]').forEach(b => b.onclick = () => put(b.dataset.card)); el.querySelectorAll('[data-do]').forEach(b => b.onclick = () => DO[b.dataset.do]());
     };
-    const full = () => { G.sfx('bad'); g.float('칸이 꽉 찼어요', 0, .8, 0, 'bad'); };
+    const full = () => { G.sfx('bad'); g.float($t('칸이 꽉 찼어요'), 0, .8, 0, 'bad'); };
     const setRow = r => { if (state !== 'edit' || !reps.length) return; row = r; sel = null; G.sfx('tap'); draw(); };
-    const choose = (r, i) => { if (state !== 'edit' || !list(r)[i]) return; const same = sel && sel[0] === r && sel[1] === i; sel = same ? null : [r, i]; row = r; bad = null; G.sfx('tap'); draw(); if (sel) g.say('새 카드를 누르면 <b>그 자리가 바뀌어요</b>'); else brief(); };
+    const choose = (r, i) => { if (state !== 'edit' || !list(r)[i]) return; const same = sel && sel[0] === r && sel[1] === i; sel = same ? null : [r, i]; row = r; bad = null; G.sfx('tap'); draw(); if (sel) g.say($t('새 카드를 누르면 <b>그 자리가 바뀌어요</b>')); else brief(); };
     /* 카드를 고른 상태면 그 카드를 바꾸고, 아니면 줄 끝에 놓는다. 반복 카드는 늘 위 줄에 간다. */
     const put = c => {
       if (state !== 'edit') return; const rep = /\d/.test(c); if (rep && !reps.includes(c)) return;
       if (sel && !(rep && sel[0] === 'body')) { list(sel[0])[sel[1]] = c; sel = null; brief(); }
-      else { const r = rep ? 'main' : row; if (list(r).length >= (r === 'body' ? BODY_MAX : cap)) return full(); list(r).push(c); sel = null; if (rep && !body.length) { row = 'body'; g.say('이제 <b>묶음</b>에 넣을 카드를 골라요'); } }
+      else { const r = rep ? 'main' : row; if (list(r).length >= (r === 'body' ? BODY_MAX : cap)) return full(); list(r).push(c); sel = null; if (rep && !body.length) { row = 'body'; g.say($t('이제 <b>묶음</b>에 넣을 카드를 골라요')); } }
       bad = null; G.sfx('tap'); draw();
     };
     const DO = {
       left: () => shift(-1), right: () => shift(1),
-      gap() { if (!sel) return; const [r, i] = sel; if (list(r).length >= (r === 'body' ? BODY_MAX : cap)) return full(); list(r).splice(i, 0, '?'); G.sfx('tap'); draw(); g.say('빈칸에 넣을 카드를 아래에서 골라요'); },
+      gap() { if (!sel) return; const [r, i] = sel; if (list(r).length >= (r === 'body' ? BODY_MAX : cap)) return full(); list(r).splice(i, 0, '?'); G.sfx('tap'); draw(); g.say($t('빈칸에 넣을 카드를 아래에서 골라요')); },
       cut() { if (!sel) return; list(sel[0]).splice(sel[1], 1); sel = null; G.sfx('paper'); brief(); draw(); },
       clear() { if (state !== 'edit') return; main = []; body = []; row = 'main'; sel = bad = null; G.sfx('paper'); brief(); draw(); },
-      hint() { if (hints || state !== 'edit') return; hints = 1; G.sfx('open'); trail(); g.say('노란 화살표를 따라가면 돼요. 발자국을 카드로 바꿔 봐요'); draw(); },
+      hint() { if (hints || state !== 'edit') return; hints = 1; G.sfx('open'); trail(); g.say($t('노란 화살표를 따라가면 돼요. 발자국을 카드로 바꿔 봐요')); draw(); },
       run() { start(); }, stop() { if (state !== 'run') return; state = 'edit'; home(); brief(); draw(); }, fast() { fast = !fast; G.sfx('tap'); draw(); mark(); },
-      again() { if (state !== 'win') return; state = 'edit'; if (prize) { g.scene.remove(prize); G.dispose(prize); prize = null; } home(); G.sfx('tap'); g.say(`카드 <b>${best.cost}장</b>으로도 할 수 있어요.<br>줄일 곳을 찾아봐요`); draw(); },
+      again() { if (state !== 'win') return; state = 'edit'; if (prize) { g.scene.remove(prize); G.dispose(prize); prize = null; } home(); G.sfx('tap'); g.say($t`카드 <b>${best.cost}장</b>으로도 할 수 있어요.<br>줄일 곳을 찾아봐요`); draw(); },
       next() { if (state !== 'win') return; const extra = top; notes.push(note(extra)); if (++k >= n) { k = n - 1; state = 'end'; g.finish(); } else load(); },
-      skip() { if (fails < 4 || state !== 'edit') return; qs[k] = Math.max(qs[k] || 0, .15); notes.push(qs[k] > .15 ? note(top) : { ok: false, t: `${k + 1}번 길은 아직 풀지 못했어요`, y: '긴 길은 두 칸씩 나누어 실행해 보면 틀린 곳을 찾기 쉬워요.' }); G.sfx('tap'); if (++k >= n) { k = n - 1; state = 'end'; g.finish(); } else load(); }
+      skip() { if (fails < 4 || state !== 'edit') return; qs[k] = Math.max(qs[k] || 0, .15); notes.push(qs[k] > .15 ? note(top) : { ok: false, t: $t`${k + 1}번 길은 아직 풀지 못했어요`, y: $t('긴 길은 두 칸씩 나누어 실행해 보면 틀린 곳을 찾기 쉬워요.') }); G.sfx('tap'); if (++k >= n) { k = n - 1; state = 'end'; g.finish(); } else load(); }
     };
     const shift = d => { if (!sel) return; const [r, i] = sel, a = list(r), j = i + d; if (j < 0 || j >= a.length) return G.sfx('bad'); [a[i], a[j]] = [a[j], a[i]]; sel = [r, j]; G.sfx('tap'); draw(); };
-    const note = cards => { const extra = cards - best.cost; return { ok: fails < 2 && extra <= 1, t: `${k + 1}번 길: 카드 <b>${cards}장</b>${extra > 0 ? `, 가장 짧은 답은 ${best.cost}장` : ', 가장 짧은 답!'}${fails ? ` · 고친 횟수 ${fails}번` : ' · 한 번에 성공'}`, y: extra > 1 ? reps.length ? '같은 카드가 되풀이되는 곳을 묶음으로 바꾸면 훨씬 짧아져요.' : '돌아가는 길이나 필요 없이 도는 카드가 있었어요.' : fails ? `처음에는 ${fixed} 틀린 카드만 찾아 고쳐서 끝냈어요.` : '실행하기 전에 로봇이 갈 길을 머릿속으로 그려 보았어요.' }; };
+    const note = cards => { const extra = cards - best.cost; return { ok: fails < 2 && extra <= 1, t: $t`${k + 1}번 길: 카드 <b>${cards}장</b>${extra > 0 ? $t`, 가장 짧은 답은 ${best.cost}장` : $t(', 가장 짧은 답!')}${fails ? ` ${$t`· 고친 횟수 ${fails}번`}` : ` ${$t('· 한 번에 성공')}`}`, y: extra > 1 ? reps.length ? $t('같은 카드가 되풀이되는 곳을 묶음으로 바꾸면 훨씬 짧아져요.') : $t('돌아가는 길이나 필요 없이 도는 카드가 있었어요.') : fails ? $t`처음에는 ${fixed} 틀린 카드만 찾아 고쳐서 끝냈어요.` : $t('실행하기 전에 로봇이 갈 길을 머릿속으로 그려 보았어요.') }; };
 
     /* ── 실행 ── */
-    const where = p => p.b >= 0 ? `묶음 ${p.b + 1}번` : `${p.a + 1}번`;
+    const where = p => p.b >= 0 ? $t`묶음 ${p.b + 1}번` : $t`${p.a + 1}번`;
     const start = () => {
-      if (state !== 'edit') return; main = main.filter(c => c !== '?'); body = body.filter(c => c !== '?'); sel = bad = null; if (!main.length) { if (body.length) { G.sfx('bad'); g.say(`묶음은 <b>${repName(reps[0])}</b> 카드로 불러야 움직여요.<br>위 줄에 놓아 주세요`); row = 'main'; } return draw(); }
-      if (main.some(c => +c) && !body.length) { G.sfx('bad'); g.say('<b>묶음</b>이 비어 있어요.<br>되풀이할 카드를 먼저 넣어 주세요'); row = 'body'; return draw(); }
-      prog = main.flatMap((c, a) => +c ? Array.from({ length: +c }, () => body.map((x, b) => ({ c: x, a, b }))).flat() : [{ c, a, b: -1 }]); pc = 0; wait = .25; state = 'run'; home(); G.sfx('beep'); g.say(`🤖 카드 ${main.length + body.length}장을 차례로 해 볼게요!`); draw();
+      if (state !== 'edit') return; main = main.filter(c => c !== '?'); body = body.filter(c => c !== '?'); sel = bad = null; if (!main.length) { if (body.length) { G.sfx('bad'); g.say($t`묶음은 <b>${repName(reps[0])}</b> 카드로 불러야 움직여요.<br>위 줄에 놓아 주세요`); row = 'main'; } return draw(); }
+      if (main.some(c => +c) && !body.length) { G.sfx('bad'); g.say($t('<b>묶음</b>이 비어 있어요.<br>되풀이할 카드를 먼저 넣어 주세요')); row = 'body'; return draw(); }
+      prog = main.flatMap((c, a) => +c ? Array.from({ length: +c }, () => body.map((x, b) => ({ c: x, a, b }))).flat() : [{ c, a, b: -1 }]); pc = 0; wait = .25; state = 'run'; home(); G.sfx('beep'); g.say($t`🤖 카드 ${main.length + body.length}장을 차례로 해 볼게요!`); draw();
     };
     const mark = (cls = 'now') => { document.querySelectorAll('#game .botc').forEach(e => e.classList.remove('now', 'bad')); const p = prog[pc]; if (!p) return; for (const q of ['main' + p.a, p.b >= 0 ? 'body' + p.b : '']) if (q) document.querySelector(`#game [data-chip="${q}"]`)?.classList.add(cls); };
     const act = () => {
@@ -249,12 +249,12 @@ G.PLAY.bot = {
     };
     const fail = p => {
       fails++; state = 'oops'; const it = p && m.items.indexOf(s.i), end = prog[prog.length - 1]; let why, short;
-      if (!p) { const left = items.filter(q => q.on); why = left.length ? `카드가 끝났는데 <b>${Q.thing} ${left.length}개</b>가 남았어요` : `카드가 끝났는데 <b>${Q.goalName}</b>까지 못 갔어요`; short = left.length ? '집기를 빠뜨려서' : '카드가 모자라서'; bad = null; }
-      else if (p.c === 'P') { why = `<b>${where(p)} 집기</b>: ${it >= 0 ? '이미 집은 물건이에요' : '발밑에 물건이 없어요'}`; short = '집는 차례가 어긋나서'; g.miss('집을 게 없어요', X(s.i), 1.6, Z(s.i)); }
-      else { const i = ahead(m, s), w = m.block[i]; why = `<b>${where(p)} 앞으로</b>: ${w ? `${w}에 부딪혔어요` : '길 밖으로 나가요'}`; short = w ? `${w}에 부딪혀서` : '길 밖으로 나가서'; g.miss('쿵!', X(s.i), 1.8, Z(s.i)); G.sfx('thud'); g.shake(.14); const a = bot.root.position.clone(); G.tween(.3, q => { const b = Math.sin(q * 3.14) * .42; bot.root.position.set(a.x + DX[s.d] * b, 0, a.z + DY[s.d] * b); }, 'lin'); }
-      if (!p) { G.sfx('bad'); g.float('아직이에요', X(s.i), 1.8, Z(s.i), 'bad'); } if (p) { bad = p; mark('bad'); }
-      if (!fixed) fixed = short + ' 멈췄어요.'; bot.act('sad', 1.4); bot.mood('sad', 1.4); g.boss.act('think', 1.4);
-      let more = '카드는 그대로 있어요. 틀린 곳만 바꿔요'; if (fails > 1) { const w = stray(); if (w) more = `🔎 <b>${where(w)} ${name(w.c)}</b>부터 살펴봐요`; else if (!p) more = `🔎 ${where(end)} 다음에 카드를 더 놓아요`; } g.say(`${why}<br>${more}`); wait = 1; mood();
+      if (!p) { const left = items.filter(q => q.on); why = left.length ? $t`카드가 끝났는데 <b>${Q.thing} ${left.length}개</b>가 남았어요` : $t`카드가 끝났는데 <b>${Q.goalName}</b>까지 못 갔어요`; short = left.length ? $t('집기를 빠뜨려서') : $t('카드가 모자라서'); bad = null; }
+      else if (p.c === 'P') { why = $t`<b>${where(p)} 집기</b>: ${it >= 0 ? $t('이미 집은 물건이에요') : $t('발밑에 물건이 없어요')}`; short = $t('집는 차례가 어긋나서'); g.miss($t('집을 게 없어요'), X(s.i), 1.6, Z(s.i)); }
+      else { const i = ahead(m, s), w = m.block[i]; why = $t`<b>${where(p)} 앞으로</b>: ${w ? $t`${w}에 부딪혔어요` : $t('길 밖으로 나가요')}`; short = w ? $t`${w}에 부딪혀서` : $t('길 밖으로 나가서'); g.miss($t('쿵!'), X(s.i), 1.8, Z(s.i)); G.sfx('thud'); g.shake(.14); const a = bot.root.position.clone(); G.tween(.3, q => { const b = Math.sin(q * 3.14) * .42; bot.root.position.set(a.x + DX[s.d] * b, 0, a.z + DY[s.d] * b); }, 'lin'); }
+      if (!p) { G.sfx('bad'); g.float($t('아직이에요'), X(s.i), 1.8, Z(s.i), 'bad'); } if (p) { bad = p; mark('bad'); }
+      if (!fixed) fixed = short + ` ${$t('멈췄어요.')}`; bot.act('sad', 1.4); bot.mood('sad', 1.4); g.boss.act('think', 1.4);
+      let more = $t('카드는 그대로 있어요. 틀린 곳만 바꿔요'); if (fails > 1) { const w = stray(); if (w) more = $t`🔎 <b>${where(w)} ${name(w.c)}</b>부터 살펴봐요`; else if (!p) more = $t`🔎 ${where(end)} 다음에 카드를 더 놓아요`; } g.say(`${why}<br>${more}`); wait = 1; mood();
     };
     const mood = () => { if (qs[k] === undefined && fails >= 4) g.boss.act('wave', 1.2); };
     /* 남은 길이 줄지 않은 첫 카드: 부딪힌 카드보다 앞에서 이미 틀린 때가 많다. */
@@ -264,8 +264,8 @@ G.PLAY.bot = {
       const c = main.length + body.length, extra = Math.max(0, c - best.cost), q = Math.max(.35, 1 - .1 * Math.min(4, fails) - .06 * Math.min(5, extra) - .12 * hints); qs[k] = Math.max(qs[k] || 0, q); top = top ? Math.min(top, c) : c; state = 'win'; bad = null;
       const x = X(m.goal), z = Z(m.goal); [...stack.children].forEach((o, i) => { board.attach(o); const a = o.position.clone(); G.tween(.4 + i * .1, v => { o.position.set(lerp(a.x, x, v), lerp(a.y, .75, v) + Math.sin(v * 3.14) * 1.1, lerp(a.z, z - .42, v)); o.scale.setScalar(lerp(.6, .35, v)); }, 'inout', () => { G.sfx('thud'); if (Q.make) o.scale.setScalar(.001); }); });
       if (Q.make) { prize = prop(Q.make[k % 4]); prize.position.set(x, 1.05, z - .42); prize.scale.setScalar(.001); g.scene.add(prize); const p = prize; G.tween(.6, () => {}, 'lin', () => { if (p === prize) { G.pop(p, .8); g.fx.burst(x, 1.2, z, ['#ffcf45', '#e2a86a', '#fff'], 20, 3.4); } }); }
-      bot.root.rotation.y = 0; spin = 0; bot.act('cheer', 2.4); bot.mood('happy', 2.6); g.boss.act('cheer', 2); g.hit(extra ? '성공!' : '완벽해요!', x, 2, z); g.fx.burst(x, 1.4, z, ['#ffcf45', '#ff8f7a', '#7fd1c0', '#fff'], 28, 4.2);
-      g.say(extra ? `성공! 카드 <b>${c}장</b>을 썼어요.<br>${best.cost}장으로 줄일 수도 있어요` : `완벽해요! 카드 <b>${c}장</b>이 가장 짧은 답이에요.${Q.make ? '<br>새 가구도 완성!' : ''}`); draw();
+      bot.root.rotation.y = 0; spin = 0; bot.act('cheer', 2.4); bot.mood('happy', 2.6); g.boss.act('cheer', 2); g.hit(extra ? $t('성공!') : $t('완벽해요!'), x, 2, z); g.fx.burst(x, 1.4, z, ['#ffcf45', '#ff8f7a', '#7fd1c0', '#fff'], 28, 4.2);
+      g.say(extra ? $t`성공! 카드 <b>${c}장</b>을 썼어요.<br>${best.cost}장으로 줄일 수도 있어요` : $t`완벽해요! 카드 <b>${c}장</b>이 가장 짧은 답이에요.${Q.make ? `<br>${$t('새 가구도 완성!')}` : ''}`); draw();
     };
     load();
     return {
@@ -279,8 +279,8 @@ G.PLAY.bot = {
         if (map[c]) return put(map[c]); if (/^[1-3]$/.test(c)) return put(c); if (c === 'ArrowDown' || c === 'Tab') return setRow(row === 'main' ? 'body' : 'main');
         if (c === 'Backspace' || c === 'Delete') { if (!sel && list(row).length) sel = [row, list(row).length - 1]; return DO.cut(); } if (c === '[' || c === ']') { const a = list(row); if (a.length) { const i = sel ? (sel[1] + (c === '[' ? -1 : 1) + a.length) % a.length : a.length - 1; sel = null; choose(row, i); } }
       },
-      perf: () => .2 + .9 * qs.reduce((a, b) => a + (b || 0), 0) / n, status: () => `${Q.ic} ${Math.min(n, k + 1)}/${n}　🃏 ${count()}장`,
-      detail: () => `로봇이 배운 길 ${qs.filter(q => q > .2).length}/${n}`, notes: () => notes,
+      perf: () => .2 + .9 * qs.reduce((a, b) => a + (b || 0), 0) / n, status: () => $t`${Q.ic} ${Math.min(n, k + 1)}/${n}　🃏 ${count()}장`,
+      detail: () => $t`로봇이 배운 길 ${qs.filter(q => q > .2).length}/${n}`, notes: () => notes,
       bot() { if (state === 'win') return DO.next(); if (state !== 'edit') return; const b = best; if (body.length < b.body.length) { if (row !== 'body') return setRow('body'); return put(b.body[body.length]); } if (main.length < b.main.length) { if (row !== 'main') return setRow('main'); return put(b.main[main.length]); } start(); }
     };
   }

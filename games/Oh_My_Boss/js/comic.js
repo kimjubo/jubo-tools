@@ -44,28 +44,28 @@ const reset = c => { c.fov = 30; c.aspect = 1; c.up.set(0, 1, 0); c.updateProjec
 const L = { A: ['w', 'l', 'r', 'w'], B: ['l', 'r', 'w', 'w'], C: ['w', 'w', 'l', 'r'], D: ['L', 's', 'S', 'R'] };
 const SHOW = [
   { l: 'A', c: [
-    { b: 'rain', s: 'wide', p: ['think', 'idle'], m: ['open', 'open'], q: 'think', x: ['주룩주룩', 80, 40, 8, '#5f86b8'] },
+    { b: 'rain', s: 'wide', p: ['think', 'idle'], m: ['open', 'open'], q: 'think', x: [$t('주룩주룩'), 80, 40, 8, '#5f86b8'] },
     { b: 'rain', s: 'high', p: ['slump', 'idle'], m: ['sad', 'sad'], q: 'soft', f: 'gloom' },
-    { b: 'bakery', s: 'over', p: ['point', 'idle'], m: ['talk', 'open'], o: ['clock', .8, 0], x: ['째깍', 14, 66, -8, '#e2704f'] },
+    { b: 'bakery', s: 'over', p: ['point', 'idle'], m: ['talk', 'open'], o: ['clock', .8, 0], x: [$t('째깍'), 14, 66, -8, '#e2704f'] },
     { b: 'street', s: 'low', p: ['cheer', 'cheer'], m: ['happy', 'happy'], q: 'shout', f: 'flash' }] },
   { l: 'B', c: [
     { b: 'bakery', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'open'], o: ['bread', .7, 0], f: 'warm' },
     { b: 'bakery', s: 'close', p: ['think', 'idle'], m: ['talk', 'open'], o: ['receipt', .7, 0], e: '?' },
-    { b: 'office', s: 'two', p: ['carry', 'shock'], m: ['talk', 'shock'], o: ['receipt', 1, 0], x: ['촤르륵', 50, 62, -6, '#e2704f'] },
+    { b: 'office', s: 'two', p: ['carry', 'shock'], m: ['talk', 'shock'], o: ['receipt', 1, 0], x: [$t('촤르륵'), 50, 62, -6, '#e2704f'] },
     { b: 'bakery', s: 'wide', p: ['carry', 'idle'], m: ['sad', 'happy'], q: 'soft', f: 'gloom', o: ['bread', .75, 0], e: 'sweat' }] },
   { l: 'A', c: [
     { b: 'bakery', s: 'low/', p: ['cheer', 'idle'], m: ['happy', 'open'], q: 'shout', f: 'focus' },
     { b: 'bakery', s: 'mid', p: ['slump', 'idle'], m: ['sad', 'sad'], q: 'soft', e: 'sweat', o: ['crate', .9, -1] },
-    { b: 'office', s: 'close', p: ['point', 'idle'], m: ['open', 'open'], q: 'robot', x: ['삐빅!', 20, 70, 10, '#4f86c6'] },
+    { b: 'office', s: 'close', p: ['point', 'idle'], m: ['open', 'open'], q: 'robot', x: [$t('삐빅!'), 20, 70, 10, '#4f86c6'] },
     { b: 'office', s: 'two', p: ['carry', 'cheer'], m: ['happy', 'open'], o: ['book', 1, 0], f: 'warm', e: 'heart' }] },
   { l: 'C', c: [
     { b: 'bakery', s: 'low', p: ['cheer', 'cheer'], m: ['happy', 'happy'], q: 'shout', f: 'flash', o: ['meat', 1, 0] },
-    { b: 'office', s: 'two', p: ['carry', 'think'], m: ['talk', 'open'], o: ['receipt', 1, 0], x: ['톡톡톡', 50, 60, -6, '#8d6cab'] },
+    { b: 'office', s: 'two', p: ['carry', 'think'], m: ['talk', 'open'], o: ['receipt', 1, 0], x: [$t('톡톡톡'), 50, 60, -6, '#8d6cab'] },
     { b: 'office', s: 'close/', p: ['point', 'idle'], m: ['open', 'shock'], f: 'focus' },
     { b: 'bakery', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'happy'], o: ['ramen', 1, 0], e: 'sweat' }] },
   { l: 'A', c: [
     { b: 'bank', s: 'wide', p: ['cheer', 'idle'], m: ['happy', 'open'], q: 'shout', o: ['oven', 1, -1], f: 'warm' },
-    { b: 'kitchen', s: 'over', p: ['idle', 'shock'], m: ['shock', 'shock'], q: 'shout', f: 'speed', o: ['wrench', .9, 1], x: ['콸콸콸!', 24, 72, -10, '#3f8fc4'] },
+    { b: 'kitchen', s: 'over', p: ['idle', 'shock'], m: ['shock', 'shock'], q: 'shout', f: 'speed', o: ['wrench', .9, 1], x: [$t('콸콸콸!'), 24, 72, -10, '#3f8fc4'] },
     { b: 'bank', s: 'close', p: ['shock', 'idle'], m: ['shock', 'open'], q: 'soft', f: 'gloom', e: 'sweat' },
     { b: 'bank', s: 'two', p: ['carry', 'think'], m: ['happy', 'open'], o: ['piggy', 1, 0], f: 'warm' }] },
   { l: 'D', c: [
@@ -76,28 +76,28 @@ const SHOW = [
   { l: 'B', c: [
     { b: 'bakery', s: 'mid', p: ['carry', 'idle'], m: ['sad', 'open'], q: 'soft', o: ['cake', 1, 0], f: 'gloom' },
     { b: 'bakery', s: 'over/', p: ['think', 'hips'], m: ['open', 'angry'], q: 'soft', e: 'sweat' },
-    { b: 'bakery', s: 'two', p: ['bow', 'idle'], m: ['sad', 'open'], q: 'shout', f: 'focus', x: ['꾸벅', 14, 62, -8, '#e2704f'] },
+    { b: 'bakery', s: 'two', p: ['bow', 'idle'], m: ['sad', 'open'], q: 'shout', f: 'focus', x: [$t('꾸벅'), 14, 62, -8, '#e2704f'] },
     { b: 'street', s: 'wide', p: ['carry', 'cheer'], m: ['happy', 'happy'], o: ['cake', 1.1, 0], f: 'warm', e: 'heart' }] },
   { l: 'D', c: [
     { b: 'bakery', s: 'close/', p: ['hips', 'idle'], m: ['angry', 'sad'], q: 'shout', f: 'focus', e: 'anger' },
     { b: 'bakery', s: 'high', p: ['slump', 'slump'], m: ['sad', 'sad'], q: 'soft', f: 'gloom', e: 'sweat' },
-    { b: 'bakery', s: 'over', p: ['stop', 'hips'], m: ['open', 'angry'], x: ['척!', 88, 84, 8, '#e2704f'] },
+    { b: 'bakery', s: 'over', p: ['stop', 'hips'], m: ['open', 'angry'], x: [$t('척!'), 88, 84, 8, '#e2704f'] },
     { b: 'bakery', s: 'two', p: ['wave', 'idle'], m: ['happy', 'happy'], f: 'warm', e: 'heart' }] },
   { l: 'A', c: [
-    { b: 'street', s: 'low', p: ['carry', 'idle'], m: ['happy', 'open'], q: 'shout', o: ['flyers', 1, 0], f: 'speed', x: ['헉헉', 88, 44, 8, '#5f86b8'] },
+    { b: 'street', s: 'low', p: ['carry', 'idle'], m: ['happy', 'open'], q: 'shout', o: ['flyers', 1, 0], f: 'speed', x: [$t('헉헉'), 88, 44, 8, '#5f86b8'] },
     { b: 'bakery', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'open'], o: ['loaf', 1.2, 0] },
     { b: 'bakery', s: 'close', p: ['wave', 'idle'], m: ['happy', 'happy'], f: 'flash', e: 'heart' },
     { b: 'street', s: 'wide', p: ['slump', 'wave'], m: ['shock', 'happy'], q: 'soft', o: ['flyers', .9, 0], e: 'sweat' }] },
   { l: 'A', c: [
-    { b: 'kitchen', s: 'wide', p: ['cheer', 'idle'], m: ['happy', 'open'], q: 'shout', f: 'speed', x: ['휙!', 50, 70, -10, '#3f8fc4'] },
+    { b: 'kitchen', s: 'wide', p: ['cheer', 'idle'], m: ['happy', 'open'], q: 'shout', f: 'speed', x: [$t('휙!'), 50, 70, -10, '#3f8fc4'] },
     { b: 'kitchen', s: 'close/', p: ['point', 'idle'], m: ['talk', 'shock'], f: 'gloom', e: '!' },
-    { b: 'kitchen', s: 'mid', p: ['carry', 'idle'], m: ['open', 'open'], o: ['suds', .9, 0], x: ['보글보글', 70, 88, -6, '#5fb0c9'] },
+    { b: 'kitchen', s: 'mid', p: ['carry', 'idle'], m: ['open', 'open'], o: ['suds', .9, 0], x: [$t('보글보글'), 70, 88, -6, '#5fb0c9'] },
     { b: 'kitchen', s: 'two', p: ['carry', 'cheer'], m: ['happy', 'happy'], q: 'sing', o: ['suds', .9, 0], f: 'warm', e: 'note' }] },
   { l: 'D', c: [
     { b: 'kitchen', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'shock'], o: ['board', .9, 0], e: 'note' },
     { b: 'kitchen', s: 'close/', p: ['stop', 'idle'], m: ['shock', 'open'], q: 'shout', f: 'focus' },
     { b: 'kitchen', s: 'mid', p: ['carry', 'idle'], m: ['open', 'open'], o: ['boards', .85, 0] },
-    { b: 'kitchen', s: 'two', p: ['point', 'cheer'], m: ['happy', 'happy'], f: 'warm', x: ['척척', 50, 56, -6, '#4f9c7c'] }] },
+    { b: 'kitchen', s: 'two', p: ['point', 'cheer'], m: ['happy', 'happy'], f: 'warm', x: [$t('척척'), 50, 56, -6, '#4f9c7c'] }] },
   { l: 'C', c: [
     { b: 'storage', s: 'wide', p: ['think', 'idle'], m: ['open', 'open'], e: '?' },
     { b: 'storage', s: 'high', p: ['think', 'hips'], m: ['sleepy', 'sad'], q: 'soft', e: 'sweat', o: ['crate', 1.2, -1] },
@@ -106,16 +106,16 @@ const SHOW = [
   { l: 'B', c: [
     { b: 'office', s: 'mid', p: ['wave', 'idle'], m: ['happy', 'sad'], e: 'note' },
     { b: 'office', s: 'close', p: ['stop', 'idle'], m: ['angry', 'open'], f: 'focus' },
-    { b: 'office', s: 'two', p: ['carry', 'idle'], m: ['talk', 'open'], o: ['paper', 1, 0], x: ['쓱쓱', 50, 58, -6, '#8d6cab'] },
+    { b: 'office', s: 'two', p: ['carry', 'idle'], m: ['talk', 'open'], o: ['paper', 1, 0], x: [$t('쓱쓱'), 50, 58, -6, '#8d6cab'] },
     { b: 'office', s: 'wide', p: ['carry', 'cheer'], m: ['happy', 'happy'], o: ['paper', 1, 0], f: 'warm', e: 'heart' }] },
   { l: 'A', c: [
-    { b: 'bakery', s: 'high/', p: ['carry', 'idle'], m: ['sleepy', 'open'], q: 'soft', o: ['dough', 1, 0], f: 'gloom', x: ['비틀비틀', 82, 58, 8, '#8d6cab'] },
+    { b: 'bakery', s: 'high/', p: ['carry', 'idle'], m: ['sleepy', 'open'], q: 'soft', o: ['dough', 1, 0], f: 'gloom', x: [$t('비틀비틀'), 82, 58, 8, '#8d6cab'] },
     { b: 'bakery', s: 'close', p: ['shock', 'slump'], m: ['shock', 'sad'], q: 'shout', f: 'focus' },
     { b: 'office', s: 'mid', p: ['point', 'idle'], m: ['open', 'open'], o: ['clock', .8, 0] },
     { b: 'bakery', s: 'two', p: ['carry', 'cheer'], m: ['happy', 'happy'], o: ['bread', .75, 0], f: 'warm', e: 'heart' }] },
   { l: 'A', c: [
     { b: 'workshop', s: 'high', p: ['slump', 'idle'], m: ['sad', 'open'], q: 'soft', f: 'gloom' },
-    { b: 'workshop', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'open'], o: ['hammer', 1.1, 0], x: ['뚝딱', 50, 86, -8, '#c98d56'] },
+    { b: 'workshop', s: 'mid', p: ['carry', 'idle'], m: ['happy', 'open'], o: ['hammer', 1.1, 0], x: [$t('뚝딱'), 50, 86, -8, '#c98d56'] },
     { b: 'workshop', s: 'close/', p: ['cheer', 'idle'], m: ['happy', 'happy'], q: 'shout', f: 'flash' },
     { b: 'workshop', s: 'two', p: ['wave', 'cheer'], m: ['happy', 'happy'], o: ['chair', 1, -1], f: 'warm', e: 'heart' }] }
 ];
