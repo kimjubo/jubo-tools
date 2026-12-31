@@ -31,7 +31,11 @@ Object.assign($t, { lang, loc, LANGS, miss, won, small, face: v => CASH.face(v),
   font: { ko: ['"Jua","Malgun Gothic","Apple SD Gothic Neo",sans-serif', '"Gowun Dodum","Malgun Gothic",sans-serif'], en: ['"Fredoka","Jua",sans-serif', '"Nunito","Segoe UI",sans-serif'], es: ['"Fredoka","Jua",sans-serif', '"Nunito","Segoe UI",sans-serif'], ja: ['"Kiwi Maru","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif', '"Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif'], zh: ['"ZCOOL KuaiLe","PingFang SC","Microsoft YaHei",sans-serif', '"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif'] }[lang] });
 if (!doc) return;
 doc.documentElement.lang = { zh: 'zh-Hans' }[lang] || lang; const st = doc.documentElement.style; st.setProperty('--round', $t.font[0]); st.setProperty('--body', $t.font[1]);
-const css = { ko: 'Gowun+Dodum&family=Jua', en: 'Fredoka:wght@500&family=Jua&family=Nunito:wght@500', es: 'Fredoka:wght@500&family=Jua&family=Nunito:wght@500', ja: 'Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500', zh: 'Noto+Sans+SC:wght@400&family=ZCOOL+KuaiLe' }[lang], l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${css}&display=swap`; doc.head.append(l);
+const css = { ko: 'Gowun+Dodum&family=Jua', en: 'Fredoka:wght@500&family=Jua&family=Nunito:wght@500', es: 'Fredoka:wght@500&family=Jua&family=Nunito:wght@500', ja: 'Kiwi+Maru:wght@500&family=Zen+Maru+Gothic:wght@500' }[lang], l = doc.createElement(css ? 'link' : 'style');
+if (css) { l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${css}&display=swap`; }
+/* 중국 본토에서는 구글 글꼴이 막힐 수 있어 중국어 글꼴은 게임에 담았다. 제목 글꼴의 0이 口처럼 보여서 숫자와 로마자는 노토 산스로 그린다. */
+else l.textContent = [['Noto Sans SC', 'noto-sans-sc', ''], ['ZCOOL KuaiLe', 'noto-sans-sc-num', 'U+20-7E,U+A5,U+B7,U+2013-2014,U+2212'], ['ZCOOL KuaiLe', 'zcool-kuaile', 'U+3000-9FFF,U+FF00-FFEF']].map(([n, f, u]) => `@font-face{font-family:"${n}";src:url(vendor/fonts/${f}.woff2) format("woff2");font-display:swap${u && ';unicode-range:' + u}}`).join('');
+doc.head.append(l);
 /** index.html에 적힌 글을 옮긴다. */
 $t.page = () => { if (lang === 'ko') return; doc.title = $t(doc.title); for (const e of doc.querySelectorAll('[data-t9]')) e.textContent = $t(e.textContent); for (const e of doc.querySelectorAll('[aria-label]')) e.setAttribute('aria-label', $t(e.getAttribute('aria-label'))); };
 if (lang !== 'ko') doc.write(`<script src="lang/${lang}.js?v=${doc.currentScript.src.split('v=')[1] || ''}"><\/script>`);

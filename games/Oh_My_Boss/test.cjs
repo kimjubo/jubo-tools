@@ -146,6 +146,8 @@ for (let seed = 1; seed < 80; seed++) { const c = live(seed, 'aaaaaaaa', seed % 
 /* 외관 단계 */
 { const b = { id: 0, stats: [1, 1, 1] }; assert.equal(B.stage(b), 1); assert.equal(B.toNext(b), 5); b.stats = [4, 2, 2]; assert.equal(B.stage(b), 2); assert.equal(B.toNext(b), 6); b.stats = [8, 5, 1]; assert.equal(B.stage(b), 3); assert.equal(B.toNext(b), 0); }
 for (const [, p] of fs.readFileSync(__dirname + '/index.html', 'utf8').matchAll(/(?:src|href)="((?:js|vendor|style|engine)[^"?]*)/g)) assert(fs.existsSync(__dirname + '/' + p), p);
+/* 중국어 글꼴에 없는 글자를 쓰면 lang/font.cjs를 다시 돌린다. */
+{ const have = new Set(fs.readFileSync(__dirname + '/vendor/fonts/chars-sc.txt', 'utf8')), text = Object.values(require('./lang/check.cjs').dictOf('zh')).join(''); assert.deepEqual([...new Set(text)].filter(c => /[\u3000-\u9fff\uff00-\uffef]/.test(c) && !have.has(c)), []); }
 /* 네 언어 사전: 빠진 문장, 남은 한글, 없는 자리가 없고 사람 이름이 겹치지 않는다. */
 { const L = require('./lang/check.cjs'), { keys, bad } = L.check(); assert(keys.length > 5000); assert.deepEqual(bad.slice(0, 5), []); for (const l of L.LANGS) { const d = L.dictOf(l), n = B.people.map(p => d[p[0]] ?? p[0]); assert.equal(new Set(n).size, n.length, l + ' 이름 겹침'); } }
 console.log('PASS: 네 언어 사전, 손님층·상점가·축제, 경쟁 가게, 경영 규칙, 실패 시 상태 보존, 상장·회생·이벤트, 2D판 저장 호환, 시작 가게 5곳, 얼굴·옷·펫 각 8종, 미니게임 24종으로 일 60가지, 문제 묶음, 외관 단계, 직원 144명, 이웃 채용, 끊기지 않는 지원자, 성향·월급·사건, 만화·시험, 발표자, 직원 궁합·컨디션, 직급과 승진, 주식 투자, 사장님 물건 20가지, 휴가지 세 곳, 올해 목표와 연말 총회, 광고·투자, 순위 보상, 경쟁 기업 카드, 마을 4곳, 마을마다 가게 자리 12곳, 인수·합병 제안');
